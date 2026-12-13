@@ -21,6 +21,9 @@ type DosenMKRequest struct {
 func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 	// 1. Ambil daftar prodi tersedia & prodi yang sudah dipilih dosen
 	mux.HandleFunc("GET /api/dosen/{id_dosen}/prodi", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		idDosen, err := strconv.Atoi(r.PathValue("id_dosen"))
 		if err != nil || idDosen <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen tidak valid"})
@@ -104,6 +107,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 	// 2. Pilih / tambahkan prodi yang diajar dosen (Create)
 	mux.HandleFunc("POST /api/dosen/prodi", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		var req DosenProdiRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format JSON tidak valid"})
@@ -134,6 +140,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 	// 3. Ubah prodi pada pilihan dosen tertentu (Update)
 	mux.HandleFunc("PUT /api/dosen/prodi/{id}", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		idDP, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || idDP <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen_prodi tidak valid"})
@@ -175,6 +184,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 	// 4. Lepas / hapus pilihan prodi dosen (Delete)
 	mux.HandleFunc("DELETE /api/dosen/prodi/{id}", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		idDP, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || idDP <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen_prodi tidak valid"})
@@ -201,6 +213,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 	// 5. Ambil daftar mata kuliah & mata kuliah yang diampu dosen
 	mux.HandleFunc("GET /api/dosen/{id_dosen}/matakuliah", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		idDosen, err := strconv.Atoi(r.PathValue("id_dosen"))
 		if err != nil || idDosen <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen tidak valid"})
@@ -293,6 +308,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 	// 6. Pilih / tambahkan mata kuliah yang diampu dosen (Create)
 	mux.HandleFunc("POST /api/dosen/matakuliah", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		var req DosenMKRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format JSON tidak valid"})
@@ -323,6 +341,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 	// 7. Ubah mata kuliah yang diampu dosen (Update)
 	mux.HandleFunc("PUT /api/dosen/matakuliah/{id}", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		idAmp, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || idAmp <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_pengampu tidak valid"})
@@ -364,6 +385,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 	// 8. Lepas / hapus mata kuliah yang diampu dosen (Delete)
 	mux.HandleFunc("DELETE /api/dosen/matakuliah/{id}", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "dosen") {
+			return
+		}
 		idAmp, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || idAmp <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_pengampu tidak valid"})
@@ -387,4 +411,17 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			"id_pengampu": idAmp,
 		})
 	})
+}
+
+func requireRole(w http.ResponseWriter, r *http.Request, allowedRoles ...string) bool {
+	role := strings.ToLower(strings.TrimSpace(r.Header.Get("X-User-Role")))
+	for _, allowed := range allowedRoles {
+		if role == strings.ToLower(allowed) {
+			return true
+		}
+	}
+	writeJSON(w, http.StatusForbidden, map[string]string{
+		"error": "akses ditolak: fitur ini khusus untuk role yang diizinkan",
+	})
+	return false
 }
