@@ -244,6 +244,7 @@ func main() {
 	})
 
 	registerDosenCRUDRoutes(mux, db)
+	registerMahasiswaCRUDRoutes(mux, db)
 	addr := ":" + appPort
 	log.Printf("Server backend Go berjalan di http://localhost%s", addr)
 	if err := http.ListenAndServe(addr, withCORS(mux)); err != nil {
