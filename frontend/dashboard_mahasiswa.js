@@ -2,6 +2,24 @@ const API_BASE = "http://localhost:8080";
 const sessionRaw = localStorage.getItem("kampus_session");
 const session = sessionRaw ? JSON.parse(sessionRaw) : null;
 
+// ===== Sesi login berbasis token =====
+// Token didapat saat login dan dikirim di setiap request lewat header Authorization.
+// Jika token tidak ada / kedaluwarsa (server membalas 401), user diarahkan ke halaman login.
+if (session && !session.token) {
+  localStorage.removeItem("kampus_session");
+  window.location.href = "login.html";
+}
+const fetchAsli = window.fetch.bind(window);
+window.fetch = async (...args) => {
+  const res = await fetchAsli(...args);
+  if (res.status === 401) {
+    localStorage.removeItem("kampus_session");
+    alert("Sesi login berakhir atau tidak sah. Silakan login ulang.");
+    window.location.href = "login.html";
+  }
+  return res;
+};
+
 if (!session || session.role !== "mahasiswa" || !session.id_mahasiswa) {
   window.location.href = "login.html";
 }
@@ -41,8 +59,7 @@ function formatTanggal(iso) {
 function authHeaders(extra = {}) {
   return {
     "Content-Type": "application/json",
-    "X-User-Role": "mahasiswa",
-    "X-Mahasiswa-ID": String(mhsId),
+    Authorization: `Bearer ${session.token}`,
     ...extra,
   };
 }
