@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Portal Akademik</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <span class="brand-badge">Sistem Informasi Kampus</span>
+      <h1>Masuk Akun</h1>
+      <p class="subtitle">
+        Gunakan akun civitas akademika (Mahasiswa, Dosen, atau Admin) yang telah terdaftar.
+      </p>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" id="tabLogin" class="tab-btn active">Login</button>
+        <button type="button" id="tabSetPass" class="tab-btn">Atur Password Awal</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input
+            type="text"
+            id="loginUsername"
+            name="username"
+            placeholder="Masukkan username"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            placeholder="Masukkan password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-primary">Masuk</button>
+      </form>
+
+      <!-- Form Buat / Atur Password Pertama Kali -->
+      <form id="setPasswordForm" class="hidden">
+        <div class="form-group">
+          <label for="setUsername">Username (dari Admin)</label>
+          <input
+            type="text"
+            id="setUsername"
+            name="username"
+            placeholder="Masukkan username yang diberikan admin"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">Password Baru (min. 6 karakter)</label>
+          <input
+            type="password"
+            id="newPassword"
+            name="new_password"
+            placeholder="Buat password baru"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <button type="submit" id="setPassBtn" class="btn-primary">Simpan Password</button>
+      </form>
+
+      <div id="alertBox" class="alert" role="alert"></div>
+
+      <div class="help-box">
+        <strong>Belum punya akun?</strong> Akses aplikasi hanya untuk mahasiswa, dosen, dan staf/admin kampus.
+        Silakan hubungi <strong>Admin</strong> terlebih dahulu untuk pembuatan akun dan username.
+      </div>
+    </section>
+  </main>
+  
+  <script src="login.js"></script>
+
+</body>
+</html>
