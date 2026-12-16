@@ -30,8 +30,10 @@
       <h2>Tetapkan Prodi yang Diajar</h2>
       <form id="prodiForm" class="row-grid">
         <div class="form-group">
-          <label for="inputIdProdi">ID Prodi</label>
-          <input type="number" id="inputIdProdi" min="1" placeholder="Contoh: 1" required />
+          <label for="selectProdi">Pilih Prodi</label>
+          <select id="selectProdi" class="form-select">
+            <option value="">-- Pilih Prodi --</option>
+          </select>
         </div>
         <div class="form-group">
           <button type="submit" class="btn-primary" style="margin-top:0;">Simpan Prodi</button>
@@ -42,8 +44,9 @@
       <table>
         <thead>
           <tr>
-            <th>ID Prodi</th>
+            <th>No</th>
             <th>Nama Prodi</th>
+            <th>Fakultas</th>
             <th>Aksi</th>
           </tr>
         </thead>
@@ -54,21 +57,34 @@
     <!-- Tab 2: Pemilihan Mata Kuliah Ampu -->
     <section id="tab-matakuliah" class="panel hidden">
       <h2>Pilih Mata Kuliah yang Diampu</h2>
-      <form id="mkAmpuForm" class="row-grid">
+      <form id="mkCariForm" class="row-grid">
         <div class="form-group">
-          <label for="inputIdMk">ID Mata Kuliah</label>
-          <input type="number" id="inputIdMk" min="1" placeholder="Contoh: 1" required />
+          <label for="mkCari">Cari Nama Mata Kuliah</label>
+          <input type="text" id="mkCari" placeholder="Contoh: Basis Data" />
         </div>
         <div class="form-group">
-          <button type="submit" class="btn-primary" style="margin-top:0;">Tambah MK Ampu</button>
+          <button type="submit" class="btn-primary" style="margin-top:0;">Cari</button>
         </div>
       </form>
+
+      <h3 style="margin-top:16px;">Hasil Pencarian Mata Kuliah</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Mata Kuliah</th>
+            <th>SKS</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="mkHasilBody"></tbody>
+      </table>
 
       <h3 style="margin-top:16px;">Mata Kuliah Ampu Saya</h3>
       <table>
         <thead>
           <tr>
-            <th>ID MK</th>
+            <th>No</th>
             <th>Nama Mata Kuliah</th>
             <th>SKS</th>
             <th>Aksi</th>

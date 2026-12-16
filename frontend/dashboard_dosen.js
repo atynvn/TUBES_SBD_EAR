@@ -9,7 +9,7 @@ if (!session || session.role !== "dosen" || !session.id_dosen) {
 const dosenId = session.id_dosen;
 
 document.getElementById("userInfo").textContent =
-  `Login sebagai: ${session.username} | Role: ${session.role} | ID Dosen: ${dosenId}`;
+  `Login sebagai: ${session.username} | Role: ${session.role}`;
 
 document.getElementById("logoutBtn").addEventListener("click", () => {
   localStorage.removeItem("kampus_session");
@@ -57,22 +57,31 @@ async function loadProdiDosen() {
       return;
     }
 
+    // Isi dropdown pilihan prodi (yang terlihat hanya nama prodi)
+    const select = document.getElementById("selectProdi");
+    select.innerHTML = `<option value="">-- Pilih Prodi --</option>`;
+    (json.daftar_prodi || []).forEach((p) => {
+      const opt = document.createElement("option");
+      opt.value = p.id_prodi; // ID disimpan tersembunyi sebagai value
+      opt.textContent = `${p.nama_prodi} (${p.nama_fakultas})`;
+      select.appendChild(opt);
+    });
+
     const tbody = document.getElementById("prodiTableBody");
     tbody.innerHTML = "";
     const rows = json.prodi_dosen || [];
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="3">Belum ada prodi ditetapkan.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4">Belum ada prodi ditetapkan.</td></tr>`;
       return;
     }
 
-    rows.forEach((p) => {
-      const idRelasi = p.id_dp;
-      const idProdi = p.id_prodi;
-      const namaProdi = p.nama_prodi || `Prodi #${idProdi}`;
+    rows.forEach((p, i) => {
+      const idRelasi = p.id_dp; // dipakai tombol Hapus, tidak ditampilkan
       tbody.innerHTML += `
         <tr>
-          <td>${idProdi}</td>
-          <td>${namaProdi}</td>
+          <td>${i + 1}</td>
+          <td>${p.nama_prodi || "-"}</td>
+          <td>${p.nama_fakultas || "-"}</td>
           <td><button type="button" class="btn-sm danger" onclick="hapusProdi(${idRelasi})">Hapus</button></td>
         </tr>
       `;
@@ -84,7 +93,11 @@ async function loadProdiDosen() {
 
 document.getElementById("prodiForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const idProdi = Number(document.getElementById("inputIdProdi").value);
+  const idProdi = Number(document.getElementById("selectProdi").value);
+  if (!idProdi) {
+    showDashAlert("error", "Pilih prodi terlebih dahulu.");
+    return;
+  }
   try {
     const res = await fetch(`${API_BASE}/api/dosen/prodi`, {
       method: "POST",
@@ -123,14 +136,44 @@ window.hapusProdi = async function (idRelasi) {
 };
 
 async function loadMkAmpu() {
+  const q = encodeURIComponent(document.getElementById("mkCari").value.trim());
   try {
-    const res = await fetch(`${API_BASE}/api/dosen/${dosenId}/matakuliah`, { headers: authHeaders() });
+    const res = await fetch(`${API_BASE}/api/dosen/${dosenId}/matakuliah?q=${q}`, { headers: authHeaders() });
     const json = await res.json();
     if (!res.ok) {
       showDashAlert("error", json.error || "Gagal memuat daftar mata kuliah ampu.");
       return;
     }
 
+    // Tabel hasil pencarian mata kuliah (maks. 100 hasil dari backend)
+    const hasilBody = document.getElementById("mkHasilBody");
+    hasilBody.innerHTML = "";
+    const hasil = json.daftar_matakuliah || [];
+    const sudahDiampu = new Set((json.mk_diampu || []).map((m) => m.id_matakuliah));
+    if (!hasil.length) {
+      hasilBody.innerHTML = `<tr><td colspan="4">Mata kuliah tidak ditemukan.</td></tr>`;
+    } else {
+      hasil.forEach((mk, i) => {
+        const tr = document.createElement("tr");
+        const diampu = sudahDiampu.has(mk.id_matakuliah);
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${mk.nama_matakuliah}</td>
+          <td>${mk.jumlah_sks}</td>
+          <td>${
+            diampu
+              ? `<span class="meta">Sudah diampu</span>`
+              : `<button type="button" class="btn-sm primary">Ampu</button>`
+          }</td>
+        `;
+        if (!diampu) {
+          tr.querySelector("button").addEventListener("click", () => tambahMkAmpu(mk.id_matakuliah));
+        }
+        hasilBody.appendChild(tr);
+      });
+    }
+
+    // Tabel mata kuliah yang sudah diampu
     const tbody = document.getElementById("mkAmpuTableBody");
     tbody.innerHTML = "";
     const rows = json.mk_diampu || [];
@@ -139,16 +182,13 @@ async function loadMkAmpu() {
       return;
     }
 
-    rows.forEach((mk) => {
-      const idPengampu = mk.id_pengampu;
-      const idMk = mk.id_matakuliah;
-      const namaMk = mk.nama_matakuliah || `MK #${idMk}`;
-      const sks = mk.jumlah_sks ?? "-";
+    rows.forEach((mk, i) => {
+      const idPengampu = mk.id_pengampu; // dipakai tombol Hapus, tidak ditampilkan
       tbody.innerHTML += `
         <tr>
-          <td>${idMk}</td>
-          <td>${namaMk}</td>
-          <td>${sks}</td>
+          <td>${i + 1}</td>
+          <td>${mk.nama_matakuliah || "-"}</td>
+          <td>${mk.jumlah_sks ?? "-"}</td>
           <td><button type="button" class="btn-sm danger" onclick="hapusMkAmpu(${idPengampu})">Hapus</button></td>
         </tr>
       `;
@@ -158,9 +198,12 @@ async function loadMkAmpu() {
   }
 }
 
-document.getElementById("mkAmpuForm").addEventListener("submit", async (e) => {
+document.getElementById("mkCariForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  const idMk = Number(document.getElementById("inputIdMk").value);
+  loadMkAmpu();
+});
+
+async function tambahMkAmpu(idMk) {
   try {
     const res = await fetch(`${API_BASE}/api/dosen/matakuliah`, {
       method: "POST",
@@ -173,12 +216,11 @@ document.getElementById("mkAmpuForm").addEventListener("submit", async (e) => {
       return;
     }
     showDashAlert("success", data.message || "MK ampu ditambahkan.");
-    e.target.reset();
     loadMkAmpu();
   } catch {
     showDashAlert("error", "Gagal menghubungi server.");
   }
-});
+}
 
 window.hapusMkAmpu = async function (idPengampu) {
   try {

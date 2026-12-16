@@ -25,11 +25,9 @@ type SetPasswordRequest struct {
 }
 
 type CreateUserRequest struct {
-	Username    string `json:"username"`
-	Role        string `json:"role"` // "admin" | "dosen" | "mahasiswa"
-	IDMahasiswa *int   `json:"id_mahasiswa"`
-	IDDosen     *int   `json:"id_dosen"`
-	IDAdmin     *int   `json:"id_admin"`
+	Username   string `json:"username"`
+	Role       string `json:"role"`        // "admin" | "dosen" | "mahasiswa"
+	NomorInduk string `json:"nomor_induk"` // NIM (mahasiswa) / NID (dosen) / kode_admin (admin)
 }
 
 func getEnv(key, fallback string) string {
@@ -197,29 +195,46 @@ func main() {
 		}
 		req.Username = strings.TrimSpace(req.Username)
 		req.Role = strings.TrimSpace(req.Role)
+		req.NomorInduk = strings.TrimSpace(req.NomorInduk)
 
 		if req.Username == "" || (req.Role != "admin" && req.Role != "dosen" && req.Role != "mahasiswa") {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "username dan role (admin/dosen/mahasiswa) wajib valid"})
 			return
 		}
+		if req.NomorInduk == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "NIM / NID / kode admin wajib diisi"})
+			return
+		}
 
-		// Pastikan tepat satu ID entitas yang sesuai role terisi agar relasi di tabel users konsisten
+		// Cari ID entitas berdasarkan nomor induk, supaya admin tidak perlu tahu ID database
+		var lookupSQL, labelInduk string
 		switch req.Role {
 		case "mahasiswa":
-			if req.IDMahasiswa == nil || req.IDDosen != nil || req.IDAdmin != nil {
-				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "role mahasiswa harus mengisi id_mahasiswa saja"})
-				return
-			}
+			lookupSQL, labelInduk = `SELECT id_mahasiswa FROM mahasiswa WHERE nim = ? LIMIT 1`, "NIM"
 		case "dosen":
-			if req.IDDosen == nil || req.IDMahasiswa != nil || req.IDAdmin != nil {
-				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "role dosen harus mengisi id_dosen saja"})
-				return
-			}
+			lookupSQL, labelInduk = `SELECT id_dosen FROM dosen WHERE nid = ? LIMIT 1`, "NID"
 		case "admin":
-			if req.IDAdmin == nil || req.IDMahasiswa != nil || req.IDDosen != nil {
-				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "role admin harus mengisi id_admin saja"})
-				return
-			}
+			lookupSQL, labelInduk = `SELECT id_admin FROM admin WHERE kode_admin = ? LIMIT 1`, "kode admin"
+		}
+		var refID int
+		err := db.QueryRow(lookupSQL, req.NomorInduk).Scan(&refID)
+		if err == sql.ErrNoRows {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": labelInduk + " tidak ditemukan untuk role " + req.Role})
+			return
+		}
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal mencari data pemilik akun"})
+			return
+		}
+
+		var idMhs, idDosen, idAdmin *int
+		switch req.Role {
+		case "mahasiswa":
+			idMhs = &refID
+		case "dosen":
+			idDosen = &refID
+		case "admin":
+			idAdmin = &refID
 		}
 
 		// Placeholder terkunci (bukan password aktif) sampai user menjalankan set-password
@@ -229,19 +244,17 @@ func main() {
 			return
 		}
 
-		res, err := db.Exec(`
+		_, err = db.Exec(`
 			INSERT INTO users (username, password, role, id_mahasiswa, id_dosen, id_admin)
 			VALUES (?, ?, ?, ?, ?, ?)
-		`, req.Username, string(lockedHash), req.Role, req.IDMahasiswa, req.IDDosen, req.IDAdmin)
+		`, req.Username, string(lockedHash), req.Role, idMhs, idDosen, idAdmin)
 		if err != nil {
-			writeJSON(w, http.StatusConflict, map[string]string{"error": "gagal menyimpan user (cek keunikan username/ID atau validitas foreign key)"})
+			writeJSON(w, http.StatusConflict, map[string]string{"error": "gagal menyimpan akun: username sudah dipakai atau pemilik " + labelInduk + " ini sudah punya akun"})
 			return
 		}
 
-		newID, _ := res.LastInsertId()
 		writeJSON(w, http.StatusCreated, map[string]any{
-			"message":  "akun berhasil dibuat; silakan minta pengguna menetapkan password sendiri",
-			"id_user":  newID,
+			"message":  "akun '" + req.Username + "' berhasil dibuat; berikan username ini kepada pemiliknya untuk membuat password sendiri",
 			"username": req.Username,
 			"role":     req.Role,
 		})

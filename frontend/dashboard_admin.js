@@ -56,15 +56,13 @@ document.getElementById("createUserForm").addEventListener("submit", async (e) =
   e.preventDefault();
   const username = document.getElementById("newUsername").value.trim();
   const role = document.getElementById("newRole").value;
-  const relRaw = document.getElementById("newRelId").value.trim();
-  const relNum = relRaw ? Number(relRaw) : null;
+  const nomorInduk = document.getElementById("newNomorInduk").value.trim();
 
+  // Admin cukup mengisi NIM / NID / Kode Admin; backend yang mencari datanya
   const payload = {
     username,
     role,
-    id_mahasiswa: role === "mahasiswa" ? relNum : null,
-    id_dosen: role === "dosen" ? relNum : null,
-    id_admin: role === "admin" ? relNum : null,
+    nomor_induk: nomorInduk,
   };
 
   try {
@@ -83,16 +81,27 @@ document.getElementById("createUserForm").addEventListener("submit", async (e) =
       data.message || `Akun '${username}' berhasil dibuat. Pengguna bisa mengatur password awal di menu Atur Password Awal.`
     );
     e.target.reset();
+    document.getElementById("labelNomorInduk").textContent = "NIM Mahasiswa";
   } catch {
     showDashAlert("error", "Gagal menghubungi server.");
   }
 });
 
+// Label nomor induk berubah mengikuti role yang dipilih
+const labelNomorInduk = {
+  mahasiswa: "NIM Mahasiswa",
+  dosen: "NID Dosen",
+  admin: "Kode Admin",
+};
+document.getElementById("newRole").addEventListener("change", (e) => {
+  document.getElementById("labelNomorInduk").textContent = labelNomorInduk[e.target.value];
+});
+
 // 2. Persetujuan KRS
 async function loadAdminKrs() {
   const status = encodeURIComponent(document.getElementById("adminKrsStatus").value);
-  const mhsId = encodeURIComponent(document.getElementById("adminKrsMhsId").value.trim());
-  const url = `${API_BASE}/api/admin/krs?page=${adminKrsPage}&limit=${pageLimit}&status=${status}&id_mahasiswa=${mhsId}`;
+  const cari = encodeURIComponent(document.getElementById("adminKrsCari").value.trim());
+  const url = `${API_BASE}/api/admin/krs?page=${adminKrsPage}&limit=${pageLimit}&status=${status}&q=${cari}`;
 
   try {
     const res = await fetch(url, { headers: authHeaders() });
@@ -108,13 +117,13 @@ async function loadAdminKrs() {
     if (!rows.length) {
       tbody.innerHTML = `<tr><td colspan="7">Tidak ada data KRS.</td></tr>`;
     } else {
-      rows.forEach((k) => {
-        const namaMhs = k.nama_mahasiswa || `Mhs #${k.id_mahasiswa}`;
-        const namaMk = k.nama_matakuliah || `MK #${k.id_matakuliah}`;
+      rows.forEach((k, i) => {
+        const namaMhs = k.nama_mahasiswa || "-";
+        const namaMk = k.nama_matakuliah || "-";
         const sem = k.tingkat_semester ?? "-";
         tbody.innerHTML += `
           <tr>
-            <td>${k.id_krs}</td>
+            <td>${(adminKrsPage - 1) * pageLimit + i + 1}</td>
             <td>${namaMhs}</td>
             <td>${k.nim || "-"}</td>
             <td>${namaMk}</td>
@@ -154,7 +163,7 @@ window.updateKrsStatus = async function (idKrs) {
       showDashAlert("error", data.error || "Gagal memperbarui status KRS.");
       return;
     }
-    showDashAlert("success", data.message || `Status KRS #${idKrs} diubah menjadi '${statusBaru}'.`);
+    showDashAlert("success", data.message || `Status KRS diubah menjadi '${statusBaru}'.`);
     loadAdminKrs();
   } catch {
     showDashAlert("error", "Gagal menghubungi server.");
@@ -179,8 +188,8 @@ document.getElementById("adminKrsNext").addEventListener("click", () => {
 // 3. Status Pembayaran BPP
 async function loadAdminBpp() {
   const status = encodeURIComponent(document.getElementById("adminBppStatus").value);
-  const mhsId = encodeURIComponent(document.getElementById("adminBppMhsId").value.trim());
-  const url = `${API_BASE}/api/admin/bpp?page=${adminBppPage}&limit=${pageLimit}&status=${status}&id_mahasiswa=${mhsId}`;
+  const cari = encodeURIComponent(document.getElementById("adminBppCari").value.trim());
+  const url = `${API_BASE}/api/admin/bpp?page=${adminBppPage}&limit=${pageLimit}&status=${status}&q=${cari}`;
 
   try {
     const res = await fetch(url, { headers: authHeaders() });
@@ -196,13 +205,13 @@ async function loadAdminBpp() {
     if (!rows.length) {
       tbody.innerHTML = `<tr><td colspan="7">Tidak ada data pembayaran BPP.</td></tr>`;
     } else {
-      rows.forEach((b) => {
-        const idBayar = b.id_bayar;
-        const namaMhs = b.nama_mahasiswa || `Mhs #${b.id_mahasiswa}`;
+      rows.forEach((b, i) => {
+        const idBayar = b.id_bayar; // dipakai di belakang layar, tidak ditampilkan
+        const namaMhs = b.nama_mahasiswa || "-";
         const nominal = b.total_harga ?? 0;
         tbody.innerHTML += `
           <tr>
-            <td>${idBayar}</td>
+            <td>${(adminBppPage - 1) * pageLimit + i + 1}</td>
             <td>${namaMhs}</td>
             <td>${b.nim || "-"}</td>
             <td>${b.tingkat_semester}</td>
@@ -242,7 +251,7 @@ window.updateBppStatus = async function (idBayar) {
       showDashAlert("error", data.error || "Gagal memperbarui status pembayaran BPP.");
       return;
     }
-    showDashAlert("success", data.message || `Status BPP #${idBayar} diubah menjadi '${statusBaru}'.`);
+    showDashAlert("success", data.message || `Status BPP diubah menjadi '${statusBaru}'.`);
     loadAdminBpp();
   } catch {
     showDashAlert("error", "Gagal menghubungi server.");
@@ -305,11 +314,11 @@ async function loadLaporanTunggak() {
     if (!items.length) {
       detailBody.innerHTML = `<tr><td colspan="7">Tidak ada pembayaran berstatus ditunda atau gagal.</td></tr>`;
     } else {
-      items.forEach((d) => {
-        const namaMhs = d.nama_lengkap || `Mhs #${d.id_mahasiswa}`;
+      items.forEach((d, i) => {
+        const namaMhs = d.nama_lengkap || "-";
         detailBody.innerHTML += `
           <tr>
-            <td>${d.id_bayar}</td>
+            <td>${(tunggakPage - 1) * pageLimit + i + 1}</td>
             <td>${namaMhs}</td>
             <td>${d.nim || "-"}</td>
             <td>${d.tingkat_semester}</td>

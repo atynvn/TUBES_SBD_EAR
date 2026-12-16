@@ -11,7 +11,7 @@ let krsPage = 1;
 const krsLimit = 10;
 
 document.getElementById("userInfo").textContent =
-  `Login sebagai: ${session.username} | Role: ${session.role} | ID Mahasiswa: ${mhsId}`;
+  `Login sebagai: ${session.username} | Role: ${session.role}`;
 
 document.getElementById("logoutBtn").addEventListener("click", () => {
   localStorage.removeItem("kampus_session");
@@ -71,16 +71,16 @@ async function loadMatakuliah() {
       tbody.innerHTML = `<tr><td colspan="4">Tidak ada mata kuliah.</td></tr>`;
       return;
     }
-    rows.forEach((mk) => {
+    rows.forEach((mk, i) => {
       const idMk = mk.id_matakuliah;
       const namaMk = mk.nama_matakuliah || "-";
       const sks = mk.jumlah_sks ?? "-";
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${idMk}</td>
+        <td>${i + 1}</td>
         <td>${namaMk}</td>
         <td>${sks}</td>
-        <td><button type="button" class="btn-sm primary" onclick="pilihMk(${idMk})">Pilih MK</button></td>
+        <td><button type="button" class="btn-sm primary" onclick="pilihMk(${idMk}, '${namaMk.replace(/'/g, "\\'")}')">Pilih MK</button></td>
       `;
       tbody.appendChild(tr);
     });
@@ -91,6 +91,7 @@ async function loadMatakuliah() {
 
 window.pilihMk = function (idMk) {
   document.getElementById("krsIdMk").value = idMk;
+  document.getElementById("krsNamaMk").value = namaMk;
   document.getElementById("krsSemester").focus();
 };
 
