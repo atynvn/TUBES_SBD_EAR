@@ -7,8 +7,10 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	_ "github.com/go-sql-driver/mysql"
 	"golang.org/x/crypto/bcrypt"
@@ -19,9 +21,41 @@ type LoginRequest struct {
 	Password string `json:"password"`
 }
 
-type SetPasswordRequest struct {
-	Username    string `json:"username"`
-	NewPassword string `json:"new_password"`
+// Aktivasi akun: user membuat password sendiri satu kali,
+// dengan membuktikan bahwa dia pemilik akun (nomor induk + tanggal lahir).
+type AktivasiRequest struct {
+	Username           string `json:"username"`
+	NomorInduk         string `json:"nomor_induk"`   // NIM / NID / kode_admin
+	TanggalLahir       string `json:"tanggal_lahir"` // format YYYY-MM-DD
+	Password           string `json:"password"`
+	KonfirmasiPassword string `json:"konfirmasi_password"`
+}
+
+type ResetPasswordRequest struct {
+	Username string `json:"username"`
+}
+
+// validasiPassword: minimal 8 karakter, mengandung huruf dan angka
+func validasiPassword(pw string) string {
+	if len(pw) < 8 {
+		return "password minimal 8 karakter"
+	}
+	if len(pw) > 72 {
+		return "password maksimal 72 karakter"
+	}
+	adaHuruf, adaAngka := false, false
+	for _, c := range pw {
+		switch {
+		case unicode.IsLetter(c):
+			adaHuruf = true
+		case unicode.IsDigit(c):
+			adaAngka = true
+		}
+	}
+	if !adaHuruf || !adaAngka {
+		return "password harus mengandung huruf dan angka"
+	}
+	return ""
 }
 
 type CreateUserRequest struct {
@@ -106,7 +140,7 @@ func main() {
 		var (
 			idUser   int
 			username string
-			hashPass string
+			hashPass sql.NullString // NULL = akun belum diaktivasi
 			role     string
 			idMhs    sql.NullInt64
 			idDosen  sql.NullInt64
@@ -129,7 +163,15 @@ func main() {
 			return
 		}
 
-		if err := bcrypt.CompareHashAndPassword([]byte(hashPass), []byte(req.Password)); err != nil {
+		if !hashPass.Valid {
+			writeJSON(w, http.StatusForbidden, map[string]string{
+				"error": "akun belum diaktivasi. Silakan aktivasi akun terlebih dahulu.",
+				"kode":  "belum_aktivasi",
+			})
+			return
+		}
+
+		if err := bcrypt.CompareHashAndPassword([]byte(hashPass.String), []byte(req.Password)); err != nil {
 			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "username atau password salah"})
 			return
 		}
@@ -145,44 +187,141 @@ func main() {
 		})
 	})
 
-	// 2. Pengguna membuat / mengatur ulang password sendiri (di-hash bcrypt)
-	mux.HandleFunc("POST /api/auth/set-password", func(w http.ResponseWriter, r *http.Request) {
-		var req SetPasswordRequest
+	// 2. Aktivasi akun: user membuat password sendiri, HANYA SEKALI (saat password masih NULL)
+	mux.HandleFunc("POST /api/auth/aktivasi", func(w http.ResponseWriter, r *http.Request) {
+		var req AktivasiRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format JSON tidak valid"})
 			return
 		}
 		req.Username = strings.TrimSpace(req.Username)
-		if req.Username == "" || len(req.NewPassword) < 6 {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "username wajib diisi dan password minimal 6 karakter"})
+		req.NomorInduk = strings.TrimSpace(req.NomorInduk)
+		req.TanggalLahir = strings.TrimSpace(req.TanggalLahir)
+
+		if req.Username == "" || req.NomorInduk == "" || req.TanggalLahir == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "username, nomor induk, dan tanggal lahir wajib diisi"})
+			return
+		}
+		if _, err := time.Parse("2006-01-02", req.TanggalLahir); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format tanggal lahir tidak valid (YYYY-MM-DD)"})
+			return
+		}
+		if pesan := validasiPassword(req.Password); pesan != "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": pesan})
+			return
+		}
+		if req.Password != req.KonfirmasiPassword {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "konfirmasi password tidak sama"})
 			return
 		}
 
-		hashed, err := bcrypt.GenerateFromPassword([]byte(req.NewPassword), bcrypt.DefaultCost)
+		// Ambil akun beserta nomor induk & tanggal lahir pemiliknya (sesuai role)
+		var (
+			idUser       int
+			sudahAktif   bool
+			nomorInduk   sql.NullString
+			tanggalLahir sql.NullTime
+		)
+		err := db.QueryRow(`
+			SELECT u.id_user,
+			       u.password IS NOT NULL AS sudah_aktif,
+			       COALESCE(m.nim, d.nid, a.kode_admin) AS nomor_induk,
+			       COALESCE(m.tanggal_lahir, d.tanggal_lahir, a.tanggal_lahir) AS tanggal_lahir
+			FROM users u
+			LEFT JOIN mahasiswa m ON m.id_mahasiswa = u.id_mahasiswa
+			LEFT JOIN dosen d     ON d.id_dosen     = u.id_dosen
+			LEFT JOIN admin a     ON a.id_admin     = u.id_admin
+			WHERE u.username = ?
+			LIMIT 1
+		`, req.Username).Scan(&idUser, &sudahAktif, &nomorInduk, &tanggalLahir)
+
+		// Pesan dibuat umum agar tidak membocorkan data mana yang salah
+		const pesanTidakCocok = "data verifikasi tidak cocok. Periksa kembali username, nomor induk, dan tanggal lahir."
+		if err == sql.ErrNoRows {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": pesanTidakCocok})
+			return
+		}
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "kesalahan server saat aktivasi"})
+			return
+		}
+		if !nomorInduk.Valid || !tanggalLahir.Valid ||
+			nomorInduk.String != req.NomorInduk ||
+			tanggalLahir.Time.Format("2006-01-02") != req.TanggalLahir {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": pesanTidakCocok})
+			return
+		}
+		if sudahAktif {
+			writeJSON(w, http.StatusConflict, map[string]string{"error": "akun sudah aktif. Jika lupa password, hubungi admin untuk reset password."})
+			return
+		}
+
+		hashed, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal meng-hash password"})
 			return
 		}
 
-		res, err := db.Exec(`UPDATE users SET password = ? WHERE username = ?`, string(hashed), req.Username)
+		// "AND password IS NULL" memastikan aktivasi hanya bisa terjadi sekali
+		res, err := db.Exec(`UPDATE users SET password = ? WHERE id_user = ? AND password IS NULL`, string(hashed), idUser)
 		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal memperbarui password"})
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal menyimpan password"})
 			return
 		}
-
-		affected, _ := res.RowsAffected()
-		if affected == 0 {
-			writeJSON(w, http.StatusNotFound, map[string]string{"error": "username tidak ditemukan"})
+		if affected, _ := res.RowsAffected(); affected == 0 {
+			writeJSON(w, http.StatusConflict, map[string]string{"error": "akun sudah aktif. Jika lupa password, hubungi admin untuk reset password."})
 			return
 		}
 
 		writeJSON(w, http.StatusOK, map[string]string{
-			"message":  "password berhasil disimpan",
+			"message":  "akun berhasil diaktivasi, silakan login",
 			"username": req.Username,
 		})
 	})
 
-	// 3. Admin membuatkan username + role + relasi id (password awal terkunci hingga user set-password)
+	// 2b. Admin me-reset password akun (password kembali NULL, user harus aktivasi ulang)
+	mux.HandleFunc("PATCH /api/admin/users/reset-password", func(w http.ResponseWriter, r *http.Request) {
+		if !requireRole(w, r, "admin") {
+			return
+		}
+		var req ResetPasswordRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format JSON tidak valid"})
+			return
+		}
+		req.Username = strings.TrimSpace(req.Username)
+		if req.Username == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "username wajib diisi"})
+			return
+		}
+
+		// Admin tidak boleh me-reset akunnya sendiri lewat fitur ini
+		var idTarget int
+		err := db.QueryRow(`SELECT id_user FROM users WHERE username = ? LIMIT 1`, req.Username).Scan(&idTarget)
+		if err == sql.ErrNoRows {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "username tidak ditemukan"})
+			return
+		}
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal mencari akun"})
+			return
+		}
+		if strings.TrimSpace(r.Header.Get("X-User-ID")) == strconv.Itoa(idTarget) {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "admin tidak boleh me-reset password akunnya sendiri"})
+			return
+		}
+
+		if _, err := db.Exec(`UPDATE users SET password = NULL WHERE id_user = ?`, idTarget); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal me-reset password"})
+			return
+		}
+
+		writeJSON(w, http.StatusOK, map[string]string{
+			"message": "password akun '" + req.Username + "' berhasil di-reset. Minta pemilik akun melakukan aktivasi ulang.",
+		})
+	})
+
+	// 3. Admin membuatkan username + role (password masih kosong/NULL sampai user aktivasi)
 	mux.HandleFunc("POST /api/admin/users", func(w http.ResponseWriter, r *http.Request) {
 		if !requireRole(w, r, "admin") {
 			return
@@ -237,24 +376,18 @@ func main() {
 			idAdmin = &refID
 		}
 
-		// Placeholder terkunci (bukan password aktif) sampai user menjalankan set-password
-		lockedHash, err := bcrypt.GenerateFromPassword([]byte("!LOCKED_INITIAL_ACCOUNT!"), bcrypt.DefaultCost)
-		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membuat akun awal"})
-			return
-		}
-
+		// Password dibiarkan NULL: pemilik akun akan membuatnya sendiri lewat Aktivasi Akun
 		_, err = db.Exec(`
 			INSERT INTO users (username, password, role, id_mahasiswa, id_dosen, id_admin)
-			VALUES (?, ?, ?, ?, ?, ?)
-		`, req.Username, string(lockedHash), req.Role, idMhs, idDosen, idAdmin)
+			VALUES (?, NULL, ?, ?, ?, ?)
+		`, req.Username, req.Role, idMhs, idDosen, idAdmin)
 		if err != nil {
 			writeJSON(w, http.StatusConflict, map[string]string{"error": "gagal menyimpan akun: username sudah dipakai atau pemilik " + labelInduk + " ini sudah punya akun"})
 			return
 		}
 
 		writeJSON(w, http.StatusCreated, map[string]any{
-			"message":  "akun '" + req.Username + "' berhasil dibuat; berikan username ini kepada pemiliknya untuk membuat password sendiri",
+			"message":  "akun '" + req.Username + "' berhasil dibuat; berikan username ini kepada pemiliknya untuk aktivasi akun",
 			"username": req.Username,
 			"role":     req.Role,
 		})

@@ -78,10 +78,35 @@ document.getElementById("createUserForm").addEventListener("submit", async (e) =
     }
     showDashAlert(
       "success",
-      data.message || `Akun '${username}' berhasil dibuat. Pengguna bisa mengatur password awal di menu Atur Password Awal.`
+      data.message || `Akun '${username}' berhasil dibuat. Pemilik akun bisa membuat password lewat menu Aktivasi Akun.`
     );
     e.target.reset();
     document.getElementById("labelNomorInduk").textContent = "NIM Mahasiswa";
+  } catch {
+    showDashAlert("error", "Gagal menghubungi server.");
+  }
+});
+
+// 1b. Reset password akun (password dikosongkan, user aktivasi ulang)
+document.getElementById("resetPasswordForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("resetUsername").value.trim();
+  if (!confirm(`Reset password akun "${username}"? Pemilik akun harus aktivasi ulang.`)) {
+    return;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/users/reset-password`, {
+      method: "PATCH",
+      headers: authHeaders(),
+      body: JSON.stringify({ username }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showDashAlert("error", data.error || "Gagal me-reset password.");
+      return;
+    }
+    showDashAlert("success", data.message || "Password berhasil di-reset.");
+    e.target.reset();
   } catch {
     showDashAlert("error", "Gagal menghubungi server.");
   }

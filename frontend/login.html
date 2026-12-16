@@ -17,7 +17,7 @@
 
       <div class="tab-bar" role="tablist">
         <button type="button" id="tabLogin" class="tab-btn active">Login</button>
-        <button type="button" id="tabSetPass" class="tab-btn">Atur Password Awal</button>
+        <button type="button" id="tabAktivasi" class="tab-btn">Aktivasi Akun</button>
       </div>
 
       <!-- Form Login -->
@@ -49,32 +49,64 @@
         <button type="submit" id="loginBtn" class="btn-primary">Masuk</button>
       </form>
 
-      <!-- Form Buat / Atur Password Pertama Kali -->
-      <form id="setPasswordForm" class="hidden">
+      <!-- Form Aktivasi Akun (membuat password pertama kali, hanya sekali) -->
+      <form id="aktivasiForm" class="hidden">
+        <p class="subtitle" style="margin-bottom:14px;">
+          Untuk akun baru dari admin. Buktikan bahwa ini akunmu dengan nomor induk dan tanggal lahir,
+          lalu buat password sendiri. Aktivasi hanya bisa dilakukan <strong>satu kali</strong>.
+        </p>
+
         <div class="form-group">
-          <label for="setUsername">Username (dari Admin)</label>
+          <label for="aktUsername">Username (dari Admin)</label>
           <input
             type="text"
-            id="setUsername"
-            name="username"
+            id="aktUsername"
             placeholder="Masukkan username yang diberikan admin"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="aktNomorInduk">NIM / NID / Kode Admin</label>
+          <input
+            type="text"
+            id="aktNomorInduk"
+            placeholder="Mahasiswa: NIM, Dosen: NID, Admin: kode admin"
             required
           />
         </div>
 
         <div class="form-group">
-          <label for="newPassword">Password Baru (min. 6 karakter)</label>
+          <label for="aktTanggalLahir">Tanggal Lahir</label>
+          <input type="date" id="aktTanggalLahir" required />
+        </div>
+
+        <div class="form-group">
+          <label for="aktPassword">Password Baru</label>
           <input
             type="password"
-            id="newPassword"
-            name="new_password"
-            placeholder="Buat password baru"
-            minlength="6"
+            id="aktPassword"
+            placeholder="Minimal 8 karakter, berisi huruf dan angka"
+            minlength="8"
             required
+            autocomplete="new-password"
           />
         </div>
 
-        <button type="submit" id="setPassBtn" class="btn-primary">Simpan Password</button>
+        <div class="form-group">
+          <label for="aktKonfirmasi">Konfirmasi Password Baru</label>
+          <input
+            type="password"
+            id="aktKonfirmasi"
+            placeholder="Ketik ulang password baru"
+            minlength="8"
+            required
+            autocomplete="new-password"
+          />
+        </div>
+
+        <button type="submit" id="aktivasiBtn" class="btn-primary">Aktivasi Akun</button>
       </form>
 
       <div id="alertBox" class="alert" role="alert"></div>
@@ -82,11 +114,12 @@
       <div class="help-box">
         <strong>Belum punya akun?</strong> Akses aplikasi hanya untuk mahasiswa, dosen, dan staf/admin kampus.
         Silakan hubungi <strong>Admin</strong> terlebih dahulu untuk pembuatan akun dan username.
+        <br />
+        <strong>Lupa password?</strong> Hubungi admin untuk reset password, lalu lakukan aktivasi ulang.
       </div>
     </section>
   </main>
-  
-  <script src="login.js"></script>
 
+  <script src="login.js"></script>
 </body>
 </html>

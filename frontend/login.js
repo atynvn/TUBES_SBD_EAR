@@ -1,9 +1,9 @@
 const API_BASE = "http://localhost:8080";
 
 const tabLogin = document.getElementById("tabLogin");
-const tabSetPass = document.getElementById("tabSetPass");
+const tabAktivasi = document.getElementById("tabAktivasi");
 const loginForm = document.getElementById("loginForm");
-const setPasswordForm = document.getElementById("setPasswordForm");
+const aktivasiForm = document.getElementById("aktivasiForm");
 const alertBox = document.getElementById("alertBox");
 
 function showAlert(type, message) {
@@ -16,22 +16,26 @@ function clearAlert() {
   alertBox.textContent = "";
 }
 
-tabLogin.addEventListener("click", () => {
+function bukaTabLogin() {
   clearAlert();
   tabLogin.classList.add("active");
-  tabSetPass.classList.remove("active");
+  tabAktivasi.classList.remove("active");
   loginForm.classList.remove("hidden");
-  setPasswordForm.classList.add("hidden");
-});
+  aktivasiForm.classList.add("hidden");
+}
 
-tabSetPass.addEventListener("click", () => {
+function bukaTabAktivasi() {
   clearAlert();
-  tabSetPass.classList.add("active");
+  tabAktivasi.classList.add("active");
   tabLogin.classList.remove("active");
-  setPasswordForm.classList.remove("hidden");
+  aktivasiForm.classList.remove("hidden");
   loginForm.classList.add("hidden");
-});
+}
 
+tabLogin.addEventListener("click", bukaTabLogin);
+tabAktivasi.addEventListener("click", bukaTabAktivasi);
+
+// ===================== LOGIN =====================
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
@@ -52,6 +56,17 @@ loginForm.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload),
     });
     const data = await res.json();
+
+    // Akun ada tetapi belum punya password -> arahkan ke tab Aktivasi
+    if (res.status === 403 && data.kode === "belum_aktivasi") {
+      bukaTabAktivasi();
+      document.getElementById("aktUsername").value = payload.username;
+      showAlert(
+        "info",
+        "Akun ini belum diaktivasi. Lengkapi data di bawah untuk membuat password pertama kali."
+      );
+      return;
+    }
 
     if (!res.ok) {
       showAlert(
@@ -87,21 +102,38 @@ loginForm.addEventListener("submit", async (e) => {
   }
 });
 
-setPasswordForm.addEventListener("submit", async (e) => {
+// ===================== AKTIVASI AKUN =====================
+aktivasiForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
 
-  const btn = document.getElementById("setPassBtn");
+  const password = document.getElementById("aktPassword").value;
+  const konfirmasi = document.getElementById("aktKonfirmasi").value;
+
+  // Validasi di sisi browser (backend tetap memvalidasi ulang)
+  if (password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+    showAlert("error", "Password minimal 8 karakter dan harus mengandung huruf dan angka.");
+    return;
+  }
+  if (password !== konfirmasi) {
+    showAlert("error", "Konfirmasi password tidak sama.");
+    return;
+  }
+
+  const btn = document.getElementById("aktivasiBtn");
   btn.disabled = true;
-  btn.textContent = "Menyimpan...";
+  btn.textContent = "Memproses...";
 
   const payload = {
-    username: document.getElementById("setUsername").value.trim(),
-    new_password: document.getElementById("newPassword").value,
+    username: document.getElementById("aktUsername").value.trim(),
+    nomor_induk: document.getElementById("aktNomorInduk").value.trim(),
+    tanggal_lahir: document.getElementById("aktTanggalLahir").value, // format YYYY-MM-DD
+    password,
+    konfirmasi_password: konfirmasi,
   };
 
   try {
-    const res = await fetch(`${API_BASE}/api/auth/set-password`, {
+    const res = await fetch(`${API_BASE}/api/auth/aktivasi`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -109,19 +141,19 @@ setPasswordForm.addEventListener("submit", async (e) => {
     const data = await res.json();
 
     if (!res.ok) {
-      showAlert("error", data.error || "Gagal menyimpan password.");
+      showAlert("error", data.error || "Aktivasi gagal.");
       return;
     }
 
-    showAlert(
-      "success",
-      `Password untuk username "${data.username}" berhasil disimpan. Silakan pindah ke tab Login untuk masuk.`
-    );
-    setPasswordForm.reset();
+    const username = payload.username;
+    aktivasiForm.reset();
+    bukaTabLogin();
+    document.getElementById("loginUsername").value = username;
+    showAlert("success", `Akun "${username}" berhasil diaktivasi. Silakan login dengan password barumu.`);
   } catch (err) {
     showAlert("error", "Tidak dapat terhubung ke server backend (http://localhost:8080).");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Simpan Password";
+    btn.textContent = "Aktivasi Akun";
   }
 });
