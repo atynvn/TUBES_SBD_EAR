@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Mahasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard_mahasiswa.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Dashboard Mahasiswa</h1>
+        <div id="userInfo" class="meta">Memuat sesi...</div>
+      </div>
+      <button type="button" id="logoutBtn" class="btn-logout">Keluar</button>
+    </header>
+
+    <div class="nav-tabs">
+      <button type="button" class="nav-btn active" data-tab="krs">Pengisian & KRS Saya</button>
+      <button type="button" class="nav-btn" data-tab="bpp">Pembayaran BPP</button>
+      <button type="button" class="nav-btn" data-tab="laporan">Laporan BPP Lunas</button>
+    </div>
+
+    <div id="dashAlert" class="alert" role="alert"></div>
+
+    <!-- Tab 1: KRS -->
+    <section id="tab-krs" class="panel">
+      <h2>Ajukan Mata Kuliah ke KRS</h2>
+      <form id="krsSubmitForm" class="row-grid">
+        <div class="form-group">
+          <label for="krsIdMk">ID Mata Kuliah</label>
+          <input type="number" id="krsIdMk" min="1" placeholder="Contoh: 1" required />
+        </div>
+        <div class="form-group">
+          <label for="krsSemester">Semester</label>
+          <input type="number" id="krsSemester" min="1" placeholder="Contoh: 3" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary" style="margin-top:0;">Submit KRS</button>
+        </div>
+      </form>
+
+      <h2 style="margin-top:20px;">Daftar Mata Kuliah Tersedia</h2>
+      <div class="row-grid">
+        <div class="form-group">
+          <label for="mkSearch">Cari Mata Kuliah</label>
+          <input type="text" id="mkSearch" placeholder="Nama / kode MK..." />
+        </div>
+        <div class="form-group">
+          <label for="mkSemesterFilter">Filter Semester</label>
+          <input type="number" id="mkSemesterFilter" min="1" placeholder="Semua" />
+        </div>
+        <div class="form-group">
+          <button type="button" id="btnLoadMk" class="btn-sm primary" style="padding:10px 14px;">Cari MK</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID MK</th>
+            <th>Nama Mata Kuliah</th>
+            <th>SKS</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="mkTableBody"></tbody>
+      </table>
+
+      <h2 style="margin-top:24px;">KRS Saya (Menunggu / Disetujui / Ditolak)</h2>
+      <div class="row-grid">
+        <div class="form-group">
+          <label for="krsStatusFilter">Status Persetujuan</label>
+          <select id="krsStatusFilter" class="form-select">
+            <option value="">Semua</option>
+            <option value="menunggu">menunggu</option>
+            <option value="disetujui">disetujui</option>
+            <option value="ditolak">ditolak</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button type="button" id="btnLoadKrs" class="btn-sm primary" style="padding:10px 14px;">Muat KRS</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID KRS</th>
+            <th>Mata Kuliah</th>
+            <th>SKS</th>
+            <th>Semester</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="krsTableBody"></tbody>
+      </table>
+      <div class="pager">
+        <span id="krsPageInfo">Halaman 1</span>
+        <div>
+          <button type="button" id="krsPrev" class="btn-sm">Sebelumnya</button>
+          <button type="button" id="krsNext" class="btn-sm">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Pembayaran BPP -->
+    <section id="tab-bpp" class="panel hidden">
+      <h2>Bayar / Catat Pembayaran BPP</h2>
+      <form id="bppForm" class="row-grid">
+        <div class="form-group">
+          <label for="bppSemester">Tingkat Semester</label>
+          <input type="number" id="bppSemester" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="bppJumlah">Jumlah Bayar (Rp)</label>
+          <input type="number" id="bppJumlah" min="1" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="bppMetode">Metode Bayar</label>
+          <input type="text" id="bppMetode" placeholder="Transfer Bank / VA" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary" style="margin-top:0;">Kirim Pembayaran</button>
+        </div>
+      </form>
+
+      <h2 style="margin-top:20px;">Riwayat Pembayaran BPP Saya</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Semester</th>
+            <th>Nominal</th>
+            <th>Metode</th>
+            <th>Status</th>
+            <th>Tanggal</th>
+          </tr>
+        </thead>
+        <tbody id="bppTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Tab 3: Laporan Agregasi BPP Lunas -->
+    <section id="tab-laporan" class="panel hidden">
+      <h2>Laporan Pembayaran BPP Lunas</h2>
+      <p class="meta" style="margin-bottom:12px;">
+        Menampilkan pembayaran berstatus <strong>lunas</strong> saja beserta total nominal & jumlah transaksi per bulan.
+      </p>
+      <div class="row-grid">
+        <div class="form-group">
+          <label for="lapBulan">Filter Bulan (YYYY-MM)</label>
+          <input type="text" id="lapBulan" placeholder="Contoh: 2026-12" />
+        </div>
+        <div class="form-group">
+          <button type="button" id="btnLoadLaporan" class="btn-sm primary" style="padding:10px 14px;">Tampilkan Laporan</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Transaksi Lunas</div>
+          <div id="lapTotalCount" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Nominal Lunas</div>
+          <div id="lapTotalNominal" class="stat-val">Rp 0</div>
+        </div>
+      </div>
+
+      <h3>Ringkasan per Bulan</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Bulan</th>
+            <th>Jumlah Transaksi</th>
+            <th>Total Nominal</th>
+          </tr>
+        </thead>
+        <tbody id="lapBulanBody"></tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">Rincian Pembayaran Lunas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID Bayar</th>
+            <th>Semester</th>
+            <th>Nominal</th>
+            <th>Status</th>
+            <th>Tanggal Bayar</th>
+          </tr>
+        </thead>
+        <tbody id="lapDetailBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="dashboard_mahasiswa.js"></script>
+</body>
+</html>

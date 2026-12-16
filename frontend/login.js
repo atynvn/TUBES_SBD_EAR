@@ -69,11 +69,11 @@ loginForm.addEventListener("submit", async (e) => {
 
     setTimeout(() => {
       if (data.role === "mahasiswa") {
-        window.location.href = "mahasiswa.html";
+        window.location.href = "dashboard_mahasiswa.html";
       } else if (data.role === "dosen") {
-        window.location.href = "dosen.html";
+        window.location.href = "dashboard_dosen.html";
       } else if (data.role === "admin") {
-        window.location.href = "admin.html";
+        window.location.href = "dashboard_admin.html";
       }
     }, 700);
   } catch (err) {

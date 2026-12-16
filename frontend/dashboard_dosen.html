@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Dosen</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard_dosen.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Dashboard Dosen</h1>
+        <div id="userInfo" class="meta">Memuat sesi...</div>
+      </div>
+      <button type="button" id="logoutBtn" class="btn-logout">Keluar</button>
+    </header>
+
+    <div class="nav-tabs">
+      <button type="button" class="nav-btn active" data-tab="prodi">Pemilihan Prodi</button>
+      <button type="button" class="nav-btn" data-tab="matakuliah">Pemilihan Mata Kuliah Ampu</button>
+      <button type="button" class="nav-btn" data-tab="top10">Laporan Top 10 IPK</button>
+    </div>
+
+    <div id="dashAlert" class="alert" role="alert"></div>
+
+    <!-- Tab 1: Pemilihan Prodi -->
+    <section id="tab-prodi" class="panel">
+      <h2>Tetapkan Prodi yang Diajar</h2>
+      <form id="prodiForm" class="row-grid">
+        <div class="form-group">
+          <label for="inputIdProdi">ID Prodi</label>
+          <input type="number" id="inputIdProdi" min="1" placeholder="Contoh: 1" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary" style="margin-top:0;">Simpan Prodi</button>
+        </div>
+      </form>
+
+      <h3 style="margin-top:16px;">Prodi Terdaftar untuk Dosen Ini</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID Prodi</th>
+            <th>Nama Prodi</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="prodiTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Tab 2: Pemilihan Mata Kuliah Ampu -->
+    <section id="tab-matakuliah" class="panel hidden">
+      <h2>Pilih Mata Kuliah yang Diampu</h2>
+      <form id="mkAmpuForm" class="row-grid">
+        <div class="form-group">
+          <label for="inputIdMk">ID Mata Kuliah</label>
+          <input type="number" id="inputIdMk" min="1" placeholder="Contoh: 1" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary" style="margin-top:0;">Tambah MK Ampu</button>
+        </div>
+      </form>
+
+      <h3 style="margin-top:16px;">Mata Kuliah Ampu Saya</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID MK</th>
+            <th>Nama Mata Kuliah</th>
+            <th>SKS</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="mkAmpuTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Tab 3: Laporan Top 10 IPK per Prodi -->
+    <section id="tab-top10" class="panel hidden">
+      <h2>Laporan 10 Mahasiswa IPK Tertinggi per Prodi</h2>
+      <p class="meta" style="margin-bottom:12px;">
+        Pilih prodi terlebih dahulu untuk menampilkan maksimal 10 mahasiswa dengan IPK tertinggi (nama, NIM, dan IPK).
+      </p>
+      <div class="row-grid">
+        <div class="form-group">
+          <label for="selectProdiLaporan">Pilih Prodi</label>
+          <select id="selectProdiLaporan" class="form-select">
+            <option value="">-- Pilih Prodi --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button type="button" id="btnLoadTop10" class="btn-sm primary" style="padding:10px 14px;">Tampilkan Top 10</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Lengkap</th>
+            <th>NIM</th>
+            <th>IPK</th>
+          </tr>
+        </thead>
+        <tbody id="top10TableBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="dashboard_dosen.js"></script>
+</body>
+</html>
