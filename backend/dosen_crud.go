@@ -20,8 +20,9 @@ type DosenMKRequest struct {
 
 func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 	ensureDosenAccess := func(w http.ResponseWriter, r *http.Request, targetID int) bool {
-		actorID, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
-		if err != nil || actorID <= 0 || actorID != targetID {
+		// Identitas dosen diambil dari token login, bukan dari header yang bisa dipalsukan
+		actorID, err := refIDDariToken(r)
+		if err != nil || actorID != targetID {
 			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen tidak cocok"})
 			return false
 		}
@@ -163,8 +164,8 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dp tidak valid"})
 			return
 		}
-		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
-		if err != nil || idDosen <= 0 {
+		idDosen, err := refIDDariToken(r)
+		if err != nil {
 			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
 			return
 		}
@@ -212,8 +213,8 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dp tidak valid"})
 			return
 		}
-		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
-		if err != nil || idDosen <= 0 {
+		idDosen, err := refIDDariToken(r)
+		if err != nil {
 			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
 			return
 		}
@@ -376,8 +377,8 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_pengampu tidak valid"})
 			return
 		}
-		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
-		if err != nil || idDosen <= 0 {
+		idDosen, err := refIDDariToken(r)
+		if err != nil {
 			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
 			return
 		}
@@ -425,8 +426,8 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_pengampu tidak valid"})
 			return
 		}
-		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
-		if err != nil || idDosen <= 0 {
+		idDosen, err := refIDDariToken(r)
+		if err != nil {
 			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
 			return
 		}
@@ -448,17 +449,4 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			"id_pengampu": idAmp,
 		})
 	})
-}
-
-func requireRole(w http.ResponseWriter, r *http.Request, allowedRoles ...string) bool {
-	role := strings.ToLower(strings.TrimSpace(r.Header.Get("X-User-Role")))
-	for _, allowed := range allowedRoles {
-		if role == strings.ToLower(allowed) {
-			return true
-		}
-	}
-	writeJSON(w, http.StatusForbidden, map[string]string{
-		"error": "akses ditolak: fitur ini khusus untuk role yang diizinkan",
-	})
-	return false
 }

@@ -7,7 +7,6 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -82,7 +81,7 @@ func withCORS(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-User-Role, X-Mahasiswa-ID, X-Dosen-ID, X-User-ID")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return
@@ -98,6 +97,7 @@ func main() {
 	dbPass := getEnv("DB_PASS", "")
 	dbName := getEnv("DB_NAME", "kampus_baru")
 	appPort := getEnv("PORT", "8080")
+	initJWT()
 
 	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true&loc=Local", dbUser, dbPass, dbHost, dbPort, dbName)
 	db, err := sql.Open("mysql", dsn)
@@ -176,8 +176,25 @@ func main() {
 			return
 		}
 
+		// ref_id = id entitas sesuai role, disimpan di dalam token
+		refID := 0
+		switch role {
+		case "mahasiswa":
+			refID = int(idMhs.Int64)
+		case "dosen":
+			refID = int(idDosen.Int64)
+		case "admin":
+			refID = int(idAdmin.Int64)
+		}
+		token, err := buatToken(idUser, username, role, refID)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membuat token login"})
+			return
+		}
+
 		writeJSON(w, http.StatusOK, map[string]any{
 			"message":      "login berhasil",
+			"token":        token,
 			"id_user":      idUser,
 			"username":     username,
 			"role":         role,
@@ -306,7 +323,8 @@ func main() {
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal mencari akun"})
 			return
 		}
-		if strings.TrimSpace(r.Header.Get("X-User-ID")) == strconv.Itoa(idTarget) {
+		claims, _ := ambilClaims(r) // sudah dipastikan sah oleh requireRole
+		if claims != nil && claims.Sub == idTarget {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "admin tidak boleh me-reset password akunnya sendiri"})
 			return
 		}

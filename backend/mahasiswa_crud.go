@@ -40,11 +40,11 @@ func parsePagination(r *http.Request) (page int, limit int, offset int) {
 }
 
 func ensureSameMahasiswa(w http.ResponseWriter, r *http.Request, targetID int) bool {
-	actorStr := strings.TrimSpace(r.Header.Get("X-Mahasiswa-ID"))
-	actorID, err := strconv.Atoi(actorStr)
-	if err != nil || actorID <= 0 {
-		writeJSON(w, http.StatusForbidden, map[string]string{
-			"error": "akses ditolak: identitas mahasiswa (X-Mahasiswa-ID) wajib disertakan",
+	// Identitas mahasiswa diambil dari token login, bukan dari header yang bisa dipalsukan
+	actorID, err := refIDDariToken(r)
+	if err != nil {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{
+			"error": "akses ditolak: silakan login ulang",
 		})
 		return false
 	}
