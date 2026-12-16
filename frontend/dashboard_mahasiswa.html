@@ -28,20 +28,34 @@
     <!-- Tab 1: KRS -->
     <section id="tab-krs" class="panel">
       <h2>Ajukan Mata Kuliah ke KRS</h2>
+      <p class="meta" style="margin-bottom:12px;">
+        Pilih beberapa mata kuliah dari daftar di bawah (tombol <strong>+ Tambah</strong>),
+        lalu tekan <strong>Submit KRS</strong> satu kali. Maksimal 10 mata kuliah dan 24 SKS per semester.
+      </p>
       <form id="krsSubmitForm" class="row-grid">
         <div class="form-group">
-          <label for="krsNamaMk">Mata Kuliah Dipilih</label>
-          <input type="text" id="krsNamaMk" placeholder="Klik 'Pilih MK' di tabel bawah" readonly />
-          <input type="hidden" id="krsIdMk" />
-        </div>
-        <div class="form-group">
           <label for="krsSemester">Tingkat Semester</label>
-          <input type="number" id="krsSemester" min="1" placeholder="Contoh: 3" required />
+          <input type="number" id="krsSemester" min="1" max="14" placeholder="Contoh: 3" required />
         </div>
         <div class="form-group">
-          <button type="submit" class="btn-primary" style="margin-top:0;">Submit KRS</button>
+          <button type="submit" id="btnSubmitKrs" class="btn-primary" style="margin-top:0;">Submit KRS</button>
         </div>
       </form>
+
+      <h3 style="margin-top:12px;">Keranjang KRS (<span id="keranjangSks">0</span> SKS)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Mata Kuliah</th>
+            <th>SKS</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="keranjangBody">
+          <tr><td colspan="4">Keranjang masih kosong.</td></tr>
+        </tbody>
+      </table>
 
       <h2 style="margin-top:20px;">Daftar Mata Kuliah Tersedia</h2>
       <div class="row-grid">

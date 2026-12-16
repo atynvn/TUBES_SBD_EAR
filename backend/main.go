@@ -413,6 +413,7 @@ func main() {
 
 	registerDosenCRUDRoutes(mux, db)
 	registerMahasiswaCRUDRoutes(mux, db)
+	registerTransaksiKRSRoutes(mux, db)
 	registerAdminCRUDRoutes(mux, db)
 	registerLaporanAgregasiRoutes(mux, db)
 	addr := ":" + appPort

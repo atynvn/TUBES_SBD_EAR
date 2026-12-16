@@ -111,9 +111,9 @@ async function loadMatakuliah() {
         <td>${i + 1}</td>
         <td>${namaMk}</td>
         <td>${sks}</td>
-        <td><button type="button" class="btn-sm primary">Pilih MK</button></td>
+        <td><button type="button" class="btn-sm primary">+ Tambah</button></td>
       `;
-      tr.querySelector("button").addEventListener("click", () => pilihMk(idMk, namaMk));
+      tr.querySelector("button").addEventListener("click", () => tambahKeKeranjang(idMk, namaMk, Number(sks) || 0));
       tbody.appendChild(tr);
     });
   } catch {
@@ -121,27 +121,87 @@ async function loadMatakuliah() {
   }
 }
 
-function pilihMk(idMk, namaMk) {
-  document.getElementById("krsIdMk").value = idMk; // ID disimpan tersembunyi
-  document.getElementById("krsNamaMk").value = namaMk; // yang terlihat hanya nama MK
-  document.getElementById("krsSemester").focus();
+// ===== Keranjang KRS =====
+// Mata kuliah yang dipilih ditampung dulu di sini, lalu dikirim sekaligus saat Submit KRS.
+const MAKS_MK = 10;
+const MAKS_SKS = 24;
+let keranjang = []; // isi: { id, nama, sks }  (id disimpan tersembunyi, tidak ditampilkan)
+
+function renderKeranjang() {
+  const tbody = document.getElementById("keranjangBody");
+  tbody.innerHTML = "";
+  const totalSks = keranjang.reduce((jml, mk) => jml + mk.sks, 0);
+  const elSks = document.getElementById("keranjangSks");
+  elSks.textContent = totalSks;
+  elSks.style.color = totalSks > MAKS_SKS ? "#b91c1c" : "";
+
+  if (!keranjang.length) {
+    tbody.innerHTML = `<tr><td colspan="4">Keranjang masih kosong.</td></tr>`;
+    return;
+  }
+  keranjang.forEach((mk, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td></td>
+      <td>${mk.sks}</td>
+      <td><button type="button" class="btn-sm danger">Hapus</button></td>
+    `;
+    tr.children[1].textContent = mk.nama;
+    tr.querySelector("button").addEventListener("click", () => {
+      keranjang = keranjang.filter((x) => x.id !== mk.id);
+      renderKeranjang();
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function tambahKeKeranjang(idMk, namaMk, sks) {
+  if (keranjang.some((x) => x.id === idMk)) {
+    showDashAlert("error", `"${namaMk}" sudah ada di keranjang.`);
+    return;
+  }
+  if (keranjang.length >= MAKS_MK) {
+    showDashAlert("error", `Maksimal ${MAKS_MK} mata kuliah sekali submit.`);
+    return;
+  }
+  keranjang.push({ id: idMk, nama: namaMk, sks });
+  renderKeranjang();
+  const total = keranjang.reduce((jml, mk) => jml + mk.sks, 0);
+  if (total > MAKS_SKS) {
+    showDashAlert("error", `Total SKS di keranjang ${total}, melebihi batas ${MAKS_SKS} SKS.`);
+  } else {
+    showDashAlert("success", `"${namaMk}" ditambahkan ke keranjang.`);
+  }
 }
 
 document.getElementById("btnLoadMk").addEventListener("click", loadMatakuliah);
 
 document.getElementById("krsSubmitForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!document.getElementById("krsIdMk").value) {
-    showDashAlert("error", "Pilih mata kuliah dulu dari tabel di bawah.");
+  if (!keranjang.length) {
+    showDashAlert("error", "Keranjang masih kosong. Tambahkan mata kuliah dari daftar di bawah.");
     return;
   }
+  const semester = Number(document.getElementById("krsSemester").value);
+  if (!semester || semester < 1 || semester > 14) {
+    showDashAlert("error", "Tingkat semester harus antara 1 sampai 14.");
+    return;
+  }
+  const totalSks = keranjang.reduce((jml, mk) => jml + mk.sks, 0);
+  if (!confirm(`Submit ${keranjang.length} mata kuliah (${totalSks} SKS) untuk semester ${semester}?`)) {
+    return;
+  }
+
+  // Semua mata kuliah dikirim sekaligus -> diproses backend dalam SATU transaksi
   const payload = {
-    id_mahasiswa: Number(mhsId),
-    id_matakuliah: Number(document.getElementById("krsIdMk").value),
-    tingkat_semester: Number(document.getElementById("krsSemester").value),
+    tingkat_semester: semester,
+    id_matakuliah: keranjang.map((mk) => mk.id),
   };
+  const btn = document.getElementById("btnSubmitKrs");
+  btn.disabled = true;
   try {
-    const res = await fetch(`${API_BASE}/api/mahasiswa/krs`, {
+    const res = await fetch(`${API_BASE}/api/mahasiswa/krs/submit`, {
       method: "POST",
       headers: authHeaders(),
       body: JSON.stringify(payload),
@@ -152,11 +212,15 @@ document.getElementById("krsSubmitForm").addEventListener("submit", async (e) =>
       return;
     }
     showDashAlert("success", data.message || "KRS berhasil diajukan.");
+    keranjang = [];
+    renderKeranjang();
     e.target.reset();
-    document.getElementById("krsIdMk").value = "";
+    krsPage = 1;
     loadKrs();
   } catch {
     showDashAlert("error", "Gagal menghubungi server.");
+  } finally {
+    btn.disabled = false;
   }
 });
 
