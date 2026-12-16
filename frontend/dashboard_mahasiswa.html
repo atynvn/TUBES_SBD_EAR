@@ -30,8 +30,9 @@
       <h2>Ajukan Mata Kuliah ke KRS</h2>
       <form id="krsSubmitForm" class="row-grid">
         <div class="form-group">
-          <label for="krsIdMk">ID Mata Kuliah</label>
-          <input type="number" id="krsIdMk" min="1" placeholder="Contoh: 1" required />
+          <label for="krsNamaMk">Mata Kuliah Dipilih</label>
+          <input type="text" id="krsNamaMk" placeholder="Klik 'Pilih MK' di tabel bawah" readonly />
+          <input type="hidden" id="krsIdMk" />
         </div>
         <div class="form-group">
           <label for="krsSemester">Tingkat Semester</label>
@@ -55,7 +56,7 @@
       <table>
         <thead>
           <tr>
-            <th>ID MK</th>
+            <th>No</th>
             <th>Nama Mata Kuliah</th>
             <th>SKS</th>
             <th>Aksi</th>
@@ -82,7 +83,7 @@
       <table>
         <thead>
           <tr>
-            <th>ID KRS</th>
+            <th>No</th>
             <th>Mata Kuliah</th>
             <th>SKS</th>
             <th>Semester</th>
@@ -122,7 +123,7 @@
       <table>
         <thead>
           <tr>
-            <th>ID</th>
+            <th>No</th>
             <th>Tingkat Semester</th>
             <th>Total Harga</th>
             <th>Status</th>
@@ -176,7 +177,7 @@
       <table>
         <thead>
           <tr>
-            <th>ID Bayar</th>
+            <th>No</th>
             <th>Tingkat Semester</th>
             <th>Nominal</th>
             <th>Status</th>

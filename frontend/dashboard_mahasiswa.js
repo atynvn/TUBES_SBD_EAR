@@ -24,6 +24,20 @@ function showDashAlert(type, msg) {
   el.textContent = msg;
 }
 
+// Mengubah "2026-02-05T16:46:06+07:00" menjadi "5 Feb 2026, 16.46"
+function formatTanggal(iso) {
+  if (!iso) return "-";
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 function authHeaders(extra = {}) {
   return {
     "Content-Type": "application/json",
@@ -72,7 +86,7 @@ async function loadMatakuliah() {
       return;
     }
     rows.forEach((mk, i) => {
-      const idMk = mk.id_matakuliah;
+      const idMk = mk.id_matakuliah; // dipakai di belakang layar, tidak ditampilkan
       const namaMk = mk.nama_matakuliah || "-";
       const sks = mk.jumlah_sks ?? "-";
       const tr = document.createElement("tr");
@@ -80,8 +94,9 @@ async function loadMatakuliah() {
         <td>${i + 1}</td>
         <td>${namaMk}</td>
         <td>${sks}</td>
-        <td><button type="button" class="btn-sm primary" onclick="pilihMk(${idMk}, '${namaMk.replace(/'/g, "\\'")}')">Pilih MK</button></td>
+        <td><button type="button" class="btn-sm primary">Pilih MK</button></td>
       `;
+      tr.querySelector("button").addEventListener("click", () => pilihMk(idMk, namaMk));
       tbody.appendChild(tr);
     });
   } catch {
@@ -89,16 +104,20 @@ async function loadMatakuliah() {
   }
 }
 
-window.pilihMk = function (idMk) {
-  document.getElementById("krsIdMk").value = idMk;
-  document.getElementById("krsNamaMk").value = namaMk;
+function pilihMk(idMk, namaMk) {
+  document.getElementById("krsIdMk").value = idMk; // ID disimpan tersembunyi
+  document.getElementById("krsNamaMk").value = namaMk; // yang terlihat hanya nama MK
   document.getElementById("krsSemester").focus();
-};
+}
 
 document.getElementById("btnLoadMk").addEventListener("click", loadMatakuliah);
 
 document.getElementById("krsSubmitForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!document.getElementById("krsIdMk").value) {
+    showDashAlert("error", "Pilih mata kuliah dulu dari tabel di bawah.");
+    return;
+  }
   const payload = {
     id_mahasiswa: Number(mhsId),
     id_matakuliah: Number(document.getElementById("krsIdMk").value),
@@ -117,6 +136,7 @@ document.getElementById("krsSubmitForm").addEventListener("submit", async (e) =>
     }
     showDashAlert("success", data.message || "KRS berhasil diajukan.");
     e.target.reset();
+    document.getElementById("krsIdMk").value = "";
     loadKrs();
   } catch {
     showDashAlert("error", "Gagal menghubungi server.");
@@ -140,14 +160,14 @@ async function loadKrs() {
     if (!rows.length) {
       tbody.innerHTML = `<tr><td colspan="6">Belum ada data KRS.</td></tr>`;
     } else {
-      rows.forEach((item) => {
+      rows.forEach((item, i) => {
         const namaMk = item.nama_matakuliah || `MK #${item.id_matakuliah}`;
         const sks = item.jumlah_sks ?? "-";
         const sem = item.tingkat_semester ?? "-";
         const canEdit = item.status_persetujuan === "menunggu";
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td>${item.id_krs}</td>
+          <td>${(krsPage - 1) * krsLimit + i + 1}</td>
           <td>${namaMk}</td>
           <td>${sks}</td>
           <td>${sem}</td>
@@ -246,16 +266,15 @@ async function loadBpp() {
       tbody.innerHTML = `<tr><td colspan="5">Belum ada riwayat BPP.</td></tr>`;
       return;
     }
-    rows.forEach((b) => {
-      const idBayar = b.id_bayar;
+    rows.forEach((b, i) => {
       const nominal = b.total_harga ?? 0;
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${idBayar}</td>
+        <td>${i + 1}</td>
         <td>${b.tingkat_semester}</td>
         <td>Rp ${Number(nominal).toLocaleString("id-ID")}</td>
         <td>${b.status_pembayaran}</td>
-        <td>${b.tanggal_bayar || "-"}</td>
+        <td>${formatTanggal(b.tanggal_bayar)}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -304,14 +323,14 @@ async function loadLaporanLunas() {
     if (!items.length) {
       detailBody.innerHTML = `<tr><td colspan="5">Tidak ada pembayaran berstatus lunas.</td></tr>`;
     } else {
-      items.forEach((d) => {
+      items.forEach((d, i) => {
         detailBody.innerHTML += `
           <tr>
-            <td>${d.id_bayar}</td>
+            <td>${i + 1}</td>
             <td>${d.tingkat_semester}</td>
             <td>Rp ${Number(d.total_harga).toLocaleString("id-ID")}</td>
             <td>${d.status_pembayaran}</td>
-            <td>${d.tanggal_bayar}</td>
+            <td>${formatTanggal(d.tanggal_bayar)}</td>
           </tr>
         `;
       });
