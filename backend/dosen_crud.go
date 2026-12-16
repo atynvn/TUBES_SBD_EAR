@@ -19,6 +19,15 @@ type DosenMKRequest struct {
 }
 
 func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
+	ensureDosenAccess := func(w http.ResponseWriter, r *http.Request, targetID int) bool {
+		actorID, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
+		if err != nil || actorID <= 0 || actorID != targetID {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen tidak cocok"})
+			return false
+		}
+		return true
+	}
+
 	// 1. Ambil daftar prodi tersedia & prodi yang sudah dipilih dosen
 	mux.HandleFunc("GET /api/dosen/{id_dosen}/prodi", func(w http.ResponseWriter, r *http.Request) {
 		if !requireRole(w, r, "dosen") {
@@ -27,6 +36,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		idDosen, err := strconv.Atoi(r.PathValue("id_dosen"))
 		if err != nil || idDosen <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen tidak valid"})
+			return
+		}
+		if !ensureDosenAccess(w, r, idDosen) {
 			return
 		}
 
@@ -64,12 +76,12 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		// Daftar prodi yang sudah diampu/dipilih dosen
 		assignedRows, err := db.Query(`
-			SELECT dp.id_dosen_prodi, dp.id_dosen, dp.id_prodi, p.nama_prodi, f.nama_fakultas
+			SELECT dp.id_dp, dp.id_dosen, dp.id_prodi, p.nama_prodi, f.nama_fakultas
 			FROM dosen_prodi dp
 			JOIN prodi p ON p.id_prodi = dp.id_prodi
 			JOIN fakultas f ON f.id_fakultas = p.id_fakultas
 			WHERE dp.id_dosen = ?
-			ORDER BY dp.id_dosen_prodi DESC
+			ORDER BY dp.id_dp DESC
 		`, idDosen)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal mengambil prodi dosen"})
@@ -86,11 +98,11 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 				return
 			}
 			prodiDosen = append(prodiDosen, map[string]any{
-				"id_dosen_prodi": idDP,
-				"id_dosen":       dID,
-				"id_prodi":       pID,
-				"nama_prodi":     namaProdi,
-				"nama_fakultas":  namaFakultas,
+				"id_dp":         idDP,
+				"id_dosen":      dID,
+				"id_prodi":      pID,
+				"nama_prodi":    namaProdi,
+				"nama_fakultas": namaFakultas,
 			})
 		}
 		if err := assignedRows.Err(); err != nil {
@@ -119,6 +131,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen dan id_prodi wajib diisi dan lebih dari 0"})
 			return
 		}
+		if !ensureDosenAccess(w, r, req.IDDosen) {
+			return
+		}
 
 		res, err := db.Exec(`
 			INSERT INTO dosen_prodi (id_dosen, id_prodi)
@@ -131,10 +146,10 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		newID, _ := res.LastInsertId()
 		writeJSON(w, http.StatusCreated, map[string]any{
-			"message":        "prodi berhasil ditambahkan ke dosen",
-			"id_dosen_prodi": newID,
-			"id_dosen":       req.IDDosen,
-			"id_prodi":       req.IDProdi,
+			"message":  "prodi berhasil ditambahkan ke dosen",
+			"id_dp":    newID,
+			"id_dosen": req.IDDosen,
+			"id_prodi": req.IDProdi,
 		})
 	})
 
@@ -145,7 +160,12 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 		idDP, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || idDP <= 0 {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen_prodi tidak valid"})
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dp tidak valid"})
+			return
+		}
+		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
+		if err != nil || idDosen <= 0 {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
 			return
 		}
 
@@ -162,8 +182,8 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		res, err := db.Exec(`
 			UPDATE dosen_prodi
 			SET id_prodi = ?
-			WHERE id_dosen_prodi = ?
-		`, req.IDProdi, idDP)
+			WHERE id_dp = ? AND id_dosen = ?
+		`, req.IDProdi, idDP, idDosen)
 		if err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "gagal mengubah prodi dosen"})
 			return
@@ -176,9 +196,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		writeJSON(w, http.StatusOK, map[string]any{
-			"message":        "prodi dosen berhasil diperbarui",
-			"id_dosen_prodi": idDP,
-			"id_prodi":       req.IDProdi,
+			"message":  "prodi dosen berhasil diperbarui",
+			"id_dp":    idDP,
+			"id_prodi": req.IDProdi,
 		})
 	})
 
@@ -189,11 +209,16 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 		idDP, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || idDP <= 0 {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen_prodi tidak valid"})
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dp tidak valid"})
+			return
+		}
+		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
+		if err != nil || idDosen <= 0 {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
 			return
 		}
 
-		res, err := db.Exec(`DELETE FROM dosen_prodi WHERE id_dosen_prodi = ?`, idDP)
+		res, err := db.Exec(`DELETE FROM dosen_prodi WHERE id_dp = ? AND id_dosen = ?`, idDP, idDosen)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal menghapus prodi dosen"})
 			return
@@ -206,8 +231,8 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		writeJSON(w, http.StatusOK, map[string]any{
-			"message":        "prodi dosen berhasil dihapus",
-			"id_dosen_prodi": idDP,
+			"message": "prodi dosen berhasil dihapus",
+			"id_dp":   idDP,
 		})
 	})
 
@@ -221,17 +246,20 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen tidak valid"})
 			return
 		}
+		if !ensureDosenAccess(w, r, idDosen) {
+			return
+		}
 
 		search := strings.TrimSpace(r.URL.Query().Get("q"))
 		mkQuery := `
-			SELECT id_matakuliah, kode_mk, nama_mk, sks, tingkat_semester
+			SELECT id_matakuliah, nama_matakuliah, jumlah_sks
 			FROM matakuliah
 		`
 		var mkArgs []any
 		if search != "" {
-			mkQuery += ` WHERE nama_mk LIKE ? OR kode_mk LIKE ?`
+			mkQuery += ` WHERE nama_matakuliah LIKE ?`
 			likeVal := "%" + search + "%"
-			mkArgs = append(mkArgs, likeVal, likeVal)
+			mkArgs = append(mkArgs, likeVal)
 		}
 		mkQuery += ` ORDER BY id_matakuliah ASC LIMIT 100`
 
@@ -244,18 +272,16 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		var daftarMK []map[string]any
 		for mkRows.Next() {
-			var idMK, sks, sem int
-			var kodeMK, namaMK string
-			if err := mkRows.Scan(&idMK, &kodeMK, &namaMK, &sks, &sem); err != nil {
+			var idMK, sks int
+			var namaMK string
+			if err := mkRows.Scan(&idMK, &namaMK, &sks); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca data mata kuliah"})
 				return
 			}
 			daftarMK = append(daftarMK, map[string]any{
-				"id_matakuliah":    idMK,
-				"kode_mk":          kodeMK,
-				"nama_mk":          namaMK,
-				"sks":              sks,
-				"tingkat_semester": sem,
+				"id_matakuliah":   idMK,
+				"nama_matakuliah": namaMK,
+				"jumlah_sks":      sks,
 			})
 		}
 		if err := mkRows.Err(); err != nil {
@@ -264,7 +290,7 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		ampRows, err := db.Query(`
-			SELECT dp.id_pengampu, dp.id_dosen, dp.id_matakuliah, m.kode_mk, m.nama_mk, m.sks, m.tingkat_semester
+			SELECT dp.id_pengampu, dp.id_dosen, dp.id_matakuliah, m.nama_matakuliah, m.jumlah_sks
 			FROM dosen_pengampu_mk dp
 			JOIN matakuliah m ON m.id_matakuliah = dp.id_matakuliah
 			WHERE dp.id_dosen = ?
@@ -278,20 +304,18 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		var mkDiampu []map[string]any
 		for ampRows.Next() {
-			var idAmp, dID, mkID, sks, sem int
-			var kodeMK, namaMK string
-			if err := ampRows.Scan(&idAmp, &dID, &mkID, &kodeMK, &namaMK, &sks, &sem); err != nil {
+			var idAmp, dID, mkID, sks int
+			var namaMK string
+			if err := ampRows.Scan(&idAmp, &dID, &mkID, &namaMK, &sks); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca mata kuliah yang diampu"})
 				return
 			}
 			mkDiampu = append(mkDiampu, map[string]any{
-				"id_pengampu":      idAmp,
-				"id_dosen":         dID,
-				"id_matakuliah":    mkID,
-				"kode_mk":          kodeMK,
-				"nama_mk":          namaMK,
-				"sks":              sks,
-				"tingkat_semester": sem,
+				"id_pengampu":     idAmp,
+				"id_dosen":        dID,
+				"id_matakuliah":   mkID,
+				"nama_matakuliah": namaMK,
+				"jumlah_sks":      sks,
 			})
 		}
 		if err := ampRows.Err(); err != nil {
@@ -318,6 +342,9 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 		if req.IDDosen <= 0 || req.IDMatakuliah <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_dosen dan id_matakuliah wajib diisi dan lebih dari 0"})
+			return
+		}
+		if !ensureDosenAccess(w, r, req.IDDosen) {
 			return
 		}
 
@@ -349,6 +376,11 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_pengampu tidak valid"})
 			return
 		}
+		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
+		if err != nil || idDosen <= 0 {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
+			return
+		}
 
 		var req DosenMKRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -363,8 +395,8 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		res, err := db.Exec(`
 			UPDATE dosen_pengampu_mk
 			SET id_matakuliah = ?
-			WHERE id_pengampu = ?
-		`, req.IDMatakuliah, idAmp)
+			WHERE id_pengampu = ? AND id_dosen = ?
+		`, req.IDMatakuliah, idAmp, idDosen)
 		if err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "gagal mengubah mata kuliah ampu"})
 			return
@@ -393,8 +425,13 @@ func registerDosenCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_pengampu tidak valid"})
 			return
 		}
+		idDosen, err := strconv.Atoi(strings.TrimSpace(r.Header.Get("X-Dosen-ID")))
+		if err != nil || idDosen <= 0 {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "akses ditolak: identitas dosen wajib disertakan"})
+			return
+		}
 
-		res, err := db.Exec(`DELETE FROM dosen_pengampu_mk WHERE id_pengampu = ?`, idAmp)
+		res, err := db.Exec(`DELETE FROM dosen_pengampu_mk WHERE id_pengampu = ? AND id_dosen = ?`, idAmp, idDosen)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal menghapus mata kuliah ampu"})
 			return

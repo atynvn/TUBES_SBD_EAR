@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 )
 
 func registerLaporanAgregasiRoutes(mux *http.ServeMux, db *sql.DB) {
@@ -137,7 +138,8 @@ func registerLaporanAgregasiRoutes(mux *http.ServeMux, db *sql.DB) {
 		for dataRows.Next() {
 			var idBayar, sem int
 			var totalHarga float64
-			var statusBayar, tglBayar string
+			var statusBayar string
+			var tglBayar time.Time
 			if err := dataRows.Scan(&idBayar, &sem, &totalHarga, &statusBayar, &tglBayar); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca baris BPP lunas"})
 				return
@@ -156,12 +158,12 @@ func registerLaporanAgregasiRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		writeJSON(w, http.StatusOK, map[string]any{
-			"page":                  page,
-			"limit":                 limit,
-			"total":                 grandTotalTransaksi,
-			"grand_total_nominal":   grandTotalNominal,
-			"ringkasan_per_bulan":   perBulan,
-			"data":                  items,
+			"page":                page,
+			"limit":               limit,
+			"total":               grandTotalTransaksi,
+			"grand_total_nominal": grandTotalNominal,
+			"ringkasan_per_bulan": perBulan,
+			"data":                items,
 		})
 	})
 
@@ -263,7 +265,8 @@ func registerLaporanAgregasiRoutes(mux *http.ServeMux, db *sql.DB) {
 		for dataRows.Next() {
 			var idBayar, idMhs, sem int
 			var totalHarga float64
-			var nim, namaMhs, statusBayar, tglBayar string
+			var nim, namaMhs, statusBayar string
+			var tglBayar time.Time
 			if err := dataRows.Scan(&idBayar, &idMhs, &nim, &namaMhs, &sem, &totalHarga, &statusBayar, &tglBayar); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca baris BPP tertunggak"})
 				return
@@ -323,15 +326,19 @@ func registerLaporanAgregasiRoutes(mux *http.ServeMux, db *sql.DB) {
 		var items []map[string]any
 		for rows.Next() {
 			var namaLengkap, nim string
-			var ipk float64
+			var ipk sql.NullFloat64
 			if err := rows.Scan(&namaLengkap, &nim, &ipk); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca data IPK mahasiswa"})
 				return
 			}
+			var nilaiIPK any
+			if ipk.Valid {
+				nilaiIPK = ipk.Float64
+			}
 			items = append(items, map[string]any{
 				"nama_lengkap": namaLengkap,
 				"nim":          nim,
-				"ipk":          ipk,
+				"ipk":          nilaiIPK,
 			})
 		}
 		if err := rows.Err(); err != nil {

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard_admin.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Dashboard Admin</h1>
+        <div id="userInfo" class="meta">Memuat sesi...</div>
+      </div>
+      <button type="button" id="logoutBtn" class="btn-logout">Keluar</button>
+    </header>
+
+    <div class="nav-tabs">
+      <button type="button" class="nav-btn active" data-tab="akun">Manajemen Akun</button>
+      <button type="button" class="nav-btn" data-tab="krs">Persetujuan KRS</button>
+      <button type="button" class="nav-btn" data-tab="bpp">Status Pembayaran BPP</button>
+      <button type="button" class="nav-btn" data-tab="laporan">Laporan BPP Ditunda & Gagal</button>
+    </div>
+
+    <div id="dashAlert" class="alert" role="alert"></div>
+
+    <!-- Tab 1: Manajemen Akun -->
+    <section id="tab-akun" class="panel">
+      <h2>Buat Akun Pengguna Baru</h2>
+      <p class="meta" style="margin-bottom:12px;">
+        Admin membuat akun beserta <strong>username</strong>, <strong>role</strong>, dan ID entitas terkait. Pengguna akan mengatur password pertamanya sendiri di halaman login.
+      </p>
+      <form id="createUserForm" class="row-grid">
+        <div class="form-group">
+          <label for="newUsername">Username</label>
+          <input type="text" id="newUsername" placeholder="Contoh: mhs_budi" required />
+        </div>
+        <div class="form-group">
+          <label for="newRole">Role</label>
+          <select id="newRole" class="form-select" required>
+            <option value="mahasiswa">mahasiswa</option>
+            <option value="dosen">dosen</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newRelId">ID Mahasiswa / Dosen / Admin</label>
+          <input type="number" id="newRelId" min="1" placeholder="ID sesuai role" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary" style="margin-top:0;">Buat Akun</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tab 2: Persetujuan KRS -->
+    <section id="tab-krs" class="panel hidden">
+      <h2>Persetujuan KRS Mahasiswa</h2>
+      <div class="row-grid">
+        <div class="form-group">
+          <label for="adminKrsStatus">Filter Status</label>
+          <select id="adminKrsStatus" class="form-select">
+            <option value="">Semua</option>
+            <option value="menunggu">menunggu</option>
+            <option value="disetujui">disetujui</option>
+            <option value="ditolak">ditolak</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="adminKrsMhsId">Filter ID Mahasiswa</label>
+          <input type="number" id="adminKrsMhsId" min="1" placeholder="Semua" />
+        </div>
+        <div class="form-group">
+          <button type="button" id="btnLoadAdminKrs" class="btn-sm primary" style="padding:10px 14px;">Muat KRS</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID KRS</th>
+            <th>Mahasiswa</th>
+            <th>NIM</th>
+            <th>Mata Kuliah</th>
+            <th>Semester</th>
+            <th>Status Saat Ini</th>
+            <th>Ubah Status</th>
+          </tr>
+        </thead>
+        <tbody id="adminKrsBody"></tbody>
+      </table>
+      <div class="pager">
+        <span id="adminKrsPageInfo">Halaman 1</span>
+        <div>
+          <button type="button" id="adminKrsPrev" class="btn-sm">Sebelumnya</button>
+          <button type="button" id="adminKrsNext" class="btn-sm">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Status Pembayaran BPP -->
+    <section id="tab-bpp" class="panel hidden">
+      <h2>Kelola Status Pembayaran BPP</h2>
+      <div class="row-grid">
+        <div class="form-group">
+          <label for="adminBppStatus">Filter Status</label>
+          <select id="adminBppStatus" class="form-select">
+            <option value="">Semua</option>
+            <option value="lunas">lunas</option>
+            <option value="ditunda">ditunda</option>
+            <option value="gagal">gagal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="adminBppMhsId">Filter ID Mahasiswa</label>
+          <input type="number" id="adminBppMhsId" min="1" placeholder="Semua" />
+        </div>
+        <div class="form-group">
+          <button type="button" id="btnLoadAdminBpp" class="btn-sm primary" style="padding:10px 14px;">Muat BPP</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID Bayar</th>
+            <th>Mahasiswa</th>
+            <th>NIM</th>
+            <th>Semester</th>
+            <th>Nominal</th>
+            <th>Status Saat Ini</th>
+            <th>Ubah Status</th>
+          </tr>
+        </thead>
+        <tbody id="adminBppBody"></tbody>
+      </table>
+      <div class="pager">
+        <span id="adminBppPageInfo">Halaman 1</span>
+        <div>
+          <button type="button" id="adminBppPrev" class="btn-sm">Sebelumnya</button>
+          <button type="button" id="adminBppNext" class="btn-sm">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Laporan Agregasi BPP Ditunda & Gagal -->
+    <section id="tab-laporan" class="panel hidden">
+      <h2>Laporan Pembayaran BPP Ditunda & Gagal</h2>
+      <p class="meta" style="margin-bottom:12px;">
+        Menampilkan seluruh pembayaran berstatus <strong>ditunda</strong> dan <strong>gagal</strong> beserta rekap per bulan dan paginasi.
+      </p>
+      <div class="row-grid">
+        <div class="form-group">
+          <label for="tunggakStatus">Filter Status</label>
+          <select id="tunggakStatus" class="form-select">
+            <option value="">ditunda & gagal</option>
+            <option value="ditunda">ditunda</option>
+            <option value="gagal">gagal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tunggakBulan">Filter Bulan (YYYY-MM)</label>
+          <input type="text" id="tunggakBulan" placeholder="Contoh: 2026-12" />
+        </div>
+        <div class="form-group">
+          <button type="button" id="btnLoadTunggak" class="btn-sm primary" style="padding:10px 14px;">Tampilkan Laporan</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Transaksi Ditunda/Gagal</div>
+          <div id="tunggakTotalCount" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Nominal Ditunda/Gagal</div>
+          <div id="tunggakTotalNominal" class="stat-val">Rp 0</div>
+        </div>
+      </div>
+
+      <h3>Ringkasan per Bulan</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Bulan</th>
+            <th>Jumlah Transaksi</th>
+            <th>Total Nominal</th>
+          </tr>
+        </thead>
+        <tbody id="tunggakBulanBody"></tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">Rincian Pembayaran Ditunda & Gagal</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID Bayar</th>
+            <th>Mahasiswa</th>
+            <th>NIM</th>
+            <th>Semester</th>
+            <th>Nominal</th>
+            <th>Status</th>
+            <th>Tanggal</th>
+          </tr>
+        </thead>
+        <tbody id="tunggakDetailBody"></tbody>
+      </table>
+      <div class="pager">
+        <span id="tunggakPageInfo">Halaman 1</span>
+        <div>
+          <button type="button" id="tunggakPrev" class="btn-sm">Sebelumnya</button>
+          <button type="button" id="tunggakNext" class="btn-sm">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="dashboard_admin.js"></script>
+</body>
+</html>

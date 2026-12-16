@@ -55,12 +55,15 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
 
 async function loadMatakuliah() {
   const q = encodeURIComponent(document.getElementById("mkSearch").value.trim());
-  const sem = encodeURIComponent(document.getElementById("mkSemesterFilter").value.trim());
-  const url = `${API_BASE}/api/mahasiswa/matakuliah?page=1&limit=20&q=${q}&semester=${sem}`;
+  const url = `${API_BASE}/api/mahasiswa/matakuliah?page=1&limit=20&q=${q}`;
 
   try {
     const res = await fetch(url, { headers: authHeaders() });
     const json = await res.json();
+    if (!res.ok) {
+      showDashAlert("error", json.error || "Gagal memuat daftar mata kuliah.");
+      return;
+    }
     const tbody = document.getElementById("mkTableBody");
     tbody.innerHTML = "";
     const rows = json.data || [];
@@ -70,8 +73,8 @@ async function loadMatakuliah() {
     }
     rows.forEach((mk) => {
       const idMk = mk.id_matakuliah;
-      const namaMk = mk.nama_matakuliah || mk.nama_mk || "-";
-      const sks = mk.jumlah_sks ?? mk.sks ?? "-";
+      const namaMk = mk.nama_matakuliah || "-";
+      const sks = mk.jumlah_sks ?? "-";
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${idMk}</td>
@@ -98,7 +101,7 @@ document.getElementById("krsSubmitForm").addEventListener("submit", async (e) =>
   const payload = {
     id_mahasiswa: Number(mhsId),
     id_matakuliah: Number(document.getElementById("krsIdMk").value),
-    semester: Number(document.getElementById("krsSemester").value),
+    tingkat_semester: Number(document.getElementById("krsSemester").value),
   };
   try {
     const res = await fetch(`${API_BASE}/api/mahasiswa/krs`, {
@@ -126,6 +129,10 @@ async function loadKrs() {
   try {
     const res = await fetch(url, { headers: authHeaders() });
     const json = await res.json();
+    if (!res.ok) {
+      showDashAlert("error", json.error || "Gagal memuat data KRS.");
+      return;
+    }
     const tbody = document.getElementById("krsTableBody");
     tbody.innerHTML = "";
     const rows = json.data || [];
@@ -133,9 +140,9 @@ async function loadKrs() {
       tbody.innerHTML = `<tr><td colspan="6">Belum ada data KRS.</td></tr>`;
     } else {
       rows.forEach((item) => {
-        const namaMk = item.nama_matakuliah || item.nama_mk || `MK #${item.id_matakuliah}`;
-        const sks = item.jumlah_sks ?? item.sks ?? "-";
-        const sem = item.tingkat_semester ?? item.semester ?? "-";
+        const namaMk = item.nama_matakuliah || `MK #${item.id_matakuliah}`;
+        const sks = item.jumlah_sks ?? "-";
+        const sem = item.tingkat_semester ?? "-";
         const canEdit = item.status_persetujuan === "menunggu";
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -200,8 +207,7 @@ document.getElementById("bppForm").addEventListener("submit", async (e) => {
   const payload = {
     id_mahasiswa: Number(mhsId),
     tingkat_semester: Number(document.getElementById("bppSemester").value),
-    jumlah_bayar: Number(document.getElementById("bppJumlah").value),
-    metode_bayar: document.getElementById("bppMetode").value.trim(),
+    total_harga: Number(document.getElementById("bppJumlah").value),
   };
   try {
     const res = await fetch(`${API_BASE}/api/mahasiswa/bpp`, {
@@ -228,22 +234,25 @@ async function loadBpp() {
       headers: authHeaders(),
     });
     const json = await res.json();
+    if (!res.ok) {
+      showDashAlert("error", json.error || "Gagal memuat riwayat BPP.");
+      return;
+    }
     const tbody = document.getElementById("bppTableBody");
     tbody.innerHTML = "";
     const rows = json.data || [];
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="6">Belum ada riwayat BPP.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5">Belum ada riwayat BPP.</td></tr>`;
       return;
     }
     rows.forEach((b) => {
-      const idBayar = b.id_pembayaran ?? b.id_bayar;
-      const nominal = b.jumlah_bayar ?? b.total_harga ?? 0;
+      const idBayar = b.id_bayar;
+      const nominal = b.total_harga ?? 0;
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${idBayar}</td>
         <td>${b.tingkat_semester}</td>
         <td>Rp ${Number(nominal).toLocaleString("id-ID")}</td>
-        <td>${b.metode_bayar || "-"}</td>
         <td>${b.status_pembayaran}</td>
         <td>${b.tanggal_bayar || "-"}</td>
       `;

@@ -34,7 +34,7 @@
           <input type="number" id="krsIdMk" min="1" placeholder="Contoh: 1" required />
         </div>
         <div class="form-group">
-          <label for="krsSemester">Semester</label>
+          <label for="krsSemester">Tingkat Semester</label>
           <input type="number" id="krsSemester" min="1" placeholder="Contoh: 3" required />
         </div>
         <div class="form-group">
@@ -46,11 +46,7 @@
       <div class="row-grid">
         <div class="form-group">
           <label for="mkSearch">Cari Mata Kuliah</label>
-          <input type="text" id="mkSearch" placeholder="Nama / kode MK..." />
-        </div>
-        <div class="form-group">
-          <label for="mkSemesterFilter">Filter Semester</label>
-          <input type="number" id="mkSemesterFilter" min="1" placeholder="Semua" />
+          <input type="text" id="mkSearch" placeholder="Nama mata kuliah..." />
         </div>
         <div class="form-group">
           <button type="button" id="btnLoadMk" class="btn-sm primary" style="padding:10px 14px;">Cari MK</button>
@@ -114,12 +110,8 @@
           <input type="number" id="bppSemester" min="1" required />
         </div>
         <div class="form-group">
-          <label for="bppJumlah">Jumlah Bayar (Rp)</label>
+          <label for="bppJumlah">Total Harga (Rp)</label>
           <input type="number" id="bppJumlah" min="1" step="0.01" required />
-        </div>
-        <div class="form-group">
-          <label for="bppMetode">Metode Bayar</label>
-          <input type="text" id="bppMetode" placeholder="Transfer Bank / VA" required />
         </div>
         <div class="form-group">
           <button type="submit" class="btn-primary" style="margin-top:0;">Kirim Pembayaran</button>
@@ -131,9 +123,8 @@
         <thead>
           <tr>
             <th>ID</th>
-            <th>Semester</th>
-            <th>Nominal</th>
-            <th>Metode</th>
+            <th>Tingkat Semester</th>
+            <th>Total Harga</th>
             <th>Status</th>
             <th>Tanggal</th>
           </tr>
@@ -186,7 +177,7 @@
         <thead>
           <tr>
             <th>ID Bayar</th>
-            <th>Semester</th>
+            <th>Tingkat Semester</th>
             <th>Nominal</th>
             <th>Status</th>
             <th>Tanggal Bayar</th>

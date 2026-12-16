@@ -6,19 +6,19 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 )
 
 type MahasiswaKRSRequest struct {
-	IDMahasiswa  int `json:"id_mahasiswa"`
-	IDMatakuliah int `json:"id_matakuliah"`
-	Semester     int `json:"semester"`
+	IDMahasiswa     int `json:"id_mahasiswa"`
+	IDMatakuliah    int `json:"id_matakuliah"`
+	TingkatSemester int `json:"tingkat_semester"`
 }
 
 type MahasiswaBPPRequest struct {
 	IDMahasiswa     int     `json:"id_mahasiswa"`
 	TingkatSemester int     `json:"tingkat_semester"`
-	JumlahBayar     float64 `json:"jumlah_bayar"`
-	MetodeBayar     string  `json:"metode_bayar"`
+	TotalHarga      float64 `json:"total_harga"`
 }
 
 func parsePagination(r *http.Request) (page int, limit int, offset int) {
@@ -41,9 +41,6 @@ func parsePagination(r *http.Request) (page int, limit int, offset int) {
 
 func ensureSameMahasiswa(w http.ResponseWriter, r *http.Request, targetID int) bool {
 	actorStr := strings.TrimSpace(r.Header.Get("X-Mahasiswa-ID"))
-	if actorStr == "" {
-		actorStr = strings.TrimSpace(r.Header.Get("X-User-ID"))
-	}
 	actorID, err := strconv.Atoi(actorStr)
 	if err != nil || actorID <= 0 {
 		writeJSON(w, http.StatusForbidden, map[string]string{
@@ -68,27 +65,16 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		q := strings.TrimSpace(r.URL.Query().Get("q"))
-		semesterStr := strings.TrimSpace(r.URL.Query().Get("semester"))
 		page, limit, offset := parsePagination(r)
 
 		where := []string{"1=1"}
 		var args []any
 
 		if q != "" {
-			where = append(where, "(kode_mk LIKE ? OR nama_mk LIKE ?)")
+			where = append(where, "nama_matakuliah LIKE ?")
 			like := "%" + q + "%"
-			args = append(args, like, like)
+			args = append(args, like)
 		}
-		if semesterStr != "" {
-			sem, err := strconv.Atoi(semesterStr)
-			if err != nil || sem <= 0 {
-				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "parameter semester tidak valid"})
-				return
-			}
-			where = append(where, "tingkat_semester = ?")
-			args = append(args, sem)
-		}
-
 		whereClause := strings.Join(where, " AND ")
 
 		var total int
@@ -99,10 +85,10 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		dataQuery := `
-			SELECT id_matakuliah, kode_mk, nama_mk, sks, tingkat_semester
+			SELECT id_matakuliah, nama_matakuliah, jumlah_sks
 			FROM matakuliah
 			WHERE ` + whereClause + `
-			ORDER BY tingkat_semester ASC, kode_mk ASC
+			ORDER BY nama_matakuliah ASC
 			LIMIT ? OFFSET ?
 		`
 		dataArgs := append(append([]any{}, args...), limit, offset)
@@ -116,18 +102,16 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		var items []map[string]any
 		for rows.Next() {
-			var idMK, sks, sem int
-			var kodeMK, namaMK string
-			if err := rows.Scan(&idMK, &kodeMK, &namaMK, &sks, &sem); err != nil {
+			var idMK, sks int
+			var namaMK string
+			if err := rows.Scan(&idMK, &namaMK, &sks); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca data mata kuliah"})
 				return
 			}
 			items = append(items, map[string]any{
-				"id_matakuliah":    idMK,
-				"kode_mk":          kodeMK,
-				"nama_mk":          namaMK,
-				"sks":              sks,
-				"tingkat_semester": sem,
+				"id_matakuliah":   idMK,
+				"nama_matakuliah": namaMK,
+				"jumlah_sks":      sks,
 			})
 		}
 		if err := rows.Err(); err != nil {
@@ -160,7 +144,7 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		page, limit, offset := parsePagination(r)
 		status := strings.TrimSpace(r.URL.Query().Get("status"))
-		semesterStr := strings.TrimSpace(r.URL.Query().Get("semester"))
+		semesterStr := strings.TrimSpace(r.URL.Query().Get("tingkat_semester"))
 		q := strings.TrimSpace(r.URL.Query().Get("q"))
 
 		where := []string{"k.id_mahasiswa = ?"}
@@ -177,13 +161,13 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "parameter semester tidak valid"})
 				return
 			}
-			where = append(where, "k.semester = ?")
+			where = append(where, "k.tingkat_semester = ?")
 			args = append(args, sem)
 		}
 		if q != "" {
-			where = append(where, "(m.kode_mk LIKE ? OR m.nama_mk LIKE ?)")
+			where = append(where, "m.nama_matakuliah LIKE ?")
 			like := "%" + q + "%"
-			args = append(args, like, like)
+			args = append(args, like)
 		}
 
 		whereClause := strings.Join(where, " AND ")
@@ -200,8 +184,8 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		dataSQL := `
-			SELECT k.id_krs, k.id_mahasiswa, k.id_matakuliah, m.kode_mk, m.nama_mk, m.sks,
-			       k.semester, k.status_persetujuan, k.tanggal_submit
+			SELECT k.id_krs, k.id_mahasiswa, k.id_matakuliah, m.nama_matakuliah, m.jumlah_sks,
+			       k.tingkat_semester, k.status_persetujuan, k.tanggal_submit
 			FROM krs_mahasiswa k
 			JOIN matakuliah m ON m.id_matakuliah = k.id_matakuliah
 			WHERE ` + whereClause + `
@@ -219,9 +203,11 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		var items []map[string]any
 		for rows.Next() {
-			var idKRS, mID, mkID, sks, sem int
-			var kodeMK, namaMK, statusPersetujuan, tglSubmit string
-			if err := rows.Scan(&idKRS, &mID, &mkID, &kodeMK, &namaMK, &sks, &sem, &statusPersetujuan, &tglSubmit); err != nil {
+			var idKRS int64
+			var mID, mkID, sks, sem int
+			var namaMK, statusPersetujuan string
+			var tglSubmit time.Time
+			if err := rows.Scan(&idKRS, &mID, &mkID, &namaMK, &sks, &sem, &statusPersetujuan, &tglSubmit); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca baris KRS"})
 				return
 			}
@@ -229,10 +215,9 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 				"id_krs":             idKRS,
 				"id_mahasiswa":       mID,
 				"id_matakuliah":      mkID,
-				"kode_mk":            kodeMK,
-				"nama_mk":            namaMK,
-				"sks":                sks,
-				"semester":           sem,
+				"nama_matakuliah":    namaMK,
+				"jumlah_sks":         sks,
+				"tingkat_semester":   sem,
 				"status_persetujuan": statusPersetujuan,
 				"tanggal_submit":     tglSubmit,
 			})
@@ -261,8 +246,8 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format JSON tidak valid"})
 			return
 		}
-		if req.IDMahasiswa <= 0 || req.IDMatakuliah <= 0 || req.Semester <= 0 {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_mahasiswa, id_matakuliah, dan semester wajib diisi dan lebih dari 0"})
+		if req.IDMahasiswa <= 0 || req.IDMatakuliah <= 0 || req.TingkatSemester <= 0 {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_mahasiswa, id_matakuliah, dan tingkat_semester wajib diisi dan lebih dari 0"})
 			return
 		}
 		if !ensureSameMahasiswa(w, r, req.IDMahasiswa) {
@@ -270,9 +255,9 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		res, err := db.Exec(`
-			INSERT INTO krs_mahasiswa (id_mahasiswa, id_matakuliah, semester, status_persetujuan)
+			INSERT INTO krs_mahasiswa (id_mahasiswa, id_matakuliah, tingkat_semester, status_persetujuan)
 			VALUES (?, ?, ?, 'menunggu')
-		`, req.IDMahasiswa, req.IDMatakuliah, req.Semester)
+		`, req.IDMahasiswa, req.IDMatakuliah, req.TingkatSemester)
 		if err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "gagal menambahkan KRS (cek validitas id_mahasiswa/id_matakuliah atau duplikasi)"})
 			return
@@ -284,7 +269,7 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			"id_krs":             newID,
 			"id_mahasiswa":       req.IDMahasiswa,
 			"id_matakuliah":      req.IDMatakuliah,
-			"semester":           req.Semester,
+			"tingkat_semester":   req.TingkatSemester,
 			"status_persetujuan": "menunggu",
 		})
 	})
@@ -295,7 +280,7 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			return
 		}
 
-		idKRS, err := strconv.Atoi(r.PathValue("id_krs"))
+		idKRS, err := strconv.ParseInt(r.PathValue("id_krs"), 10, 64)
 		if err != nil || idKRS <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_krs tidak valid"})
 			return
@@ -306,8 +291,8 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format JSON tidak valid"})
 			return
 		}
-		if req.IDMahasiswa <= 0 || req.IDMatakuliah <= 0 || req.Semester <= 0 {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_mahasiswa, id_matakuliah, dan semester wajib diisi dan lebih dari 0"})
+		if req.IDMahasiswa <= 0 || req.IDMatakuliah <= 0 || req.TingkatSemester <= 0 {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_mahasiswa, id_matakuliah, dan tingkat_semester wajib diisi dan lebih dari 0"})
 			return
 		}
 		if !ensureSameMahasiswa(w, r, req.IDMahasiswa) {
@@ -316,9 +301,9 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 
 		res, err := db.Exec(`
 			UPDATE krs_mahasiswa
-			SET id_matakuliah = ?, semester = ?
+			SET id_matakuliah = ?, tingkat_semester = ?
 			WHERE id_krs = ? AND id_mahasiswa = ? AND status_persetujuan = 'menunggu'
-		`, req.IDMatakuliah, req.Semester, idKRS, req.IDMahasiswa)
+		`, req.IDMatakuliah, req.TingkatSemester, idKRS, req.IDMahasiswa)
 		if err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "gagal mengubah data KRS"})
 			return
@@ -331,10 +316,10 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		writeJSON(w, http.StatusOK, map[string]any{
-			"message":       "data KRS berhasil diperbarui",
-			"id_krs":        idKRS,
-			"id_matakuliah": req.IDMatakuliah,
-			"semester":      req.Semester,
+			"message":          "data KRS berhasil diperbarui",
+			"id_krs":           idKRS,
+			"id_matakuliah":    req.IDMatakuliah,
+			"tingkat_semester": req.TingkatSemester,
 		})
 	})
 
@@ -344,7 +329,7 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			return
 		}
 
-		idKRS, err := strconv.Atoi(r.PathValue("id_krs"))
+		idKRS, err := strconv.ParseInt(r.PathValue("id_krs"), 10, 64)
 		if err != nil || idKRS <= 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_krs tidak valid"})
 			return
@@ -405,10 +390,10 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		rows, err := db.Query(`
-			SELECT id_pembayaran, id_mahasiswa, tingkat_semester, jumlah_bayar, metode_bayar, status_pembayaran, tanggal_bayar
+			SELECT id_bayar, id_mahasiswa, tingkat_semester, total_harga, status_pembayaran, tanggal_bayar
 			FROM pembayaran_bpp
 			WHERE id_mahasiswa = ?
-			ORDER BY id_pembayaran DESC
+			ORDER BY id_bayar DESC
 			LIMIT ? OFFSET ?
 		`, idMhs, limit, offset)
 		if err != nil {
@@ -420,18 +405,18 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		var items []map[string]any
 		for rows.Next() {
 			var idBayar, mID, sem int
-			var jumlah float64
-			var metode, statusBayar, tglBayar string
-			if err := rows.Scan(&idBayar, &mID, &sem, &jumlah, &metode, &statusBayar, &tglBayar); err != nil {
+			var totalHarga float64
+			var statusBayar string
+			var tglBayar time.Time
+			if err := rows.Scan(&idBayar, &mID, &sem, &totalHarga, &statusBayar, &tglBayar); err != nil {
 				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "gagal membaca data pembayaran BPP"})
 				return
 			}
 			items = append(items, map[string]any{
-				"id_pembayaran":     idBayar,
+				"id_bayar":          idBayar,
 				"id_mahasiswa":      mID,
 				"tingkat_semester":  sem,
-				"jumlah_bayar":      jumlah,
-				"metode_bayar":      metode,
+				"total_harga":       totalHarga,
 				"status_pembayaran": statusBayar,
 				"tanggal_bayar":     tglBayar,
 			})
@@ -460,9 +445,8 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "format JSON tidak valid"})
 			return
 		}
-		req.MetodeBayar = strings.TrimSpace(req.MetodeBayar)
-		if req.IDMahasiswa <= 0 || req.TingkatSemester <= 0 || req.JumlahBayar <= 0 || req.MetodeBayar == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_mahasiswa, tingkat_semester, jumlah_bayar (> 0), dan metode_bayar wajib diisi"})
+		if req.IDMahasiswa <= 0 || req.TingkatSemester <= 0 || req.TotalHarga <= 0 {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id_mahasiswa, tingkat_semester, dan total_harga (> 0) wajib diisi"})
 			return
 		}
 		if !ensureSameMahasiswa(w, r, req.IDMahasiswa) {
@@ -470,9 +454,9 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 
 		res, err := db.Exec(`
-			INSERT INTO pembayaran_bpp (id_mahasiswa, tingkat_semester, jumlah_bayar, metode_bayar, status_pembayaran)
-			VALUES (?, ?, ?, ?, 'ditunda')
-		`, req.IDMahasiswa, req.TingkatSemester, req.JumlahBayar, req.MetodeBayar)
+			INSERT INTO pembayaran_bpp (id_mahasiswa, tingkat_semester, total_harga, status_pembayaran)
+			VALUES (?, ?, ?, 'ditunda')
+		`, req.IDMahasiswa, req.TingkatSemester, req.TotalHarga)
 		if err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "gagal mencatat pembayaran BPP (cek validitas id_mahasiswa atau nilai enum)"})
 			return
@@ -481,11 +465,10 @@ func registerMahasiswaCRUDRoutes(mux *http.ServeMux, db *sql.DB) {
 		newID, _ := res.LastInsertId()
 		writeJSON(w, http.StatusCreated, map[string]any{
 			"message":           "pembayaran BPP berhasil dicatat, menunggu verifikasi admin",
-			"id_pembayaran":     newID,
+			"id_bayar":          newID,
 			"id_mahasiswa":      req.IDMahasiswa,
 			"tingkat_semester":  req.TingkatSemester,
-			"jumlah_bayar":      req.JumlahBayar,
-			"metode_bayar":      req.MetodeBayar,
+			"total_harga":       req.TotalHarga,
 			"status_pembayaran": "ditunda",
 		})
 	})

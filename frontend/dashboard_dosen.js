@@ -66,7 +66,7 @@ async function loadProdiDosen() {
     }
 
     rows.forEach((p) => {
-      const idRelasi = p.id_dosen_prodi ?? p.id_dp;
+      const idRelasi = p.id_dp;
       const idProdi = p.id_prodi;
       const namaProdi = p.nama_prodi || `Prodi #${idProdi}`;
       tbody.innerHTML += `
@@ -142,8 +142,8 @@ async function loadMkAmpu() {
     rows.forEach((mk) => {
       const idPengampu = mk.id_pengampu;
       const idMk = mk.id_matakuliah;
-      const namaMk = mk.nama_matakuliah || mk.nama_mk || `MK #${idMk}`;
-      const sks = mk.jumlah_sks ?? mk.sks ?? "-";
+      const namaMk = mk.nama_matakuliah || `MK #${idMk}`;
+      const sks = mk.jumlah_sks ?? "-";
       tbody.innerHTML += `
         <tr>
           <td>${idMk}</td>
@@ -203,6 +203,10 @@ async function loadDropdownProdi() {
   try {
     const res = await fetch(`${API_BASE}/api/laporan/prodi`, { headers: authHeaders() });
     const json = await res.json();
+    if (!res.ok) {
+      showDashAlert("error", json.error || "Gagal memuat daftar prodi untuk laporan.");
+      return;
+    }
     const list = json.data || [];
     select.innerHTML = `<option value="">-- Pilih Prodi --</option>`;
     list.forEach((p) => {
