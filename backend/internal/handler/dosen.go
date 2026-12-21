@@ -38,6 +38,10 @@ func (a *App) dsnDaftarProdi(w http.ResponseWriter, r *http.Request) {
 		}
 		data = append(data, it)
 	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
 	httpx.JSON(w, 200, data)
 }
 
@@ -137,6 +141,10 @@ func (a *App) dsnDaftarKelas(w http.ResponseWriter, r *http.Request) {
 			it.Aksi = "lepas"
 		}
 		data = append(data, it)
+	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
 	}
 	httpx.JSON(w, 200, map[string]any{"periode": p, "jumlah_prodi": jumlahProdi, "kelas": httpx.NewPage(data, pg, total)})
 }
@@ -290,6 +298,10 @@ func (a *App) dsnTopIPK(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		data = append(data, it)
+	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
 	}
 	httpx.JSON(w, 200, data)
 }

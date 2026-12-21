@@ -58,7 +58,7 @@ func (a *App) mhsDaftarKelas(w http.ResponseWriter, r *http.Request) {
 	}
 	rows, err := a.db.Query(`SELECT p.id_pengampu, p.kode_kls, mk.nama_matakuliah, mk.jumlah_sks, d.nama_lengkap,
 			pr.nama_prodi, p.kuota,
-			p.kuota - (SELECT COUNT(*) FROM detail_krs dk
+			CAST(p.kuota AS SIGNED) - (SELECT COUNT(*) FROM detail_krs dk
 			           WHERE dk.id_pengampu = p.id_pengampu AND dk.status_persetujuan <> 'ditolak')`+
 		from+` ORDER BY mk.nama_matakuliah, p.kode_kls LIMIT ? OFFSET ?`,
 		append(wb.Args, pg.Size, pg.Offset())...)
@@ -76,6 +76,10 @@ func (a *App) mhsDaftarKelas(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		data = append(data, k)
+	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
 	}
 	httpx.JSON(w, 200, map[string]any{"periode": p, "kelas": httpx.NewPage(data, pg, total)})
 }
@@ -136,6 +140,10 @@ func (a *App) mhsKRSSaya(w http.ResponseWriter, r *http.Request) {
 			total += d.SKS
 		}
 		detail = append(detail, d)
+	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
 	}
 	res["id_krs"], res["status_pengajuan"], res["total_sks"], res["detail"] = idKRS, status, total, detail
 	if submit.Valid {
@@ -219,6 +227,10 @@ func (a *App) mhsKirimKRS(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		sudahMK[mk], totalSKS = true, totalSKS+sks
+	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
 	}
 	rows.Close()
 
@@ -395,6 +407,10 @@ func (a *App) mhsRiwayatBayar(w http.ResponseWriter, r *http.Request) {
 		}
 		data = append(data, b)
 	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
 	httpx.JSON(w, 200, data)
 }
 
@@ -435,6 +451,10 @@ func (a *App) mhsLaporanBPP(w http.ResponseWriter, r *http.Request) {
 		}
 		idx[key].Jumlah++
 		idx[key].Total += b.Total
+	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
 	}
 	httpx.JSON(w, 200, map[string]any{"data": data, "total_lunas": totalLunas, "per_bulan": perBulan})
 }

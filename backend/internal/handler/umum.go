@@ -31,6 +31,10 @@ func (a *App) daftarPeriode(w http.ResponseWriter, r *http.Request) {
 		}
 		data = append(data, it)
 	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
 	httpx.JSON(w, 200, data)
 }
 
@@ -56,6 +60,10 @@ func (a *App) daftarProdi(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		data = append(data, it)
+	}
+	if err := rows.Err(); err != nil {
+		httpx.ServerError(w, err)
+		return
 	}
 	httpx.JSON(w, 200, data)
 }
