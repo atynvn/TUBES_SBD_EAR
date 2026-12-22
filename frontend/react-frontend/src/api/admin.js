@@ -11,6 +11,7 @@ export const ubahStatusBayar = (id, status) => api.patch(`/admin/pembayaran/${id
 // Halaman 10: Kelola Akun
 export const getAkun = ({ q, page }) => api.get('/admin/akun', { q, page })
 export const buatAkun = (body) => api.post('/admin/akun', body)
+export const editAkun = (id, body) => api.put(`/admin/akun/${id}`, body)
 export const hapusAkun = (id) => api.del(`/admin/akun/${id}`)
 
 // Halaman 11: Laporan BPP

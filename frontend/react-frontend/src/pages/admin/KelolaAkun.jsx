@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { buatAkun, getAkun, hapusAkun } from '../../api/admin.js'
+import { buatAkun, editAkun, getAkun, hapusAkun } from '../../api/admin.js'
 import useFetch from '../../hooks/useFetch.js'
 import PageHeader from '../../components/PageHeader.jsx'
 import Pagination from '../../components/Pagination.jsx'
@@ -16,6 +16,7 @@ export default function KelolaAkun() {
   const [page, setPage] = useState(1)
   const [sibuk, setSibuk] = useState(false)
   const [pesan, setPesan] = useState({ type: '', text: '' })
+  const [edit, setEdit] = useState(null) // { id_user, username, reset_password }
 
   const { data, error, loading, reload } = useFetch(() => getAkun({ page }), [page])
 
@@ -35,6 +36,21 @@ export default function KelolaAkun() {
       setPesan({ type: 'error', text: err.message })
     } finally {
       setSibuk(false)
+    }
+  }
+
+  async function simpanEdit() {
+    setPesan({ type: '', text: '' })
+    try {
+      const res = await editAkun(edit.id_user, {
+        username: edit.username.trim(),
+        reset_password: edit.reset_password,
+      })
+      setPesan({ type: 'sukses', text: res.pesan })
+      setEdit(null)
+      reload()
+    } catch (err) {
+      setPesan({ type: 'error', text: err.message })
     }
   }
 
@@ -106,17 +122,65 @@ export default function KelolaAkun() {
         <Alert>{error}</Alert>
         <DataTable
           columns={[
-            { key: 'username', label: 'Username' },
+            {
+              key: 'username',
+              label: 'Username',
+              render: (a) =>
+                edit?.id_user === a.id_user ? (
+                  <input
+                    className="input input-inline"
+                    value={edit.username}
+                    onChange={(e) => setEdit({ ...edit, username: e.target.value })}
+                    autoFocus
+                  />
+                ) : (
+                  a.username
+                ),
+            },
             { key: 'role', label: 'Role' },
-            { key: 'password', label: 'Password' },
+            {
+              key: 'password',
+              label: 'Password',
+              render: (a) =>
+                edit?.id_user === a.id_user ? (
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={edit.reset_password}
+                      onChange={(e) => setEdit({ ...edit, reset_password: e.target.checked })}
+                    />
+                    Kosongkan password
+                  </label>
+                ) : (
+                  a.password
+                ),
+            },
             {
               key: 'aksi',
               label: 'Aksi',
-              render: (a) => (
-                <button className="btn btn-outline btn-sm" onClick={() => hapus(a)}>
-                  Hapus
-                </button>
-              ),
+              render: (a) =>
+                edit?.id_user === a.id_user ? (
+                  <div className="actions">
+                    <button className="btn btn-primary btn-sm" onClick={simpanEdit}>
+                      Simpan
+                    </button>
+                    <button className="btn btn-outline btn-sm" onClick={() => setEdit(null)}>
+                      Batal
+                    </button>
+                  </div>
+                ) : (
+                  <div className="actions">
+                    <button
+                      className="btn btn-outline btn-sm"
+                      onClick={() => setEdit({ id_user: a.id_user, username: a.username, reset_password: false })}
+                    >
+                      Edit
+                    </button>
+                    <button className="btn btn-outline btn-sm" onClick={() => hapus(a)}>
+                      Hapus
+                    </button>
+                  </div>
+                ),
             },
           ]}
           rows={data?.data || []}

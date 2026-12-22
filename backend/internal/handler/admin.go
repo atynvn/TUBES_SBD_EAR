@@ -575,3 +575,79 @@ func (a *App) admLaporanBPP(w http.ResponseWriter, r *http.Request) {
 	}
 	httpx.JSON(w, 200, map[string]any{"per_bulan": perBulan, "daftar": httpx.NewPage(data, pg, total)})
 }
+
+// ======================= Halaman 10: Edit akun (U pada CRUD users) =======================
+
+type editAkunReq struct {
+	Username      string `json:"username"`
+	ResetPassword bool   `json:"reset_password"` // true -> password dikosongkan, pengguna membuat ulang
+}
+
+// PUT /api/admin/akun/{id}
+// Role tidak bisa diubah karena akun terikat ke satu data mahasiswa/dosen/admin.
+func (a *App) admEditAkun(w http.ResponseWriter, r *http.Request) {
+	c := middleware.ClaimsFrom(r)
+	id, ok := httpx.PathID(r, "id")
+	if !ok {
+		httpx.Error(w, 400, "id tidak valid")
+		return
+	}
+	var req editAkunReq
+	if err := httpx.ReadJSON(r, &req); err != nil {
+		httpx.Error(w, 400, err.Error())
+		return
+	}
+	req.Username = strings.ToLower(strings.TrimSpace(req.Username))
+	if !usernameRe.MatchString(req.Username) {
+		httpx.Error(w, 400, "username 3-50 karakter: huruf kecil, angka, titik, garis bawah")
+		return
+	}
+	if req.ResetPassword && id == c.IDUser {
+		httpx.Error(w, 400, "tidak bisa mengosongkan password akun sendiri")
+		return
+	}
+	tx, err := a.db.BeginTx(r.Context(), nil)
+	if err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	defer tx.Rollback()
+	var lama string
+	var adaPassword bool
+	err = tx.QueryRow(`SELECT username, password IS NOT NULL FROM users WHERE id_user = ? FOR UPDATE`, id).
+		Scan(&lama, &adaPassword)
+	if errors.Is(err, sql.ErrNoRows) {
+		httpx.Error(w, 404, "akun tidak ditemukan")
+		return
+	} else if err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	q := `UPDATE users SET username = ? WHERE id_user = ?`
+	if req.ResetPassword {
+		q = `UPDATE users SET username = ?, password = NULL WHERE id_user = ?`
+	}
+	if _, err := tx.Exec(q, req.Username, id); err != nil {
+		if database.MySQLCode(err) == 1062 {
+			httpx.Error(w, 409, "username sudah dipakai")
+			return
+		}
+		httpx.ServerError(w, err)
+		return
+	}
+	if err := database.InsertLog(tx, "users", "UPDATE", c.IDUser,
+		map[string]any{"id_user": id, "username": lama, "password_ada": adaPassword},
+		map[string]any{"id_user": id, "username": req.Username, "password_ada": adaPassword && !req.ResetPassword}); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	if err := tx.Commit(); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	pesan := "akun " + req.Username + " diperbarui"
+	if req.ResetPassword {
+		pesan += ", password dikosongkan"
+	}
+	httpx.JSON(w, 200, map[string]string{"pesan": pesan})
+}

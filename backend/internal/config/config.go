@@ -6,7 +6,7 @@ import (
 	"strconv"
 )
 
-// Config dibaca dari environment variable. Kredensial tidak ditulis di kode
+// Config dibaca dari environment variable / file .env. Kredensial tidak ditulis di kode
 // (syarat Tahap 6 panduan). Lihat .env.example.
 type Config struct {
 	Port       string
@@ -27,14 +27,16 @@ func env(key, def string) string {
 	return def
 }
 
+// Load membaca konfigurasi dari environment variable, ditambah file .env bila ada.
 func Load() Config {
+	loadDotEnv(".env")
 	maxOpen, err := strconv.Atoi(env("DB_MAX_OPEN", "25"))
 	if err != nil || maxOpen < 1 {
 		maxOpen = 25
 	}
 	secret := os.Getenv("JWT_SECRET")
 	if len(secret) < 16 {
-		log.Fatal("JWT_SECRET wajib diisi (minimal 16 karakter) lewat environment variable")
+		log.Fatal("JWT_SECRET wajib diisi (minimal 16 karakter) di file .env atau environment variable")
 	}
 	return Config{
 		Port:       env("PORT", "8080"),

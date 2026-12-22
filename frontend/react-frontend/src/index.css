@@ -258,6 +258,19 @@ a {
   min-width: 96px;
 }
 
+.input-inline {
+  height: 30px;
+  width: 100%;
+  max-width: 220px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
 /* ---------- Tombol ---------- */
 .btn {
   height: 36px;

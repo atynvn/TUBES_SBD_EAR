@@ -1,0 +1,2 @@
+# Pastikan skrip shell tetap berakhiran LF walau di-commit dari Windows
+*.sh text eol=lf

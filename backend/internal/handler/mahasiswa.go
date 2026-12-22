@@ -337,7 +337,11 @@ func (a *App) mhsTagihan(w http.ResponseWriter, r *http.Request) {
 		httpx.ServerError(w, err)
 		return
 	}
-	tarif := a.bpp[prodi]
+	tarif, err := a.tarifBPP(prodi)
+	if err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
 	sisa := tarif - dibayar
 	if sisa < 0 {
 		sisa = 0
@@ -457,4 +461,53 @@ func (a *App) mhsLaporanBPP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.JSON(w, 200, map[string]any{"data": data, "total_lunas": totalLunas, "per_bulan": perBulan})
+}
+
+// ======================= Halaman 3: Batalkan pembayaran (D pada CRUD pembayaran_bpp) =======================
+
+// DELETE /api/mahasiswa/pembayaran/{id}
+// Mahasiswa hanya bisa membatalkan pembayarannya sendiri yang masih "ditunda".
+func (a *App) mhsBatalBayar(w http.ResponseWriter, r *http.Request) {
+	c := middleware.ClaimsFrom(r)
+	id, ok := httpx.PathID(r, "id")
+	if !ok {
+		httpx.Error(w, 400, "id tidak valid")
+		return
+	}
+	tx, err := a.db.BeginTx(r.Context(), nil)
+	if err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	defer tx.Rollback()
+	var status string
+	var total float64
+	var idPeriode int
+	err = tx.QueryRow(`SELECT status_pembayaran, total_harga, id_periode FROM pembayaran_bpp
+		WHERE id_bayar = ? AND id_mahasiswa = ? FOR UPDATE`, id, c.IDProfil).Scan(&status, &total, &idPeriode)
+	if errors.Is(err, sql.ErrNoRows) {
+		httpx.Error(w, 404, "pembayaran tidak ditemukan")
+		return
+	} else if err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	if status != "ditunda" {
+		httpx.Error(w, 409, "hanya pembayaran berstatus ditunda yang bisa dibatalkan")
+		return
+	}
+	if _, err := tx.Exec(`DELETE FROM pembayaran_bpp WHERE id_bayar = ?`, id); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	if err := database.InsertLog(tx, "pembayaran_bpp", "DELETE", c.IDUser,
+		map[string]any{"id_bayar": id, "status": status, "total_harga": total, "id_periode": idPeriode}, nil); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	if err := tx.Commit(); err != nil {
+		httpx.ServerError(w, err)
+		return
+	}
+	httpx.JSON(w, 200, map[string]string{"pesan": "pembayaran dibatalkan"})
 }

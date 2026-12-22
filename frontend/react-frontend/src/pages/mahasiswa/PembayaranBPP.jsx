@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { bayarBpp, getRiwayatBayar, getTagihan } from '../../api/mahasiswa.js'
+import { batalBayar, bayarBpp, getRiwayatBayar, getTagihan } from '../../api/mahasiswa.js'
 import { getPeriode } from '../../api/auth.js'
 import useFetch from '../../hooks/useFetch.js'
 import { namaPeriode, rupiah, tanggal } from '../../utils/format.js'
@@ -40,6 +40,20 @@ export default function PembayaranBPP() {
       setPesan({ type: 'error', text: err.message })
     } finally {
       setMengirim(false)
+    }
+  }
+
+  // Membatalkan pembayaran sendiri yang masih "ditunda"
+  async function batal(b) {
+    if (!window.confirm(`Batalkan pembayaran ${rupiah(b.total)}?`)) return
+    setPesan({ type: '', text: '' })
+    try {
+      const res = await batalBayar(b.id_bayar)
+      setPesan({ type: 'sukses', text: res.pesan })
+      tagihan.reload()
+      riwayat.reload()
+    } catch (err) {
+      setPesan({ type: 'error', text: err.message })
     }
   }
 
@@ -92,6 +106,16 @@ export default function PembayaranBPP() {
             { key: 'tanggal', label: 'Tanggal', render: (b) => tanggal(b.tanggal) },
             { key: 'total', label: 'Total', render: (b) => rupiah(b.total) },
             { key: 'status', label: 'Status', render: (b) => <StatusBadge status={b.status} /> },
+            {
+              key: 'aksi',
+              label: '',
+              render: (b) =>
+                b.status === 'ditunda' && (
+                  <button className="btn btn-outline btn-sm" onClick={() => batal(b)}>
+                    Batalkan
+                  </button>
+                ),
+            },
           ]}
           rows={riwayat.data || []}
           rowKey={(b) => b.id_bayar}

@@ -30,6 +30,7 @@ func (a *App) Routes() http.Handler {
 	mux.HandleFunc("GET /api/mahasiswa/tagihan", mhs(a.mhsTagihan))
 	mux.HandleFunc("GET /api/mahasiswa/pembayaran", mhs(a.mhsRiwayatBayar))
 	mux.HandleFunc("POST /api/mahasiswa/pembayaran", mhs(a.mhsBayar))
+	mux.HandleFunc("DELETE /api/mahasiswa/pembayaran/{id}", mhs(a.mhsBatalBayar))
 	mux.HandleFunc("GET /api/mahasiswa/laporan-bpp", mhs(a.mhsLaporanBPP))
 
 	// Halaman 5-7: dosen
@@ -48,6 +49,7 @@ func (a *App) Routes() http.Handler {
 	mux.HandleFunc("PATCH /api/admin/pembayaran/{id}", adm(a.admUbahBayar))
 	mux.HandleFunc("GET /api/admin/akun", adm(a.admDaftarAkun))
 	mux.HandleFunc("POST /api/admin/akun", adm(a.admBuatAkun))
+	mux.HandleFunc("PUT /api/admin/akun/{id}", adm(a.admEditAkun))
 	mux.HandleFunc("DELETE /api/admin/akun/{id}", adm(a.admHapusAkun))
 	mux.HandleFunc("GET /api/admin/laporan-bpp", adm(a.admLaporanBPP))
 

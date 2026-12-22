@@ -5,6 +5,8 @@ package handler
 import (
 	"database/sql"
 	"net/http"
+	"sync"
+	"time"
 
 	"backend/internal/config"
 	"backend/internal/httpx"
@@ -14,7 +16,10 @@ import (
 type App struct {
 	db  *sql.DB
 	cfg config.Config
-	bpp map[int]float64 // tarif BPP per prodi (dibaca dari data pembayaran saat start)
+	bpp map[int]float64 // tarif BPP per prodi (dibaca dari data pembayaran)
+
+	bppMu     sync.RWMutex
+	bppDibaca time.Time
 }
 
 // New membuat App dan membaca tarif BPP dari database.
@@ -47,14 +52,38 @@ func (a *App) loadTarifBPP() error {
 		return err
 	}
 	defer rows.Close()
-	a.bpp = map[int]float64{}
+	baru := map[int]float64{}
 	for rows.Next() {
 		var prodi int
 		var tarif float64
 		if err := rows.Scan(&prodi, &tarif); err != nil {
 			return err
 		}
-		a.bpp[prodi] = tarif
+		baru[prodi] = tarif
 	}
-	return rows.Err()
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	a.bppMu.Lock()
+	a.bpp, a.bppDibaca = baru, time.Now()
+	a.bppMu.Unlock()
+	return nil
+}
+
+// tarifBPP mengembalikan tarif prodi. Jika belum ada (mis. data generator baru dimasukkan
+// setelah backend jalan), tarif dibaca ulang dari database paling sering 1x per menit.
+func (a *App) tarifBPP(prodi int) (float64, error) {
+	a.bppMu.RLock()
+	tarif, ada := a.bpp[prodi]
+	lama := time.Since(a.bppDibaca) > time.Minute
+	a.bppMu.RUnlock()
+	if ada || !lama {
+		return tarif, nil
+	}
+	if err := a.loadTarifBPP(); err != nil {
+		return 0, err
+	}
+	a.bppMu.RLock()
+	defer a.bppMu.RUnlock()
+	return a.bpp[prodi], nil
 }
