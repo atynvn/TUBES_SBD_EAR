@@ -1,5 +1,5 @@
-CREATE USER IF NOT EXISTS 'siakad_app'@'localhost' IDENTIFIED BY 'PasswordYangSusah#1';
-CREATE USER IF NOT EXISTS 'siakad_app'@'127.0.0.1' IDENTIFIED BY 'PasswordYangSusah#1';
+CREATE USER IF NOT EXISTS 'siakad_app'@'localhost' IDENTIFIED BY 'GantiPasswordIni';
+CREATE USER IF NOT EXISTS 'siakad_app'@'127.0.0.1' IDENTIFIED BY 'GantiPasswordIni';
 
 GRANT SELECT ON perkuliahan.* TO 'siakad_app'@'localhost', 'siakad_app'@'127.0.0.1';
 GRANT INSERT, UPDATE         ON perkuliahan.krs               TO 'siakad_app'@'localhost', 'siakad_app'@'127.0.0.1';

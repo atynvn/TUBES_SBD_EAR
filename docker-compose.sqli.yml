@@ -1,0 +1,14 @@
+# Demo SQL Injection (BAB VII, 7.9). Terpisah dari website dan hanya bisa dibuka dari laptop ini.
+# Jalankan dari D:\TUBES_SBD (satu baris):
+#   docker compose -f docker-compose.yml -f docker-compose.backup.yml -f docker-compose.sqli.yml up -d --build demo-sqli
+# Hapus setelah selesai:  docker rm -f siakad-demo-sqli
+
+services:
+  demo-sqli:
+    build: ./keamanan/demo-sqli
+    container_name: siakad-demo-sqli
+    environment:
+      DB_HOST: mysql
+      DB_PASSWORD: ${APP_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8090:8090"

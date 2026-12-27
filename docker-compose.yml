@@ -48,6 +48,6 @@ services:
       - backend
     ports:
       - "3000:80"
-
+  
 volumes:
   mysql_data:

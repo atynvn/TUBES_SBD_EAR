@@ -53,6 +53,7 @@ CREATE TABLE admin (
   tanggal_lahir DATE NOT NULL,
   kota_asal     VARCHAR(50),
   email         VARCHAR(100) NOT NULL,
+  no_hp         VARBINARY(64) NULL,
   CONSTRAINT uq_admin_kode  UNIQUE (kode_admin),
   CONSTRAINT uq_admin_email UNIQUE (email)
 ) ENGINE=InnoDB;
@@ -66,6 +67,7 @@ CREATE TABLE dosen (
   tanggal_lahir DATE NOT NULL,
   kota_asal     VARCHAR(50),
   email         VARCHAR(100) NOT NULL,
+  no_hp         VARBINARY(64) NULL,
   CONSTRAINT uq_dosen_nid   UNIQUE (nid),
   CONSTRAINT uq_dosen_kode  UNIQUE (kode_dosen),
   CONSTRAINT uq_dosen_email UNIQUE (email)
@@ -81,6 +83,7 @@ CREATE TABLE mahasiswa (
   kota_asal     VARCHAR(50),
   tahun_masuk   YEAR NOT NULL,
   email         VARCHAR(100) NOT NULL,
+  no_hp         VARBINARY(64) NULL,
   id_prodi      INT UNSIGNED NOT NULL,
   CONSTRAINT uq_mahasiswa_nim   UNIQUE (nim),
   CONSTRAINT uq_mahasiswa_email UNIQUE (email),
@@ -160,7 +163,7 @@ CREATE TABLE dosen_pengampu_mk (
 -- Header KRS: satu per mahasiswa per periode
 CREATE TABLE krs (
   id_krs           BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  tanggal_submit   DATETIME NULL,                            -- terisi saat status menjadi 'diajukan'
+  tanggal_submit   DATETIME NULL,                            
   status_pengajuan ENUM('draf','diajukan') NOT NULL DEFAULT 'draf',
   id_mahasiswa     INT UNSIGNED NOT NULL,
   id_periode       INT UNSIGNED NOT NULL,
@@ -187,7 +190,8 @@ CREATE TABLE detail_krs (
     OR (status_persetujuan <> 'menunggu' AND tanggal_keputusan IS NOT NULL)
   ),
   INDEX idx_detail_status_tanggal (status_persetujuan, tanggal_keputusan),
-  INDEX idx_detail_pengampu_status (id_pengampu, status_persetujuan)  -- hitung sisa kuota kelas
+  INDEX idx_detail_pengampu_status (id_pengampu, status_persetujuan),
+  INDEX idx_detail_krs_status (id_krs, status_persetujuan)
 ) ENGINE=InnoDB;
 
 CREATE TABLE pembayaran_bpp (

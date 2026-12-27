@@ -1,0 +1,25 @@
+# Container alat backup (Tahap 5). Isinya mysqldump, mysql, dan mysqlbinlog.
+# Dibuat terpisah karena image mysql:8.0 yang dipakai siakad-mysql tidak punya mysqlbinlog.
+# File docker-compose.yml dan container siakad-mysql tidak diubah.
+#
+# Jalankan dari D:\TUBES_SBD (satu baris):
+#   docker compose -f docker-compose.yml -f docker-compose.backup.yml up -d backup
+
+services:
+  backup:
+    image: mysql:8.0-debian
+    container_name: siakad-backup
+    restart: unless-stopped
+    init: true
+    entrypoint: ["sleep", "infinity"]     # tidak menjalankan server MySQL, hanya alatnya
+    working_dir: /tubes-backup
+    environment:
+      MYSQL_PWD: ${MYSQL_ROOT_PASSWORD:?isi MYSQL_ROOT_PASSWORD di .env}
+      TZ: Asia/Jakarta
+    volumes:
+      - ../tubes-backup:/tubes-backup     # D:\tubes-backup di laptop
+      - ./backup/skrip:/skrip:ro
+      - mysql_data:/var/lib/mysql:ro      # hanya baca, untuk menyalin binary log
+
+volumes:
+  mysql_data:

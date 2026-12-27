@@ -1,0 +1,1023 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798110406515,150,Login,200,OK,Tulis 2-1,text,true,,610,260,1,3,http://localhost:8080/api/login,150,0,52
+1798110406921,67,Login,200,OK,Laporan 3-1,text,true,,603,258,1,3,http://localhost:8080/api/login,67,0,3
+1798110407535,59,Login,200,OK,Baca 1-1,text,true,,598,258,1,3,http://localhost:8080/api/login,59,0,1
+1798110406724,73,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,408,433,1,3,null,0,1083,0
+1798110407806,73,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,408,433,1,3,http://localhost:8080/api/mahasiswa/krs,72,0,0
+1798110408987,59,Login,200,OK,Tulis 2-1,text,true,,625,455,1,3,http://localhost:8080/api/login,59,0,0
+1798110406989,536,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1588,402,1,4,null,0,2791,0
+1798110409780,536,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1588,402,1,4,http://localhost:8080/api/admin/laporan-bpp?periode=7,536,0,0
+1798110407595,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1855,415,2,4,null,0,2802,0
+1798110410395,8,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1855,415,2,4,http://localhost:8080/api/admin/krs?q=0224000197&periode=semua&page=2,8,0,0
+1798110410405,31,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1863,415,2,4,null,0,1465,0
+1798110411870,31,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1863,415,2,4,http://localhost:8080/api/admin/krs?q=0624000378&periode=semua&page=2,31,0,0
+1798110410317,72,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1588,402,1,4,null,0,1521,0
+1798110411838,72,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1588,402,1,4,http://localhost:8080/api/admin/laporan-bpp?periode=7,72,0,0
+1798110409048,69,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,443,1,4,null,0,2824,0
+1798110411871,69,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,443,1,4,http://localhost:8080/api/mahasiswa/krs,69,0,0
+1798110412045,68,Login,200,OK,Baca 1-2,text,true,,623,258,2,4,http://localhost:8080/api/login,68,0,2
+1798110412114,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1882,431,2,4,null,0,1168,0
+1798110413281,12,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1882,431,2,4,http://localhost:8080/api/admin/krs?q=0825000550&periode=semua&page=2,12,0,0
+1798110411911,68,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,403,1,4,null,0,1468,0
+1798110413379,68,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,403,1,4,http://localhost:8080/api/admin/laporan-bpp?periode=13,68,0,0
+1798110413294,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1831,431,3,5,null,0,1281,0
+1798110414574,8,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1831,431,3,5,http://localhost:8080/api/admin/krs?q=0421000384&periode=semua&page=2,8,0,0
+1798110414529,67,Login,200,OK,Tulis 2-1,text,true,,618,465,1,5,http://localhost:8080/api/login,67,0,0
+1798110413447,49,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1582,402,1,5,null,0,1167,0
+1798110414613,49,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1582,402,1,5,http://localhost:8080/api/admin/laporan-bpp?periode=9,49,0,0
+1798110411902,57,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1832,418,3,5,null,0,2862,0
+1798110414763,57,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1832,418,3,5,http://localhost:8080/api/admin/krs?q=Reksa+Jailani&periode=semua&page=1,57,0,0
+1798110415749,63,Login,200,OK,Baca 1-3,text,true,,612,258,3,5,http://localhost:8080/api/login,63,0,4
+1798110414597,66,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,438,1,5,null,0,1794,0
+1798110416390,66,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,438,1,5,http://localhost:8080/api/mahasiswa/krs,66,0,0
+1798110414583,20,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1866,431,3,5,null,0,1994,0
+1798110416576,20,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1866,431,3,5,http://localhost:8080/api/admin/krs?q=0523000268&periode=semua&page=3,20,0,0
+1798110414821,32,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,920,424,3,5,null,0,2590,0
+1798110417411,32,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,920,424,3,5,http://localhost:8080/api/admin/krs?q=Daniswara+Tarihoran&periode=semua&page=3,32,0,0
+1798110414663,67,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1594,403,1,5,null,0,2771,0
+1798110417433,67,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1594,403,1,5,http://localhost:8080/api/admin/laporan-bpp?periode=11,67,0,0
+1798110416597,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,360,431,4,6,null,0,1677,0
+1798110418273,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,360,431,4,6,http://localhost:8080/api/admin/krs?q=0526000437&periode=semua&page=3,10,0,0
+1798110415812,37,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1830,428,4,6,null,0,2999,0
+1798110418811,37,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1830,428,4,6,http://localhost:8080/api/admin/krs?q=Indah+Nababan&periode=semua&page=2,37,0,0
+1798110418871,54,Login,200,OK,Tulis 2-1,text,true,,614,460,1,6,http://localhost:8080/api/login,54,0,0
+1798110417501,18,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,1,6,null,0,1657,0
+1798110419158,18,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,1,6,http://localhost:8080/api/admin/laporan-bpp?periode=2,18,0,0
+1798110419351,62,Login,200,OK,Baca 1-4,text,true,,601,258,4,6,http://localhost:8080/api/login,62,0,2
+1798110417444,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1853,415,4,7,null,0,2655,0
+1798110420099,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1853,415,4,7,http://localhost:8080/api/admin/krs?q=0425000258&periode=semua&page=2,9,0,0
+1798110418284,31,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1895,439,4,7,null,0,2770,0
+1798110421054,31,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1895,439,4,7,http://localhost:8080/api/admin/krs?q=Rahayu+Simanjuntak&periode=semua&page=1,31,0,0
+1798110420113,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1866,415,4,7,null,0,1024,0
+1798110421137,13,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1866,415,4,7,http://localhost:8080/api/admin/krs?q=0324000505&periode=semua&page=2,13,0,0
+1798110418848,24,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1829,427,4,7,null,0,2434,0
+1798110421282,24,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1829,427,4,7,http://localhost:8080/api/admin/krs?q=Zizi+Rahimah&periode=semua&page=2,24,0,0
+1798110419413,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1824,418,4,7,null,0,2063,0
+1798110421476,12,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1824,418,4,7,http://localhost:8080/api/admin/krs?q=0725000502&periode=semua&page=1,12,0,0
+1798110418926,43,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,437,1,7,null,0,2706,0
+1798110421632,43,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,437,1,7,http://localhost:8080/api/mahasiswa/krs,43,0,0
+1798110421815,62,Login,200,OK,Laporan 3-2,text,true,,598,258,2,7,http://localhost:8080/api/login,62,0,3
+1798110419176,56,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1595,402,2,7,null,0,2789,0
+1798110421964,56,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1595,402,2,7,http://localhost:8080/api/admin/laporan-bpp?periode=8,56,0,0
+1798110421877,59,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1596,400,2,8,null,0,1110,0
+1798110422987,59,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1596,400,2,8,http://localhost:8080/api/admin/laporan-bpp?periode=13,59,0,0
+1798110421307,32,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1845,429,5,8,null,0,1928,0
+1798110423235,32,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1845,429,5,8,http://localhost:8080/api/admin/krs?q=Okta+Lailasari&periode=semua&page=1,32,0,0
+1798110421151,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1854,415,5,8,null,0,2176,0
+1798110423327,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1854,415,5,8,http://localhost:8080/api/admin/krs?q=0125000524&periode=semua&page=1,11,0,0
+1798110421489,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1830,418,5,8,null,0,2021,0
+1798110423509,4,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1830,418,5,8,http://localhost:8080/api/admin/krs?q=0919000291&periode=semua&page=1,4,0,0
+1798110421085,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1839,431,5,8,null,0,2803,0
+1798110423887,9,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1839,431,5,8,http://localhost:8080/api/admin/krs?q=1023000438&periode=semua&page=2,9,0,0
+1798110423919,59,Login,200,OK,Tulis 2-1,text,true,,623,459,1,8,http://localhost:8080/api/login,59,0,0
+1798110423514,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1874,418,5,8,null,0,1128,0
+1798110424642,13,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1874,418,5,8,http://localhost:8080/api/admin/krs?q=0620000111&periode=semua&page=2,12,0,0
+1798110423339,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1879,415,5,8,null,0,1339,0
+1798110424677,10,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1879,415,5,8,http://localhost:8080/api/admin/krs?q=0520000103&periode=semua&page=2,10,0,0
+1798110424873,60,Login,200,OK,Baca 1-5,text,true,,596,258,5,8,http://localhost:8080/api/login,60,0,2
+1798110422021,41,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1582,402,2,8,null,0,2932,0
+1798110424952,41,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1582,402,2,8,http://localhost:8080/api/admin/laporan-bpp?periode=9,41,0,0
+1798110423267,29,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1846,428,5,8,null,0,2405,0
+1798110425672,29,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1846,428,5,8,http://localhost:8080/api/admin/krs?q=Uchita+Rahayu&periode=semua&page=2,29,0,0
+1798110423047,92,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1595,400,2,8,null,0,2655,0
+1798110425702,92,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1595,400,2,8,http://localhost:8080/api/admin/laporan-bpp?periode=14,92,0,0
+1798110423897,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,545,431,5,8,null,0,2023,0
+1798110425921,12,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,545,431,5,8,http://localhost:8080/api/admin/krs?q=0425000162&periode=semua&page=3,12,0,0
+1798110423979,30,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,442,1,8,null,0,2362,0
+1798110426341,30,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,442,1,8,http://localhost:8080/api/mahasiswa/krs,30,0,0
+1798110424933,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1827,414,6,9,null,0,1642,0
+1798110426576,8,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1827,414,6,9,http://localhost:8080/api/admin/krs?q=0120000193&periode=semua&page=2,8,0,0
+1798110424655,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,6,9,null,0,2309,0
+1798110426964,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,6,9,http://localhost:8080/api/admin/krs?q=1026000115&periode=semua&page=3,10,0,0
+1798110425795,59,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1591,400,2,9,null,0,1222,0
+1798110427017,59,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1591,400,2,9,http://localhost:8080/api/admin/laporan-bpp?periode=12,59,0,0
+1798110424994,40,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1588,402,2,9,null,0,2065,0
+1798110427059,40,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1588,402,2,9,http://localhost:8080/api/admin/laporan-bpp?periode=7,40,0,0
+1798110424689,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1878,415,6,9,null,0,2872,0
+1798110427561,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1878,415,6,9,http://localhost:8080/api/admin/krs?q=0525000192&periode=semua&page=2,11,0,0
+1798110427620,61,Login,200,OK,Tulis 2-1,text,true,,616,464,1,9,http://localhost:8080/api/login,61,0,0
+1798110426585,15,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1857,414,6,9,null,0,1558,0
+1798110428142,15,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1857,414,6,9,http://localhost:8080/api/admin/krs?q=0921000258&periode=semua&page=3,15,0,0
+1798110425702,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1863,425,6,9,null,0,2452,0
+1798110428153,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1863,425,6,9,http://localhost:8080/api/admin/krs?q=0223000339&periode=semua&page=1,9,0,0
+1798110425933,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1821,431,6,9,null,0,2856,0
+1798110428788,12,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1821,431,6,9,http://localhost:8080/api/admin/krs?q=0320000286&periode=semua&page=3,12,0,0
+1798110427573,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1307,415,6,9,null,0,1294,0
+1798110428866,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1307,415,6,9,http://localhost:8080/api/admin/krs?q=0520000342&periode=semua&page=2,11,0,0
+1798110426975,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1865,418,6,9,null,0,1899,0
+1798110428874,9,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1865,418,6,9,http://localhost:8080/api/admin/krs?q=0225000498&periode=semua&page=1,9,0,0
+1798110428913,62,Login,200,OK,Baca 1-6,text,true,,610,258,6,9,http://localhost:8080/api/login,62,0,2
+1798110427076,28,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1585,399,2,9,null,0,1979,0
+1798110429055,28,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1585,399,2,9,http://localhost:8080/api/admin/laporan-bpp?periode=4,28,0,0
+1798110428158,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1824,414,6,9,null,0,1161,0
+1798110429319,10,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1824,414,6,9,http://localhost:8080/api/admin/krs?q=0820000311&periode=semua&page=1,10,0,0
+1798110427100,19,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,402,2,9,null,0,2349,0
+1798110429448,19,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,402,2,9,http://localhost:8080/api/admin/laporan-bpp?periode=1,19,0,0
+1798110428163,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1848,425,6,9,null,0,1599,0
+1798110429762,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1848,425,6,9,http://localhost:8080/api/admin/krs?q=1020000233&periode=semua&page=3,9,0,0
+1798110427682,42,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,438,1,9,null,0,2186,0
+1798110429867,42,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,438,1,9,http://localhost:8080/api/mahasiswa/krs,42,0,0
+1798110428878,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1886,415,6,9,null,0,1420,0
+1798110430296,12,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1886,415,6,9,http://localhost:8080/api/admin/krs?q=0319000098&periode=semua&page=3,12,0,0
+1798110428883,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1807,418,6,9,null,0,1417,0
+1798110430299,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1807,418,6,9,http://localhost:8080/api/admin/krs?q=0922000244&periode=semua&page=2,10,0,0
+1798110429083,38,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1595,399,2,9,null,0,1262,0
+1798110430344,38,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1595,399,2,9,http://localhost:8080/api/admin/laporan-bpp?periode=8,38,0,0
+1798110429772,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1865,425,7,10,null,0,1274,0
+1798110431045,8,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1865,425,7,10,http://localhost:8080/api/admin/krs?q=0919000336&periode=semua&page=1,8,0,0
+1798110429329,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1845,414,7,10,null,0,1893,0
+1798110431221,8,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1845,414,7,10,http://localhost:8080/api/admin/krs?q=0522000147&periode=semua&page=2,7,0,0
+1798110428975,22,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1843,423,7,10,null,0,2332,0
+1798110431305,22,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1843,423,7,10,http://localhost:8080/api/admin/krs?q=0221000151&periode=semua&page=2,22,0,0
+1798110428801,14,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1826,431,7,10,null,0,2826,0
+1798110431625,14,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1826,431,7,10,http://localhost:8080/api/admin/krs?q=0623000313&periode=semua&page=3,14,0,0
+1798110430310,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1799,418,7,10,null,0,1360,0
+1798110431670,9,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1799,418,7,10,http://localhost:8080/api/admin/krs?q=0223000028&periode=semua&page=1,9,0,0
+1798110430382,31,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1585,399,2,10,null,0,1390,0
+1798110431772,31,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1585,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=3,31,0,0
+1798110431989,61,Login,200,OK,Tulis 2-1,text,true,,623,460,1,10,http://localhost:8080/api/login,61,0,0
+1798110430309,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1813,415,7,10,null,0,1739,0
+1798110432048,7,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1813,415,7,10,http://localhost:8080/api/admin/krs?q=0622000113&periode=semua&page=2,7,0,0
+1798110429468,44,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1595,402,2,10,null,0,2817,0
+1798110432284,44,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1595,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=8,44,0,0
+1798110431230,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1859,414,7,10,null,0,1419,0
+1798110432649,11,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1859,414,7,10,http://localhost:8080/api/admin/krs?q=0825000513&periode=semua&page=2,11,0,0
+1798110432056,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1832,415,7,10,null,0,1316,0
+1798110433372,13,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1832,415,7,10,http://localhost:8080/api/admin/krs?q=0823000207&periode=semua&page=1,13,0,0
+1798110431640,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1850,431,7,10,null,0,1799,0
+1798110433438,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1850,431,7,10,http://localhost:8080/api/admin/krs?q=0919000034&periode=semua&page=1,10,0,0
+1798110433576,63,Login,200,OK,Baca 1-7,text,true,,606,258,7,10,http://localhost:8080/api/login,63,0,3
+1798110431803,81,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1604,400,2,10,null,0,1767,0
+1798110433570,81,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1604,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,81,0,0
+1798110431053,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,361,425,7,10,null,0,2651,0
+1798110433703,10,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,361,425,7,10,http://localhost:8080/api/admin/krs?q=0219000244&periode=semua&page=3,10,0,0
+1798110432051,37,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,442,1,10,null,0,1689,0
+1798110433740,37,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,442,1,10,http://localhost:8080/api/mahasiswa/krs,37,0,0
+1798110431680,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1890,418,7,10,null,0,2201,0
+1798110433881,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1890,418,7,10,http://localhost:8080/api/admin/krs?q=0219000125&periode=semua&page=2,9,0,0
+1798110431329,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1844,423,7,10,null,0,2593,0
+1798110433922,10,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1844,423,7,10,http://localhost:8080/api/admin/krs?q=0724000084&periode=semua&page=2,10,0,0
+1798110432328,32,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1589,402,2,10,null,0,1603,0
+1798110433931,32,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1589,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=5,32,0,0
+1798110432661,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1851,419,7,10,null,0,2143,0
+1798110434804,26,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1851,419,7,10,http://localhost:8080/api/admin/krs?q=Intan+Wijayanti&periode=semua&page=3,26,0,0
+1798110433714,28,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1886,432,7,10,null,0,1262,0
+1798110434975,28,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1886,432,7,10,http://localhost:8080/api/admin/krs?q=Martana+Maheswara&periode=semua&page=2,28,0,0
+1798110433639,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,360,421,7,10,null,0,1528,0
+1798110435166,6,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,360,421,7,10,http://localhost:8080/api/admin/krs?q=0426000070&periode=semua&page=3,6,0,0
+1798110435140,64,Login,200,OK,Tulis 2-1,text,true,,617,464,1,10,http://localhost:8080/api/login,64,0,0
+1798110433385,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,2330,0
+1798110435715,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0126000051&periode=semua&page=3,8,0,0
+1798110433963,35,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1589,402,2,10,null,0,1848,0
+1798110435810,35,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1589,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=5,35,0,0
+1798110435173,29,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1842,425,7,10,null,0,1141,0
+1798110436313,29,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1842,425,7,10,http://localhost:8080/api/admin/krs?q=Daruna+Hutapea&periode=semua&page=3,29,0,0
+1798110434830,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1801,414,7,10,null,0,1565,0
+1798110436395,6,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1801,414,7,10,http://localhost:8080/api/admin/krs?q=1024000379&periode=semua&page=3,5,0,0
+1798110433449,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,360,435,7,10,null,0,2937,0
+1798110436386,30,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,360,435,7,10,http://localhost:8080/api/admin/krs?q=Asmuni+Hastuti&periode=semua&page=2,30,0,0
+1798110433651,46,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1582,399,2,10,null,0,2898,0
+1798110436549,46,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1582,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=9,46,0,0
+1798110433892,14,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1834,418,7,10,null,0,2837,0
+1798110436728,14,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1834,418,7,10,http://localhost:8080/api/admin/krs?q=0821000111&periode=semua&page=2,14,0,0
+1798110433933,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1823,424,7,10,null,0,2935,0
+1798110436868,26,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1823,424,7,10,http://localhost:8080/api/admin/krs?q=Galih+Utama&periode=semua&page=1,26,0,0
+1798110435725,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,545,415,7,10,null,0,1399,0
+1798110437124,13,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,545,415,7,10,http://localhost:8080/api/admin/krs?q=0625000113&periode=semua&page=3,13,0,0
+1798110436417,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1865,431,7,10,null,0,1420,0
+1798110437837,9,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1865,431,7,10,http://localhost:8080/api/admin/krs?q=0625000475&periode=semua&page=1,9,0,0
+1798110435004,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,360,425,7,10,null,0,2855,0
+1798110437858,5,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,360,425,7,10,http://localhost:8080/api/admin/krs?q=0226000532&periode=semua&page=2,5,0,0
+1798110435204,30,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,439,1,10,null,0,2631,0
+1798110437834,30,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,439,1,10,http://localhost:8080/api/mahasiswa/krs,30,0,0
+1798110436894,29,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1929,430,7,10,null,0,1020,0
+1798110437914,29,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1929,430,7,10,http://localhost:8080/api/admin/krs?q=Patricia+Prasasta&periode=semua&page=2,29,0,0
+1798110435846,14,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,2319,0
+1798110438165,14,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,14,0,0
+1798110436596,42,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1589,399,2,10,null,0,1541,0
+1798110438137,42,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1589,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=5,42,0,0
+1798110436744,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,7,10,null,0,1492,0
+1798110438235,11,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,7,10,http://localhost:8080/api/admin/krs?q=0526000475&periode=semua&page=3,11,0,0
+1798110436343,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1656,421,7,10,null,0,2134,0
+1798110438476,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1656,421,7,10,http://localhost:8080/api/admin/krs?q=0926000267&periode=semua&page=1,11,0,0
+1798110436401,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1874,414,7,10,null,0,2406,0
+1798110438806,10,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1874,414,7,10,http://localhost:8080/api/admin/krs?q=0519000058&periode=semua&page=1,10,0,0
+1798110437138,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1776,415,7,10,null,0,1841,0
+1798110438978,8,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1776,415,7,10,http://localhost:8080/api/admin/krs?q=0924000127&periode=semua&page=1,8,0,0
+1798110437943,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1803,423,7,10,null,0,1054,0
+1798110438996,8,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1803,423,7,10,http://localhost:8080/api/admin/krs?q=0222000011&periode=semua&page=1,8,0,0
+1798110438488,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1855,421,7,10,null,0,1254,0
+1798110439741,8,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1855,421,7,10,http://localhost:8080/api/admin/krs?q=0923000343&periode=semua&page=2,8,0,0
+1798110438247,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1872,418,7,10,null,0,2025,0
+1798110440272,13,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1872,418,7,10,http://localhost:8080/api/admin/krs?q=0220000305&periode=semua&page=3,12,0,0
+1798110438988,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1832,415,7,10,null,0,1363,0
+1798110440350,4,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1832,415,7,10,http://localhost:8080/api/admin/krs?q=0519000284&periode=semua&page=1,4,0,0
+1798110440307,63,Login,200,OK,Tulis 2-1,text,true,,610,461,1,10,http://localhost:8080/api/login,63,0,0
+1798110438179,23,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1585,402,2,10,null,0,2220,0
+1798110440398,23,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1585,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=4,23,0,0
+1798110439005,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1817,423,7,10,null,0,1412,0
+1798110437847,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,361,431,7,10,null,0,2571,0
+1798110440417,6,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1817,423,7,10,http://localhost:8080/api/admin/krs?q=0320000361&periode=semua&page=3,6,0,0
+1798110440418,5,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,361,431,7,10,http://localhost:8080/api/admin/krs?q=0724000377&periode=semua&page=3,5,0,0
+1798110437864,22,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1846,430,7,10,null,0,2588,0
+1798110440452,22,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1846,430,7,10,http://localhost:8080/api/admin/krs?q=Daliono+Permata&periode=semua&page=3,22,0,0
+1798110438179,29,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1585,399,2,10,null,0,2979,0
+1798110441157,29,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1585,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=3,29,0,0
+1798110438817,36,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1840,416,7,10,null,0,2650,0
+1798110441466,36,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1840,416,7,10,http://localhost:8080/api/admin/krs?q=Jati+Halimah&periode=semua&page=1,36,0,0
+1798110440424,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,360,431,7,10,null,0,1600,0
+1798110442023,9,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,360,431,7,10,http://localhost:8080/api/admin/krs?q=1026000366&periode=semua&page=3,9,0,0
+1798110439750,17,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1879,421,7,10,null,0,2654,0
+1798110442403,17,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1879,421,7,10,http://localhost:8080/api/admin/krs?q=0223000079&periode=semua&page=2,17,0,0
+1798110440355,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1822,415,7,10,null,0,2133,0
+1798110442487,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1822,415,7,10,http://localhost:8080/api/admin/krs?q=0423000150&periode=semua&page=1,11,0,0
+1798110440474,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1825,425,7,10,null,0,2149,0
+1798110442622,8,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1825,425,7,10,http://localhost:8080/api/admin/krs?q=0723000407&periode=semua&page=1,8,0,0
+1798110440424,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1863,423,7,10,null,0,2296,0
+1798110442719,9,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1863,423,7,10,http://localhost:8080/api/admin/krs?q=1019000099&periode=semua&page=2,9,0,0
+1798110441187,37,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1590,399,2,10,null,0,1819,0
+1798110443005,37,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1590,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=6,37,0,0
+1798110441503,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1103,414,7,10,null,0,1625,0
+1798110443127,9,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1103,414,7,10,http://localhost:8080/api/admin/krs?q=0326000403&periode=semua&page=1,9,0,0
+1798110440371,30,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,435,1,10,null,0,2767,0
+1798110443137,30,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,435,1,10,http://localhost:8080/api/mahasiswa/krs,30,0,0
+1798110440285,28,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1831,423,7,10,null,0,2950,0
+1798110443235,28,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1831,423,7,10,http://localhost:8080/api/admin/krs?q=Paris+Puspasari&periode=semua&page=2,28,0,0
+1798110440423,18,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,2910,0
+1798110443332,18,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,18,0,0
+1798110442499,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1833,415,7,10,null,0,1549,0
+1798110444047,10,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1833,415,7,10,http://localhost:8080/api/admin/krs?q=0922000142&periode=semua&page=3,10,0,0
+1798110442033,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1841,431,7,10,null,0,2077,0
+1798110444110,7,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1841,431,7,10,http://localhost:8080/api/admin/krs?q=0621000089&periode=semua&page=3,7,0,0
+1798110442421,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1885,421,7,10,null,0,1792,0
+1798110444212,10,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1885,421,7,10,http://localhost:8080/api/admin/krs?q=0522000222&periode=semua&page=2,10,0,0
+1798110442730,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,360,423,7,10,null,0,1697,0
+1798110444426,5,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,360,423,7,10,http://localhost:8080/api/admin/krs?q=0626000447&periode=semua&page=3,5,0,0
+1798110442631,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1824,426,7,10,null,0,2027,0
+1798110444658,30,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1824,426,7,10,http://localhost:8080/api/admin/krs?q=Okta+Habibi&periode=semua&page=2,30,0,0
+1798110443351,34,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1585,402,2,10,null,0,1326,0
+1798110444676,34,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1585,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=3,34,0,0
+1798110443043,83,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1604,400,2,10,null,0,1620,0
+1798110444663,83,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1604,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,83,0,0
+1798110445445,63,Login,200,OK,Tulis 2-1,text,true,,613,457,1,10,http://localhost:8080/api/login,63,0,0
+1798110443137,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1834,414,7,10,null,0,2586,0
+1798110445723,12,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1834,414,7,10,http://localhost:8080/api/admin/krs?q=0125000148&periode=semua&page=1,12,0,0
+1798110444711,69,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,403,2,10,null,0,1008,0
+1798110445719,69,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,69,0,0
+1798110444432,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1135,423,7,10,null,0,1579,0
+1798110446011,4,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1135,423,7,10,http://localhost:8080/api/admin/krs?q=0125000371&periode=semua&page=3,4,0,0
+1798110443264,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,361,418,7,10,null,0,2752,0
+1798110446016,4,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,361,418,7,10,http://localhost:8080/api/admin/krs?q=0523000358&periode=semua&page=3,4,0,0
+1798110444689,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1826,425,7,10,null,0,1769,0
+1798110446457,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1826,425,7,10,http://localhost:8080/api/admin/krs?q=1021000378&periode=semua&page=2,9,0,0
+1798110444223,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1863,421,7,10,null,0,2688,0
+1798110446910,8,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1863,421,7,10,http://localhost:8080/api/admin/krs?q=0321000186&periode=semua&page=3,8,0,0
+1798110444058,32,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1834,420,7,10,null,0,2882,0
+1798110446939,32,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1834,420,7,10,http://localhost:8080/api/admin/krs?q=Calista+Prakasa&periode=semua&page=1,32,0,0
+1798110444117,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1860,431,7,10,null,0,2977,0
+1798110447093,8,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1860,431,7,10,http://localhost:8080/api/admin/krs?q=0623000151&periode=semua&page=3,8,0,0
+1798110445509,29,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,435,1,10,null,0,1669,0
+1798110447177,29,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,435,1,10,http://localhost:8080/api/mahasiswa/krs,29,0,0
+1798110444747,63,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1604,400,2,10,null,0,2624,0
+1798110447371,63,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1604,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,63,0,0
+1798110446467,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1833,425,7,10,null,0,1334,0
+1798110447800,12,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1833,425,7,10,http://localhost:8080/api/admin/krs?q=1022000016&periode=semua&page=3,12,0,0
+1798110445788,48,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1595,402,2,10,null,0,2360,0
+1798110448148,48,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1595,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=8,48,0,0
+1798110445735,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,360,414,7,10,null,0,2847,0
+1798110448582,8,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,360,414,7,10,http://localhost:8080/api/admin/krs?q=0526000634&periode=semua&page=2,8,0,0
+1798110446015,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,361,423,7,10,null,0,2613,0
+1798110448627,10,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,361,423,7,10,http://localhost:8080/api/admin/krs?q=0125000406&periode=semua&page=3,10,0,0
+1798110446020,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1849,422,7,10,null,0,2747,0
+1798110448766,26,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1849,422,7,10,http://localhost:8080/api/admin/krs?q=Hendri+Saptono&periode=semua&page=2,26,0,0
+1798110447434,52,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1598,400,2,10,null,0,1328,0
+1798110448762,52,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1598,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=10,52,0,0
+1798110446919,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1838,421,7,10,null,0,1924,0
+1798110448842,5,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1838,421,7,10,http://localhost:8080/api/admin/krs?q=0725000290&periode=semua&page=1,5,0,0
+1798110447102,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1818,431,7,10,null,0,1816,0
+1798110448918,7,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1818,431,7,10,http://localhost:8080/api/admin/krs?q=0821000415&periode=semua&page=2,7,0,0
+1798110446972,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,2242,0
+1798110449214,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0626000365&periode=semua&page=3,10,0,0
+1798110449729,58,Login,200,OK,Tulis 2-1,text,true,,616,457,1,10,http://localhost:8080/api/login,58,0,0
+1798110448196,47,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1595,403,2,10,null,0,1593,0
+1798110449789,47,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1595,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=14,47,0,0
+1798110448793,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1838,418,7,10,null,0,1537,0
+1798110450329,8,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1838,418,7,10,http://localhost:8080/api/admin/krs?q=1021000264&periode=semua&page=2,8,0,0
+1798110448848,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1824,421,7,10,null,0,1558,0
+1798110450405,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1824,421,7,10,http://localhost:8080/api/admin/krs?q=0624000155&periode=semua&page=1,11,0,0
+1798110447813,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1861,425,7,10,null,0,2878,0
+1798110450691,10,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1861,425,7,10,http://localhost:8080/api/admin/krs?q=1019000216&periode=semua&page=1,10,0,0
+1798110449225,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,1658,0
+1798110450882,12,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0626000001&periode=semua&page=2,12,0,0
+1798110448925,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1839,431,7,10,null,0,2034,0
+1798110450959,11,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1839,431,7,10,http://localhost:8080/api/admin/krs?q=0619000009&periode=semua&page=3,11,0,0
+1798110448639,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,549,423,7,10,null,0,2326,0
+1798110450965,10,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,549,423,7,10,http://localhost:8080/api/admin/krs?q=0426000144&periode=semua&page=2,10,0,0
+1798110448590,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1816,414,7,10,null,0,2495,0
+1798110451085,11,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1816,414,7,10,http://localhost:8080/api/admin/krs?q=0723000219&periode=semua&page=3,10,0,0
+1798110450342,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1851,418,7,10,null,0,1112,0
+1798110451453,7,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1851,418,7,10,http://localhost:8080/api/admin/krs?q=0124000223&periode=semua&page=3,7,0,0
+1798110448814,52,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1596,400,2,10,null,0,2761,0
+1798110451575,52,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1596,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,52,0,0
+1798110449787,30,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,438,1,10,null,0,2107,0
+1798110451894,30,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,438,1,10,http://localhost:8080/api/mahasiswa/krs,30,0,0
+1798110449836,29,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1585,402,2,10,null,0,2316,0
+1798110452151,29,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1585,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=4,29,0,0
+1798110450417,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,548,421,7,10,null,0,2337,0
+1798110452753,10,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,548,421,7,10,http://localhost:8080/api/admin/krs?q=0425000171&periode=semua&page=3,10,0,0
+1798110450971,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1862,431,7,10,null,0,1799,0
+1798110452770,12,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1862,431,7,10,http://localhost:8080/api/admin/krs?q=0620000101&periode=semua&page=1,12,0,0
+1798110450895,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1833,415,7,10,null,0,1981,0
+1798110452876,6,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1833,415,7,10,http://localhost:8080/api/admin/krs?q=0421000129&periode=semua&page=1,6,0,0
+1798110450976,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1852,423,7,10,null,0,1998,0
+1798110452974,5,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1852,423,7,10,http://localhost:8080/api/admin/krs?q=0823000237&periode=semua&page=1,5,0,0
+1798110453271,59,Login,200,OK,Tulis 2-1,text,true,,618,460,1,10,http://localhost:8080/api/login,59,0,0
+1798110450701,3,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,360,425,7,10,null,0,2657,0
+1798110453357,3,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,360,425,7,10,http://localhost:8080/api/admin/krs?q=0226000056&periode=semua&page=2,3,0,0
+1798110451627,39,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1595,399,2,10,null,0,1714,0
+1798110453341,39,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1595,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=8,39,0,0
+1798110451096,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1852,414,7,10,null,0,2902,0
+1798110453997,5,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1852,414,7,10,http://localhost:8080/api/admin/krs?q=0722000017&periode=semua&page=3,5,0,0
+1798110451461,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1835,418,7,10,null,0,2720,0
+1798110454181,6,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1835,418,7,10,http://localhost:8080/api/admin/krs?q=0520000284&periode=semua&page=3,6,0,0
+1798110452783,42,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1845,438,7,10,null,0,1536,0
+1798110454318,42,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1845,438,7,10,http://localhost:8080/api/admin/krs?q=Patricia+Nasyidah&periode=semua&page=1,42,0,0
+1798110452764,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1843,421,7,10,null,0,1640,0
+1798110454404,5,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1843,421,7,10,http://localhost:8080/api/admin/krs?q=0721000217&periode=semua&page=1,5,0,0
+1798110453380,29,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1590,399,2,10,null,0,1442,0
+1798110454822,29,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1590,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=6,29,0,0
+1798110452882,55,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1835,415,7,10,null,0,2058,0
+1798110454940,55,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1835,415,7,10,http://localhost:8080/api/admin/krs?q=Leo+Rahayu&periode=semua&page=1,54,0,0
+1798110452181,14,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,2873,0
+1798110455055,14,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,14,0,0
+1798110452979,31,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1850,428,7,10,null,0,2131,0
+1798110455111,31,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1850,428,7,10,http://localhost:8080/api/admin/krs?q=Langgeng+Natsir&periode=semua&page=2,31,0,0
+1798110454409,29,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1550,426,7,10,null,0,1155,0
+1798110455565,29,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1550,426,7,10,http://localhost:8080/api/admin/krs?q=Mustika+Wahyuni&periode=semua&page=1,29,0,0
+1798110453361,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1832,428,7,10,null,0,2315,0
+1798110455677,30,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1832,428,7,10,http://localhost:8080/api/admin/krs?q=Raina+Yolanda&periode=semua&page=3,30,0,0
+1798110453330,27,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,439,1,10,null,0,2837,0
+1798110456167,27,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,439,1,10,http://localhost:8080/api/mahasiswa/krs,27,0,0
+1798110454003,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1897,414,7,10,null,0,2195,0
+1798110456199,10,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1897,414,7,10,http://localhost:8080/api/admin/krs?q=0622000391&periode=semua&page=2,10,0,0
+1798110454188,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,7,10,null,0,2043,0
+1798110456231,8,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,7,10,http://localhost:8080/api/admin/krs?q=0726000223&periode=semua&page=3,8,0,0
+1798110454361,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1812,431,7,10,null,0,2081,0
+1798110456442,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1812,431,7,10,http://localhost:8080/api/admin/krs?q=0120000186&periode=semua&page=1,10,0,0
+1798110454995,22,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1854,418,7,10,null,0,1458,0
+1798110456453,22,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1854,418,7,10,http://localhost:8080/api/admin/krs?q=Diana+Thamrin&periode=semua&page=1,22,0,0
+1798110455069,61,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1598,403,2,10,null,0,1650,0
+1798110456719,61,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1598,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=10,61,0,0
+1798110455142,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,360,427,7,10,null,0,1741,0
+1798110456883,27,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,360,427,7,10,http://localhost:8080/api/admin/krs?q=Jaiman+Santoso&periode=semua&page=3,27,0,0
+1798110456240,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1857,418,7,10,null,0,1318,0
+1798110457557,8,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1857,418,7,10,http://localhost:8080/api/admin/krs?q=0922000252&periode=semua&page=2,8,0,0
+1798110454852,53,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1596,400,2,10,null,0,2704,0
+1798110457557,53,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1596,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,53,0,0
+1798110455594,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1868,421,7,10,null,0,2075,0
+1798110457669,12,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1868,421,7,10,http://localhost:8080/api/admin/krs?q=0622000203&periode=semua&page=1,12,0,0
+1798110455708,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1845,425,7,10,null,0,2005,0
+1798110457713,5,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1845,425,7,10,http://localhost:8080/api/admin/krs?q=0525000371&periode=semua&page=2,5,0,0
+1798110457674,57,Login,200,OK,Tulis 2-1,text,true,,611,461,1,10,http://localhost:8080/api/login,57,0,0
+1798110456209,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,360,414,7,10,null,0,1970,0
+1798110458179,11,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,360,414,7,10,http://localhost:8080/api/admin/krs?q=0726000570&periode=semua&page=2,11,0,0
+1798110456476,24,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1850,418,7,10,null,0,2045,0
+1798110458521,24,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1850,418,7,10,http://localhost:8080/api/admin/krs?q=Mulyono+Utama&periode=semua&page=3,24,0,0
+1798110456454,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1874,431,7,10,null,0,2314,0
+1798110458768,11,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1874,431,7,10,http://localhost:8080/api/admin/krs?q=0822000110&periode=semua&page=1,11,0,0
+1798110457732,34,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,435,1,10,null,0,1509,0
+1798110459241,34,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,435,1,10,http://localhost:8080/api/mahasiswa/krs,34,0,0
+1798110456780,19,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,402,2,10,null,0,2553,0
+1798110459332,19,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=1,19,0,0
+1798110458545,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1825,415,7,10,null,0,1238,0
+1798110456910,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1805,423,7,10,null,0,2876,0
+1798110459782,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1825,415,7,10,http://localhost:8080/api/admin/krs?q=0221000404&periode=semua&page=1,9,0,0
+1798110459785,6,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1805,423,7,10,http://localhost:8080/api/admin/krs?q=0322000261&periode=semua&page=2,6,0,0
+1798110457610,34,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1589,399,2,10,null,0,2148,0
+1798110459757,34,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1589,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=5,34,0,0
+1798110457566,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,361,418,7,10,null,0,2388,0
+1798110459954,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,361,418,7,10,http://localhost:8080/api/admin/krs?q=0425000430&periode=semua&page=3,9,0,0
+1798110458190,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,360,414,7,10,null,0,1774,0
+1798110459964,6,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,360,414,7,10,http://localhost:8080/api/admin/krs?q=0826000005&periode=semua&page=3,6,0,0
+1798110457718,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1895,425,7,10,null,0,2273,0
+1798110459990,13,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1895,425,7,10,http://localhost:8080/api/admin/krs?q=0424000410&periode=semua&page=1,13,0,0
+1798110457681,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1851,421,7,10,null,0,2975,0
+1798110460654,5,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1851,421,7,10,http://localhost:8080/api/admin/krs?q=0923000143&periode=semua&page=2,5,0,0
+1798110459792,50,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1595,400,2,10,null,0,1020,0
+1798110460811,50,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1595,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=14,50,0,0
+1798110460907,60,Login,200,OK,Tulis 2-1,text,true,,616,457,1,10,http://localhost:8080/api/login,60,0,0
+1798110459971,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1850,414,7,10,null,0,1094,0
+1798110461064,8,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1850,414,7,10,http://localhost:8080/api/admin/krs?q=0324000426&periode=semua&page=3,8,0,0
+1798110458780,32,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1887,437,7,10,null,0,2586,0
+1798110461365,32,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1887,437,7,10,http://localhost:8080/api/admin/krs?q=Putri+Adriansyah&periode=semua&page=3,32,0,0
+1798110459964,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,7,10,null,0,1614,0
+1798110461576,7,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,7,10,http://localhost:8080/api/admin/krs?q=0626000231&periode=semua&page=2,7,0,0
+1798110459792,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,2228,0
+1798110462018,8,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0324000034&periode=semua&page=2,8,0,0
+1798110459352,46,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1595,402,2,10,null,0,2739,0
+1798110462090,46,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1595,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=8,46,0,0
+1798110460967,31,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,438,1,10,null,0,1254,0
+1798110462220,31,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,438,1,10,http://localhost:8080/api/mahasiswa/krs,31,0,0
+1798110460660,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1851,421,7,10,null,0,1611,0
+1798110462270,10,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1851,421,7,10,http://localhost:8080/api/admin/krs?q=0323000454&periode=semua&page=1,10,0,0
+1798110459792,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1840,423,7,10,null,0,2598,0
+1798110462388,9,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1840,423,7,10,http://localhost:8080/api/admin/krs?q=0522000245&periode=semua&page=2,9,0,0
+1798110460004,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1868,425,7,10,null,0,2586,0
+1798110462588,11,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1868,425,7,10,http://localhost:8080/api/admin/krs?q=0625000253&periode=semua&page=1,11,0,0
+1798110461397,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1838,431,7,10,null,0,1217,0
+1798110462614,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1838,431,7,10,http://localhost:8080/api/admin/krs?q=0825000047&periode=semua&page=2,10,0,0
+1798110460861,56,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1596,400,2,10,null,0,2743,0
+1798110463604,56,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1596,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,56,0,0
+1798110461072,34,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1854,420,7,10,null,0,2983,0
+1798110464055,34,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1854,420,7,10,http://localhost:8080/api/admin/krs?q=Prayitna+Saragih&periode=semua&page=3,34,0,0
+1798110462600,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1886,425,7,10,null,0,1653,0
+1798110464253,27,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1886,425,7,10,http://localhost:8080/api/admin/krs?q=0525000009&periode=semua&page=2,27,0,0
+1798110462027,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1863,415,7,10,null,0,2508,0
+1798110464534,6,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1863,415,7,10,http://localhost:8080/api/admin/krs?q=0124000421&periode=semua&page=1,6,0,0
+1798110461584,24,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,421,7,10,null,0,2976,0
+1798110464560,24,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,421,7,10,http://localhost:8080/api/admin/krs?q=Salwa+Sitorus&periode=semua&page=3,24,0,0
+1798110462281,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1738,421,7,10,null,0,2356,0
+1798110464637,12,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1738,421,7,10,http://localhost:8080/api/admin/krs?q=0524000469&periode=semua&page=1,12,0,0
+1798110464931,62,Login,200,OK,Tulis 2-1,text,true,,621,460,1,10,http://localhost:8080/api/login,62,0,0
+1798110464089,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1859,414,7,10,null,0,1034,0
+1798110465123,9,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1859,414,7,10,http://localhost:8080/api/admin/krs?q=0119000042&periode=semua&page=3,9,0,0
+1798110462136,68,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1591,403,2,10,null,0,2961,0
+1798110465098,68,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1591,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=12,68,0,0
+1798110462624,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1859,431,7,10,null,0,2538,0
+1798110465163,5,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1859,431,7,10,http://localhost:8080/api/admin/krs?q=1020000171&periode=semua&page=2,5,0,0
+1798110462398,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1844,423,7,10,null,0,2910,0
+1798110465309,11,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1844,423,7,10,http://localhost:8080/api/admin/krs?q=0824000458&periode=semua&page=3,11,0,0
+1798110463660,45,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1582,399,2,10,null,0,1847,0
+1798110465508,45,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1582,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=9,45,0,0
+1798110465133,24,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1839,418,7,10,null,0,1101,0
+1798110466234,24,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1839,418,7,10,http://localhost:8080/api/admin/krs?q=Mila+Handayani&periode=semua&page=2,24,0,0
+1798110464584,24,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1850,421,7,10,null,0,1733,0
+1798110466318,24,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1850,421,7,10,http://localhost:8080/api/admin/krs?q=Vicky+Nugroho&periode=semua&page=3,24,0,0
+1798110464280,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1676,425,7,10,null,0,2394,0
+1798110466675,10,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1676,425,7,10,http://localhost:8080/api/admin/krs?q=0426000118&periode=semua&page=1,10,0,0
+1798110465320,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1874,423,7,10,null,0,1638,0
+1798110466958,11,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1874,423,7,10,http://localhost:8080/api/admin/krs?q=0419000108&periode=semua&page=2,11,0,0
+1798110464541,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1844,415,7,10,null,0,2668,0
+1798110467210,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1844,415,7,10,http://localhost:8080/api/admin/krs?q=0719000014&periode=semua&page=3,11,0,0
+1798110466258,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1835,414,7,10,null,0,1281,0
+1798110467538,9,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1835,414,7,10,http://localhost:8080/api/admin/krs?q=0922000417&periode=semua&page=1,9,0,0
+1798110464649,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,360,421,7,10,null,0,2893,0
+1798110467543,7,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,360,421,7,10,http://localhost:8080/api/admin/krs?q=0526000589&periode=semua&page=2,7,0,0
+1798110464994,42,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,441,1,10,null,0,2679,9
+1798110467673,42,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,441,1,10,http://localhost:8080/api/mahasiswa/krs,42,0,9
+1798110466685,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1838,425,7,10,null,0,1097,0
+1798110467782,6,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1838,425,7,10,http://localhost:8080/api/admin/krs?q=0122000322&periode=semua&page=2,6,0,0
+1798110465169,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1866,431,7,10,null,0,2818,0
+1798110467986,8,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1866,431,7,10,http://localhost:8080/api/admin/krs?q=0421000257&periode=semua&page=3,8,0,0
+1798110465166,24,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,2979,5
+1798110468145,24,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,24,0,5
+1798110465553,55,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1594,400,2,10,null,0,2779,0
+1798110468332,55,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1594,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=11,55,0,0
+1798110467551,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1821,421,7,10,null,0,1024,0
+1798110468575,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1821,421,7,10,http://localhost:8080/api/admin/krs?q=0124000509&periode=semua&page=3,11,0,0
+1798110466342,14,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1267,418,7,10,null,0,2650,0
+1798110468991,14,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1267,418,7,10,http://localhost:8080/api/admin/krs?q=0326000182&periode=semua&page=1,14,0,0
+1798110467995,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1831,431,7,10,null,0,1053,0
+1798110469048,13,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1831,431,7,10,http://localhost:8080/api/admin/krs?q=0424000359&periode=semua&page=1,13,0,0
+1798110467548,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1857,414,7,10,null,0,1520,0
+1798110469067,12,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1857,414,7,10,http://localhost:8080/api/admin/krs?q=0820000243&periode=semua&page=2,12,0,0
+1798110467788,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,360,425,7,10,null,0,1325,0
+1798110469112,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,360,425,7,10,http://localhost:8080/api/admin/krs?q=0426000149&periode=semua&page=3,9,0,0
+1798110466969,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1695,423,7,10,null,0,2399,0
+1798110469367,6,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1695,423,7,10,http://localhost:8080/api/admin/krs?q=0425000018&periode=semua&page=3,6,0,0
+1798110469373,70,Login,200,OK,Tulis 2-1,text,true,,630,463,1,10,http://localhost:8080/api/login,70,0,0
+1798110468170,18,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,402,2,10,null,0,1648,0
+1798110469818,18,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=1,18,0,0
+1798110468587,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1900,421,7,10,null,0,1499,0
+1798110470085,12,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1900,421,7,10,http://localhost:8080/api/admin/krs?q=0422000133&periode=semua&page=1,11,0,0
+1798110467222,16,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1881,415,7,10,null,0,2865,5
+1798110470085,16,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1881,415,7,10,http://localhost:8080/api/admin/krs?q=0324000378&periode=semua&page=3,16,0,5
+1798110469080,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1843,414,7,10,null,0,1667,0
+1798110470745,6,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1843,414,7,10,http://localhost:8080/api/admin/krs?q=0725000158&periode=semua&page=2,6,0,0
+1798110468387,52,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1582,399,2,10,null,0,2347,0
+1798110470733,52,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1582,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=9,52,0,0
+1798110469375,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1836,423,7,10,null,0,1549,0
+1798110470923,11,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1836,423,7,10,http://localhost:8080/api/admin/krs?q=0422000071&periode=semua&page=2,11,0,0
+1798110469122,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1826,425,7,10,null,0,2017,0
+1798110471138,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1826,425,7,10,http://localhost:8080/api/admin/krs?q=0721000310&periode=semua&page=3,9,0,0
+1798110469061,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1870,431,7,10,null,0,2206,0
+1798110471265,9,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1870,431,7,10,http://localhost:8080/api/admin/krs?q=0924000095&periode=semua&page=3,9,0,0
+1798110469006,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,7,10,null,0,2338,0
+1798110471343,8,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,7,10,http://localhost:8080/api/admin/krs?q=0926000266&periode=semua&page=2,8,0,0
+1798110469443,30,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,445,1,10,null,0,2170,0
+1798110471611,30,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,445,1,10,http://localhost:8080/api/mahasiswa/krs,30,0,0
+1798110470098,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1873,421,7,10,null,0,2288,0
+1798110472385,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1873,421,7,10,http://localhost:8080/api/admin/krs?q=0420000138&periode=semua&page=3,11,0,0
+1798110469836,43,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1588,402,2,10,null,0,2717,0
+1798110472552,43,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1588,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=7,43,0,0
+1798110470102,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,2785,0
+1798110472886,4,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0926000323&periode=semua&page=2,4,0,0
+1798110470785,67,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1604,400,2,10,null,0,2433,0
+1798110473217,67,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1604,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,67,0,0
+1798110470935,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1455,423,7,10,null,0,2520,0
+1798110473455,9,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1455,423,7,10,http://localhost:8080/api/admin/krs?q=1026000267&periode=semua&page=1,9,0,0
+1798110471275,39,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1874,436,7,10,null,0,2276,4
+1798110473551,39,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1874,436,7,10,http://localhost:8080/api/admin/krs?q=Clara+Puspasari&periode=semua&page=1,39,0,4
+1798110473556,59,Login,200,OK,Tulis 2-1,text,true,,614,467,1,10,http://localhost:8080/api/login,59,0,0
+1798110471352,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1824,418,7,10,null,0,2343,0
+1798110473695,5,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1824,418,7,10,http://localhost:8080/api/admin/krs?q=0323000300&periode=semua&page=2,5,0,0
+1798110470752,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1828,414,7,10,null,0,2960,0
+1798110473712,4,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1828,414,7,10,http://localhost:8080/api/admin/krs?q=0919000308&periode=semua&page=1,4,0,0
+1798110471148,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1828,425,7,10,null,0,2916,0
+1798110474063,7,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1828,425,7,10,http://localhost:8080/api/admin/krs?q=0320000182&periode=semua&page=2,7,0,0
+1798110472891,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1866,415,7,10,null,0,1207,0
+1798110474097,8,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1866,415,7,10,http://localhost:8080/api/admin/krs?q=0222000035&periode=semua&page=2,8,0,0
+1798110472397,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,360,426,7,10,null,0,1952,0
+1798110474348,30,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,360,426,7,10,http://localhost:8080/api/admin/krs?q=Syahrini+Mansur&periode=semua&page=3,30,0,0
+1798110473590,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1842,431,7,10,null,0,1045,0
+1798110474634,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1842,431,7,10,http://localhost:8080/api/admin/krs?q=0521000298&periode=semua&page=2,10,0,0
+1798110473716,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1816,414,7,10,null,0,1148,0
+1798110474864,11,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1816,414,7,10,http://localhost:8080/api/admin/krs?q=0121000019&periode=semua&page=3,11,0,0
+1798110473615,29,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,437,1,10,null,0,1358,0
+1798110474972,29,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,437,1,10,http://localhost:8080/api/mahasiswa/krs,29,0,0
+1798110472595,25,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1585,402,2,10,null,0,2444,0
+1798110475039,25,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1585,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=4,25,0,0
+1798110473465,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1818,423,7,10,null,0,2141,0
+1798110475605,11,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1818,423,7,10,http://localhost:8080/api/admin/krs?q=1022000405&periode=semua&page=2,11,0,0
+1798110473701,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1875,418,7,10,null,0,1923,0
+1798110475624,7,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1875,418,7,10,http://localhost:8080/api/admin/krs?q=0622000039&periode=semua&page=2,7,0,0
+1798110474645,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1477,431,7,10,null,0,1243,0
+1798110475888,8,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1477,431,7,10,http://localhost:8080/api/admin/krs?q=1026000004&periode=semua&page=1,8,0,0
+1798110474071,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1857,425,7,10,null,0,1891,3
+1798110475962,10,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1857,425,7,10,http://localhost:8080/api/admin/krs?q=0924000286&periode=semua&page=1,10,0,3
+1798110473285,71,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1604,400,2,10,null,0,2972,0
+1798110476257,71,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1604,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,71,0,0
+1798110476422,61,Login,200,OK,Tulis 2-1,text,true,,615,459,1,10,http://localhost:8080/api/login,61,0,0
+1798110474379,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1467,421,7,10,null,0,2284,0
+1798110476662,9,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1467,421,7,10,http://localhost:8080/api/admin/krs?q=0826000270&periode=semua&page=1,9,0,0
+1798110474875,14,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,360,414,7,10,null,0,2006,0
+1798110476881,14,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,360,414,7,10,http://localhost:8080/api/admin/krs?q=0826000441&periode=semua&page=3,14,0,0
+1798110474106,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1835,415,7,10,null,0,2800,0
+1798110476906,7,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1835,415,7,10,http://localhost:8080/api/admin/krs?q=0822000278&periode=semua&page=1,7,0,0
+1798110475973,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1841,425,7,10,null,0,1591,0
+1798110477563,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1841,425,7,10,http://localhost:8080/api/admin/krs?q=0123000370&periode=semua&page=3,9,0,0
+1798110475065,49,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1591,403,2,10,null,0,2583,0
+1798110477648,49,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1591,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=12,49,0,0
+1798110475631,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1736,418,7,10,null,0,2357,0
+1798110477988,8,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1736,418,7,10,http://localhost:8080/api/admin/krs?q=0725000312&periode=semua&page=1,7,0,0
+1798110476895,28,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1859,421,7,10,null,0,1214,0
+1798110478108,28,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1859,421,7,10,http://localhost:8080/api/admin/krs?q=Vinsen+Nainggolan&periode=semua&page=2,28,0,0
+1798110476913,47,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1304,418,7,10,null,0,1460,0
+1798110478373,47,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1304,418,7,10,http://localhost:8080/api/admin/krs?q=Hardi+Santoso&periode=semua&page=1,47,0,0
+1798110475617,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1875,423,7,10,null,0,2922,0
+1798110478539,12,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1875,423,7,10,http://localhost:8080/api/admin/krs?q=0923000149&periode=semua&page=2,12,0,0
+1798110475896,29,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1828,435,7,10,null,0,2853,0
+1798110478749,29,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1828,435,7,10,http://localhost:8080/api/admin/krs?q=Kacung+Prayoga&periode=semua&page=3,29,0,0
+1798110476483,33,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,408,438,1,10,null,0,2349,0
+1798110478831,33,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,408,438,1,10,http://localhost:8080/api/mahasiswa/krs,33,0,0
+1798110477996,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1808,421,7,10,null,0,1095,0
+1798110479091,27,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1808,421,7,10,http://localhost:8080/api/admin/krs?q=Gasti+Prakasa&periode=semua&page=2,27,0,0
+1798110476328,12,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1596,399,2,10,null,0,2794,0
+1798110479122,12,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1596,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=1,12,0,0
+1798110477573,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,360,428,7,10,null,0,1691,0
+1798110479264,27,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,360,428,7,10,http://localhost:8080/api/admin/krs?q=Lembah+Marbun&periode=semua&page=2,27,0,0
+1798110476672,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,360,421,7,10,null,0,2882,0
+1798110479553,4,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,360,421,7,10,http://localhost:8080/api/admin/krs?q=0126000531&periode=semua&page=3,4,0,0
+1798110478421,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1849,423,7,10,null,0,1331,0
+1798110479752,30,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1849,423,7,10,http://localhost:8080/api/admin/krs?q=Shakila+Nainggolan&periode=semua&page=1,30,0,0
+1798110477697,20,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,2342,0
+1798110480039,20,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,20,0,0
+1798110478778,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1865,431,7,10,null,0,1306,0
+1798110480084,5,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1865,431,7,10,http://localhost:8080/api/admin/krs?q=0324000278&periode=semua&page=1,5,0,0
+1798110480363,72,Login,200,OK,Tulis 2-1,text,true,,621,460,1,10,http://localhost:8080/api/login,72,0,0
+1798110478137,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1835,414,7,10,null,0,2443,0
+1798110480580,6,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1835,414,7,10,http://localhost:8080/api/admin/krs?q=0923000092&periode=semua&page=3,6,0,0
+1798110479134,26,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1585,399,2,10,null,0,1833,0
+1798110480967,26,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1585,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=3,26,0,0
+1798110479118,13,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1856,418,7,10,null,0,1894,3
+1798110481012,13,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1856,418,7,10,http://localhost:8080/api/admin/krs?q=0325000148&periode=semua&page=2,13,0,3
+1798110479558,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1865,421,7,10,null,0,1549,0
+1798110481107,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1865,421,7,10,http://localhost:8080/api/admin/krs?q=0823000442&periode=semua&page=1,11,0,0
+1798110479782,36,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1806,415,7,10,null,0,1543,0
+1798110481324,36,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1806,415,7,10,http://localhost:8080/api/admin/krs?q=Ifa+Aryani&periode=semua&page=3,36,0,0
+1798110478551,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,360,423,7,10,null,0,2879,0
+1798110481430,6,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,360,423,7,10,http://localhost:8080/api/admin/krs?q=0426000244&periode=semua&page=2,6,0,0
+1798110479292,33,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1870,430,7,10,null,0,2525,0
+1798110481817,33,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1870,430,7,10,http://localhost:8080/api/admin/krs?q=Rahmi+Manullang&periode=semua&page=3,33,0,0
+1798110480435,21,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,441,1,10,null,0,1555,0
+1798110481990,21,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,441,1,10,http://localhost:8080/api/mahasiswa/krs,21,0,0
+1798110480993,91,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1595,400,2,10,null,0,1122,2
+1798110482115,91,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1595,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=14,91,0,2
+1798110480586,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1885,421,7,10,null,0,1778,0
+1798110482364,30,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1885,421,7,10,http://localhost:8080/api/admin/krs?q=Daniswara+Mustofa&periode=semua&page=3,30,0,0
+1798110480061,54,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1594,403,2,10,null,0,2552,0
+1798110482613,54,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1594,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=11,54,0,0
+1798110481118,17,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1811,421,7,10,null,0,1666,0
+1798110482784,17,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1811,421,7,10,http://localhost:8080/api/admin/krs?q=0619000045&periode=semua&page=1,17,0,0
+1798110480089,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1878,431,7,10,null,0,2927,0
+1798110483016,8,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1878,431,7,10,http://localhost:8080/api/admin/krs?q=0920000223&periode=semua&page=3,8,0,0
+1798110481850,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,536,425,7,10,null,0,1215,0
+1798110483064,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,536,425,7,10,http://localhost:8080/api/admin/krs?q=0826000284&periode=semua&page=2,9,0,0
+1798110482206,70,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1591,400,2,10,null,0,1045,0
+1798110483250,70,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1591,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=12,70,0,0
+1798110481025,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,7,10,null,0,2629,0
+1798110483654,11,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,7,10,http://localhost:8080/api/admin/krs?q=0726000357&periode=semua&page=3,11,0,0
+1798110481361,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1269,415,7,10,null,0,2387,0
+1798110483748,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1269,415,7,10,http://localhost:8080/api/admin/krs?q=0726000398&periode=semua&page=1,10,0,0
+1798110483843,61,Login,200,OK,Tulis 2-1,text,true,,616,463,1,10,http://localhost:8080/api/login,61,0,0
+1798110482394,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1852,414,7,10,null,0,1590,0
+1798110483983,11,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1852,414,7,10,http://localhost:8080/api/admin/krs?q=0619000276&periode=semua&page=2,11,0,0
+1798110481436,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1832,423,7,10,null,0,2655,0
+1798110484091,12,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1832,423,7,10,http://localhost:8080/api/admin/krs?q=0524000200&periode=semua&page=1,12,0,0
+1798110483074,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,360,425,7,10,null,0,1793,0
+1798110484867,10,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,360,425,7,10,http://localhost:8080/api/admin/krs?q=0626000561&periode=semua&page=3,10,0,0
+1798110482802,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1826,421,7,10,null,0,2145,0
+1798110484946,9,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1826,421,7,10,http://localhost:8080/api/admin/krs?q=0923000057&periode=semua&page=2,9,0,0
+1798110483321,66,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1594,400,2,10,null,0,1609,0
+1798110484930,66,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1594,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=11,66,0,0
+1798110483759,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1875,418,7,10,null,0,1343,0
+1798110485101,30,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1875,418,7,10,http://localhost:8080/api/admin/krs?q=Ellis+Wahyuni&periode=semua&page=3,30,0,0
+1798110483995,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1852,414,7,10,null,0,1479,1
+1798110485473,5,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1852,414,7,10,http://localhost:8080/api/admin/krs?q=1023000075&periode=semua&page=3,5,0,1
+1798110482667,55,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,403,2,10,null,0,2792,0
+1798110485458,55,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,54,0,0
+1798110483666,28,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1824,420,7,10,null,0,2073,0
+1798110485737,28,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1824,420,7,10,http://localhost:8080/api/admin/krs?q=Capa+Laksita&periode=semua&page=1,28,0,0
+1798110483024,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1818,433,7,10,null,0,2837,0
+1798110485860,30,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1818,433,7,10,http://localhost:8080/api/admin/krs?q=Yono+Saptono&periode=semua&page=3,30,0,0
+1798110484103,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1818,423,7,10,null,0,2022,0
+1798110486124,10,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1818,423,7,10,http://localhost:8080/api/admin/krs?q=1023000102&periode=semua&page=3,10,0,0
+1798110483904,37,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,438,1,10,null,0,2455,0
+1798110486358,37,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,438,1,10,http://localhost:8080/api/mahasiswa/krs,37,0,0
+1798110485766,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1855,418,7,10,null,0,1123,0
+1798110486888,8,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1855,418,7,10,http://localhost:8080/api/admin/krs?q=1024000328&periode=semua&page=2,8,0,0
+1798110485513,53,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1594,403,2,10,null,0,1391,0
+1798110486903,53,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1594,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=11,53,0,0
+1798110484877,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1839,430,7,10,null,0,2138,0
+1798110487014,27,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1839,430,7,10,http://localhost:8080/api/admin/krs?q=Mariadi+Narpati&periode=semua&page=1,27,0,0
+1798110485132,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1830,415,7,10,null,0,2303,0
+1798110487435,12,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1830,415,7,10,http://localhost:8080/api/admin/krs?q=0421000298&periode=semua&page=1,12,0,0
+1798110485478,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1866,421,7,10,null,0,1973,0
+1798110487450,26,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1866,421,7,10,http://localhost:8080/api/admin/krs?q=Lasmanto+Sihotang&periode=semua&page=2,26,0,0
+1798110485890,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1846,431,7,10,null,0,1779,0
+1798110487669,11,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1846,431,7,10,http://localhost:8080/api/admin/krs?q=0224000295&periode=semua&page=2,11,0,0
+1798110484996,47,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1588,399,2,10,null,0,2674,0
+1798110487669,47,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1588,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=7,47,0,0
+1798110486134,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1850,423,7,10,null,0,1582,0
+1798110487715,4,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1850,423,7,10,http://localhost:8080/api/admin/krs?q=0724000454&periode=semua&page=2,4,0,0
+1798110484956,25,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1857,428,7,10,null,0,2838,0
+1798110487793,25,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1857,428,7,10,http://localhost:8080/api/admin/krs?q=Nasrullah+Puspita&periode=semua&page=2,25,0,0
+1798110487778,67,Login,200,OK,Tulis 2-1,text,true,,623,460,1,10,http://localhost:8080/api/login,67,0,0
+1798110486957,25,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,1038,0
+1798110487995,25,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,25,0,0
+1798110487448,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1823,421,7,10,null,0,1264,0
+1798110488712,27,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1823,421,7,10,http://localhost:8080/api/admin/krs?q=Narji+Napitupulu&periode=semua&page=2,27,0,0
+1798110487720,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1843,423,7,10,null,0,1022,0
+1798110488742,12,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1843,423,7,10,http://localhost:8080/api/admin/krs?q=0424000494&periode=semua&page=3,12,0,0
+1798110487716,55,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1591,400,2,10,null,0,1059,0
+1798110488774,55,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1591,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=12,55,0,0
+1798110487818,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1811,421,7,10,null,0,1018,0
+1798110488836,5,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1811,421,7,10,http://localhost:8080/api/admin/krs?q=0323000210&periode=semua&page=1,5,0,0
+1798110486897,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1725,418,7,10,null,0,2067,0
+1798110488963,12,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1725,418,7,10,http://localhost:8080/api/admin/krs?q=0924000202&periode=semua&page=1,12,0,0
+1798110487477,29,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1836,418,7,10,null,0,1657,0
+1798110489133,29,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1836,418,7,10,http://localhost:8080/api/admin/krs?q=Wage+Hidayanto&periode=semua&page=2,29,0,0
+1798110487041,21,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1837,425,7,10,null,0,2310,0
+1798110489350,21,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1837,425,7,10,http://localhost:8080/api/admin/krs?q=0821000347&periode=semua&page=2,21,0,0
+1798110487845,50,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,442,1,10,null,0,2008,0
+1798110489852,50,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,442,1,10,http://localhost:8080/api/mahasiswa/krs,50,0,0
+1798110488739,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1842,415,7,10,null,0,1298,0
+1798110490037,6,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1842,415,7,10,http://localhost:8080/api/admin/krs?q=0822000216&periode=semua&page=2,6,0,0
+1798110488830,54,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1582,399,2,10,null,0,1192,0
+1798110490022,54,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1582,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=9,54,0,0
+1798110487680,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1873,431,7,10,null,0,2902,0
+1798110490582,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1873,431,7,10,http://localhost:8080/api/admin/krs?q=0225000147&periode=semua&page=1,10,0,0
+1798110489163,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1836,414,7,10,null,0,1604,0
+1798110490768,6,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1836,414,7,10,http://localhost:8080/api/admin/krs?q=0924000147&periode=semua&page=3,6,0,0
+1798110488020,61,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1582,402,2,10,null,0,2762,0
+1798110490783,61,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1582,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=9,61,0,0
+1798110488976,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1855,418,7,10,null,0,1867,0
+1798110490844,5,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1855,418,7,10,http://localhost:8080/api/admin/krs?q=0621000201&periode=semua&page=3,5,0,0
+1798110488754,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1822,423,7,10,null,0,2168,2
+1798110490922,12,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1822,423,7,10,http://localhost:8080/api/admin/krs?q=1024000142&periode=semua&page=2,12,0,2
+1798110490043,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1816,415,7,10,null,0,1095,0
+1798110491138,12,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1816,415,7,10,http://localhost:8080/api/admin/krs?q=0819000202&periode=semua&page=3,12,0,0
+1798110488841,14,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1836,421,7,10,null,0,2405,0
+1798110491247,14,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1836,421,7,10,http://localhost:8080/api/admin/krs?q=0621000207&periode=semua&page=2,14,0,0
+1798110491419,65,Login,200,OK,Tulis 2-1,text,true,,616,464,1,10,http://localhost:8080/api/login,65,0,0
+1798110489373,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1812,425,7,10,null,0,2217,0
+1798110491591,10,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1812,425,7,10,http://localhost:8080/api/admin/krs?q=1025000126&periode=semua&page=2,10,0,0
+1798110490849,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,538,418,7,10,null,0,1098,0
+1798110491946,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,538,418,7,10,http://localhost:8080/api/admin/krs?q=0125000145&periode=semua&page=3,10,0,0
+1798110490593,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1908,431,7,10,null,0,1603,0
+1798110492195,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1908,431,7,10,http://localhost:8080/api/admin/krs?q=0224000078&periode=semua&page=2,10,0,0
+1798110490844,63,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,403,2,10,null,0,1460,0
+1798110492303,63,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,63,0,0
+1798110491262,21,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1853,425,7,10,null,0,1104,0
+1798110492366,21,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1853,425,7,10,http://localhost:8080/api/admin/krs?q=Kusuma+Jailani&periode=semua&page=2,21,0,0
+1798110490077,50,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1590,399,2,10,null,0,2820,0
+1798110492897,50,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1590,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=6,50,0,0
+1798110491151,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1841,415,7,10,null,0,1838,0
+1798110492989,4,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1841,415,7,10,http://localhost:8080/api/admin/krs?q=1022000111&periode=semua&page=2,3,0,0
+1798110490936,22,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1866,431,7,10,null,0,2069,0
+1798110493005,22,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1866,431,7,10,http://localhost:8080/api/admin/krs?q=Humaira+Hutagalung&periode=semua&page=1,22,0,0
+1798110491602,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1835,425,7,10,null,0,1835,0
+1798110493437,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1835,425,7,10,http://localhost:8080/api/admin/krs?q=0622000414&periode=semua&page=2,8,0,0
+1798110491484,29,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,437,1,10,null,0,2202,0
+1798110493685,29,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,437,1,10,http://localhost:8080/api/mahasiswa/krs,29,0,0
+1798110490774,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1823,414,7,10,null,0,3005,0
+1798110493779,10,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1823,414,7,10,http://localhost:8080/api/admin/krs?q=0524000316&periode=semua&page=1,9,0,0
+1798110492387,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1851,424,7,10,null,0,1580,1
+1798110493966,26,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1851,424,7,10,http://localhost:8080/api/admin/krs?q=Raden+Fujiati&periode=semua&page=2,26,0,1
+1798110492206,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1864,431,7,10,null,0,2087,0
+1798110494293,11,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1864,431,7,10,http://localhost:8080/api/admin/krs?q=0323000200&periode=semua&page=1,10,0,0
+1798110491957,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1876,418,7,10,null,0,2803,0
+1798110494760,9,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1876,418,7,10,http://localhost:8080/api/admin/krs?q=0920000246&periode=semua&page=3,9,0,0
+1798110492993,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1826,415,7,10,null,0,1859,0
+1798110494852,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1826,415,7,10,http://localhost:8080/api/admin/krs?q=0721000086&periode=semua&page=3,9,0,0
+1798110492947,67,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1594,400,2,10,null,0,2247,0
+1798110495194,67,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1594,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=11,67,0,0
+1798110493027,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,360,423,7,10,null,0,2245,0
+1798110495272,4,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,360,423,7,10,http://localhost:8080/api/admin/krs?q=1026000544&periode=semua&page=3,4,0,0
+1798110492367,69,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1604,403,2,10,null,0,2874,0
+1798110495241,69,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1604,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,69,0,0
+1798110494304,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1833,431,7,10,null,0,1581,0
+1798110495884,12,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1833,431,7,10,http://localhost:8080/api/admin/krs?q=0320000198&periode=semua&page=1,12,0,0
+1798110494769,14,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1837,418,7,10,null,0,1122,0
+1798110495891,14,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1837,418,7,10,http://localhost:8080/api/admin/krs?q=0624000338&periode=semua&page=1,14,0,0
+1798110493446,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,545,429,7,10,null,0,2663,0
+1798110496109,30,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,545,429,7,10,http://localhost:8080/api/admin/krs?q=Gawati+Uyainah&periode=semua&page=3,30,0,0
+1798110493789,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1867,414,7,10,null,0,2462,0
+1798110496250,10,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1867,414,7,10,http://localhost:8080/api/admin/krs?q=0424000471&periode=semua&page=1,10,0,0
+1798110496373,57,Login,200,OK,Tulis 2-1,text,true,,618,459,1,10,http://localhost:8080/api/login,57,0,0
+1798110494861,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,726,415,7,10,null,0,1939,0
+1798110496799,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,726,415,7,10,http://localhost:8080/api/admin/krs?q=0725000369&periode=semua&page=3,11,0,0
+1798110493993,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1833,423,7,10,null,0,2843,0
+1798110496835,26,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1833,423,7,10,http://localhost:8080/api/admin/krs?q=Abyasa+Halim&periode=semua&page=2,26,0,0
+1798110495276,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1841,423,7,10,null,0,1974,0
+1798110497250,12,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1841,423,7,10,http://localhost:8080/api/admin/krs?q=0922000450&periode=semua&page=1,12,0,0
+1798110495905,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1761,418,7,10,null,0,1373,0
+1798110497278,6,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1761,418,7,10,http://localhost:8080/api/admin/krs?q=0925000236&periode=semua&page=1,6,0,0
+1798110495310,59,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,403,2,10,null,0,1940,0
+1798110497250,59,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,59,0,0
+1798110495261,19,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1596,399,2,10,null,0,2146,0
+1798110497407,19,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1596,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=1,19,0,0
+1798110496261,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1360,419,7,10,null,0,1190,0
+1798110497451,27,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1360,419,7,10,http://localhost:8080/api/admin/krs?q=Chandra+Dabukke&periode=semua&page=1,27,0,0
+1798110496139,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,361,425,7,10,null,0,1960,0
+1798110498099,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,361,425,7,10,http://localhost:8080/api/admin/krs?q=0525000354&periode=semua&page=3,8,0,0
+1798110495899,22,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1861,437,7,10,null,0,2227,0
+1798110498126,22,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1861,437,7,10,http://localhost:8080/api/admin/krs?q=Samiah+Iswahyudi&periode=semua&page=3,22,0,0
+1798110496430,19,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,439,1,10,null,0,2084,0
+1798110498514,19,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,439,1,10,http://localhost:8080/api/mahasiswa/krs,19,0,0
+1798110497309,65,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1604,403,2,10,null,0,1312,0
+1798110498621,65,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1604,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,65,0,0
+1798110497427,21,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1581,399,2,10,null,0,1601,0
+1798110499028,21,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1581,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,21,0,0
+1798110497478,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,725,414,7,10,null,0,1669,0
+1798110499146,9,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,725,414,7,10,http://localhost:8080/api/admin/krs?q=0825000400&periode=semua&page=3,9,0,0
+1798110496862,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1847,421,7,10,null,0,2330,0
+1798110499191,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1847,421,7,10,http://localhost:8080/api/admin/krs?q=0121000237&periode=semua&page=1,11,0,0
+1798110496811,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1860,415,7,10,null,0,2924,0
+1798110499734,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1860,415,7,10,http://localhost:8080/api/admin/krs?q=0624000096&periode=semua&page=1,9,0,0
+1798110497284,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1843,418,7,10,null,0,2679,0
+1798110499962,9,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1843,418,7,10,http://localhost:8080/api/admin/krs?q=0722000112&periode=semua&page=1,9,0,0
+1798110497262,22,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1851,428,7,10,null,0,2731,0
+1798110499992,22,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1851,428,7,10,http://localhost:8080/api/admin/krs?q=Mala+Firmansyah&periode=semua&page=3,22,0,0
+1798110499156,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1837,414,7,10,null,0,1135,0
+1798110500292,10,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1837,414,7,10,http://localhost:8080/api/admin/krs?q=0722000319&periode=semua&page=1,10,0,0
+1798110498686,19,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,1685,0
+1798110500372,19,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,19,0,0
+1798110498108,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1863,425,7,10,null,0,2301,0
+1798110500410,4,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1863,425,7,10,http://localhost:8080/api/admin/krs?q=0922000273&periode=semua&page=3,4,0,0
+1798110500572,68,Login,200,OK,Tulis 2-1,text,true,,625,461,1,10,http://localhost:8080/api/login,68,0,0
+1798110499744,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1862,415,7,10,null,0,1076,0
+1798110500820,11,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1862,415,7,10,http://localhost:8080/api/admin/krs?q=0825000593&periode=semua&page=1,11,0,0
+1798110500015,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1866,423,7,10,null,0,1108,0
+1798110501124,10,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1866,423,7,10,http://localhost:8080/api/admin/krs?q=0320000272&periode=semua&page=2,10,0,0
+1798110498148,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1850,431,7,10,null,0,2990,0
+1798110501139,8,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1850,431,7,10,http://localhost:8080/api/admin/krs?q=0423000192&periode=semua&page=2,8,0,0
+1798110499203,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1811,421,7,10,null,0,2170,0
+1798110501374,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1811,421,7,10,http://localhost:8080/api/admin/krs?q=0623000323&periode=semua&page=1,11,0,0
+1798110499972,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1804,418,7,10,null,0,1930,0
+1798110501903,4,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1804,418,7,10,http://localhost:8080/api/admin/krs?q=0119000186&periode=semua&page=1,4,0,0
+1798110499049,44,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1588,399,2,10,null,0,2816,0
+1798110501865,44,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1588,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=7,44,0,0
+1798110500303,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,360,414,7,10,null,0,1879,0
+1798110502181,11,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,360,414,7,10,http://localhost:8080/api/admin/krs?q=0326000505&periode=semua&page=2,11,0,0
+1798110500391,43,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1598,403,2,10,null,0,1798,0
+1798110502189,43,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1598,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=10,43,0,0
+1798110500414,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1847,425,7,10,null,0,2226,0
+1798110502640,7,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1847,425,7,10,http://localhost:8080/api/admin/krs?q=0920000068&periode=semua&page=2,7,0,0
+1798110501385,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1841,421,7,10,null,0,1352,0
+1798110502736,7,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1841,421,7,10,http://localhost:8080/api/admin/krs?q=0821000407&periode=semua&page=2,7,0,0
+1798110500832,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,2254,0
+1798110503086,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0326000298&periode=semua&page=2,9,0,0
+1798110501148,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1829,431,7,10,null,0,2316,0
+1798110503463,11,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1829,431,7,10,http://localhost:8080/api/admin/krs?q=0420000242&periode=semua&page=2,11,0,0
+1798110500641,25,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,443,1,10,null,0,2897,0
+1798110503537,25,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,443,1,10,http://localhost:8080/api/mahasiswa/krs,25,0,0
+1798110502744,52,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1810,423,7,10,null,0,1335,0
+1798110504078,52,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1810,423,7,10,http://localhost:8080/api/admin/krs?q=Ana+Purwanti&periode=semua&page=1,52,0,0
+1798110501135,22,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1862,429,7,10,null,0,2980,0
+1798110504115,22,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1862,429,7,10,http://localhost:8080/api/admin/krs?q=Hartana+Winarsih&periode=semua&page=2,22,0,0
+1798110501908,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,7,10,null,0,2517,0
+1798110504425,9,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,7,10,http://localhost:8080/api/admin/krs?q=0826000228&periode=semua&page=3,9,0,0
+1798110502232,25,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,2425,0
+1798110504657,25,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,25,0,0
+1798110502193,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1850,414,7,10,null,0,2572,0
+1798110504765,7,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1850,414,7,10,http://localhost:8080/api/admin/krs?q=0623000329&periode=semua&page=3,7,0,0
+1798110501910,60,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1594,400,2,10,null,0,2845,0
+1798110504755,60,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1594,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=11,60,0,0
+1798110503095,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1872,415,7,10,null,0,1813,0
+1798110504908,6,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1872,415,7,10,http://localhost:8080/api/admin/krs?q=0425000086&periode=semua&page=2,6,0,0
+1798110504131,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1872,421,7,10,null,0,1143,0
+1798110505273,9,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1872,421,7,10,http://localhost:8080/api/admin/krs?q=0420000333&periode=semua&page=1,9,0,0
+1798110502647,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1816,425,7,10,null,0,2705,0
+1798110505351,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1816,425,7,10,http://localhost:8080/api/admin/krs?q=0319000266&periode=semua&page=2,9,0,0
+1798110504137,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1813,423,7,10,null,0,1453,0
+1798110505589,8,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1813,423,7,10,http://localhost:8080/api/admin/krs?q=0620000195&periode=semua&page=1,8,0,0
+1798110503475,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1911,431,7,10,null,0,2279,0
+1798110505753,7,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1911,431,7,10,http://localhost:8080/api/admin/krs?q=0224000436&periode=semua&page=2,7,0,0
+1798110504682,23,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,402,2,10,null,0,1397,0
+1798110506078,23,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=1,23,0,0
+1798110506116,57,Login,200,OK,Tulis 2-1,text,true,,621,465,1,10,http://localhost:8080/api/login,57,0,0
+1798110504816,28,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1585,399,2,10,null,0,1505,0
+1798110506320,28,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1585,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=3,28,0,0
+1798110504915,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1810,415,7,10,null,0,1681,0
+1798110506594,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1810,415,7,10,http://localhost:8080/api/admin/krs?q=0319000179&periode=semua&page=2,9,0,0
+1798110504434,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1854,418,7,10,null,0,2372,0
+1798110506805,9,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1854,418,7,10,http://localhost:8080/api/admin/krs?q=0922000381&periode=semua&page=2,9,0,0
+1798110504773,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1855,414,7,10,null,0,2103,0
+1798110506875,8,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1855,414,7,10,http://localhost:8080/api/admin/krs?q=0922000418&periode=semua&page=2,8,0,0
+1798110505282,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1855,421,7,10,null,0,2019,0
+1798110507301,8,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1855,421,7,10,http://localhost:8080/api/admin/krs?q=0822000298&periode=semua&page=3,8,0,0
+1798110505597,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1860,423,7,10,null,0,2259,0
+1798110507856,11,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1860,423,7,10,http://localhost:8080/api/admin/krs?q=0124000469&periode=semua&page=1,11,0,0
+1798110506814,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,360,418,7,10,null,0,1071,0
+1798110507885,8,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,360,418,7,10,http://localhost:8080/api/admin/krs?q=0226000027&periode=semua&page=3,8,0,0
+1798110505760,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1884,431,7,10,null,0,2178,0
+1798110507938,9,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1884,431,7,10,http://localhost:8080/api/admin/krs?q=0120000357&periode=semua&page=1,9,0,0
+1798110506883,24,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1845,421,7,10,null,0,1062,0
+1798110507945,24,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1845,421,7,10,http://localhost:8080/api/admin/krs?q=Betania+Puspasari&periode=semua&page=2,24,0,0
+1798110506348,18,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1581,399,2,10,null,0,1759,0
+1798110508107,18,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1581,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,18,0,0
+1798110505361,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1104,425,7,10,null,0,2814,0
+1798110508175,9,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1104,425,7,10,http://localhost:8080/api/admin/krs?q=0925000538&periode=semua&page=3,9,0,0
+1798110506604,32,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1815,418,7,10,null,0,1925,0
+1798110508529,32,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1815,418,7,10,http://localhost:8080/api/admin/krs?q=Paris+Pertiwi&periode=semua&page=1,32,0,0
+1798110506174,46,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,441,1,10,null,0,2351,0
+1798110508525,46,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,441,1,10,http://localhost:8080/api/mahasiswa/krs,45,0,0
+1798110506101,56,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1596,403,2,10,null,0,2623,0
+1798110508724,56,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1596,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=13,56,0,0
+1798110507309,31,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1861,425,7,10,null,0,1822,0
+1798110509131,31,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1861,425,7,10,http://localhost:8080/api/admin/krs?q=Ina+Firgantoro&periode=semua&page=2,31,0,0
+1798110507867,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1791,423,7,10,null,0,1322,0
+1798110509189,5,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1791,423,7,10,http://localhost:8080/api/admin/krs?q=0122000311&periode=semua&page=3,5,0,0
+1798110507948,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,360,432,7,10,null,0,1999,0
+1798110509947,26,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,360,432,7,10,http://localhost:8080/api/admin/krs?q=Puti+Astuti&periode=semua&page=3,26,0,0
+1798110508562,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1859,415,7,10,null,0,1490,0
+1798110510052,9,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1859,415,7,10,http://localhost:8080/api/admin/krs?q=0321000187&periode=semua&page=3,9,0,0
+1798110510061,58,Login,200,OK,Tulis 2-1,text,true,,613,463,1,10,http://localhost:8080/api/login,58,0,0
+1798110508125,13,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1581,399,2,10,null,0,2000,0
+1798110510125,13,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1581,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,13,0,0
+1798110508184,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1846,425,7,10,null,0,2149,0
+1798110510333,12,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1846,425,7,10,http://localhost:8080/api/admin/krs?q=0724000298&periode=semua&page=1,12,0,0
+1798110509194,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1845,423,7,10,null,0,1253,0
+1798110510446,10,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1845,423,7,10,http://localhost:8080/api/admin/krs?q=0822000307&periode=semua&page=1,10,0,0
+1798110507893,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,920,418,7,10,null,0,2663,0
+1798110510556,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,920,418,7,10,http://localhost:8080/api/admin/krs?q=0825000111&periode=semua&page=3,9,0,0
+1798110507970,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1809,414,7,10,null,0,2675,0
+1798110510644,9,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1809,414,7,10,http://localhost:8080/api/admin/krs?q=0124000461&periode=semua&page=2,9,0,0
+1798110509973,23,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1843,435,7,10,null,0,1658,0
+1798110511631,23,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1843,435,7,10,http://localhost:8080/api/admin/krs?q=Rahmat+Kuswoyo&periode=semua&page=3,23,0,0
+1798110508780,18,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1581,402,2,10,null,0,2976,0
+1798110511756,18,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1581,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=2,18,0,0
+1798110509163,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1846,421,7,10,null,0,2615,0
+1798110511778,5,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1846,421,7,10,http://localhost:8080/api/admin/krs?q=0422000354&periode=semua&page=1,5,0,0
+1798110510064,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1913,424,7,10,null,0,2227,0
+1798110512291,27,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1913,424,7,10,http://localhost:8080/api/admin/krs?q=Cakrabuana+Prastuti&periode=semua&page=2,27,0,0
+1798110510138,22,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1596,399,2,10,null,0,2453,0
+1798110512591,22,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1596,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=1,22,0,0
+1798110510654,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1850,414,7,10,null,0,2003,0
+1798110512656,10,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1850,414,7,10,http://localhost:8080/api/admin/krs?q=0521000289&periode=semua&page=1,10,0,0
+1798110510119,27,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,435,1,10,null,0,2721,0
+1798110512840,27,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,435,1,10,http://localhost:8080/api/mahasiswa/krs,27,0,0
+1798110510345,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1883,425,7,10,null,0,2801,0
+1798110513146,8,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1883,425,7,10,http://localhost:8080/api/admin/krs?q=0223000274&periode=semua&page=3,8,0,0
+1798110511784,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1801,421,7,10,null,0,1405,0
+1798110513189,6,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1801,421,7,10,http://localhost:8080/api/admin/krs?q=0522000320&periode=semua&page=1,6,0,0
+1798110510457,33,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1832,428,7,10,null,0,2725,0
+1798110513181,33,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1832,428,7,10,http://localhost:8080/api/admin/krs?q=Alika+Mardhiyah&periode=semua&page=1,33,0,0
+1798110510566,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1658,418,7,10,null,0,2805,0
+1798110513370,7,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1658,418,7,10,http://localhost:8080/api/admin/krs?q=1025000122&periode=semua&page=2,7,0,0
+1798110511655,26,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1859,437,7,10,null,0,2048,0
+1798110513702,26,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1859,437,7,10,http://localhost:8080/api/admin/krs?q=Warsita+Prastuti&periode=semua&page=2,26,0,0
+1798110512613,56,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1594,400,2,10,null,0,1465,0
+1798110514078,56,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1594,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=11,56,0,0
+1798110514526,63,Login,200,OK,Tulis 2-1,text,true,,618,457,1,10,http://localhost:8080/api/login,63,0,0
+1798110511775,44,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1588,402,2,10,null,0,2906,0
+1798110514681,44,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1588,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=7,44,0,0
+1798110512319,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1866,415,7,10,null,0,2457,0
+1798110514774,7,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1866,415,7,10,http://localhost:8080/api/admin/krs?q=0723000169&periode=semua&page=2,7,0,0
+1798110513195,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1882,421,7,10,null,0,1642,0
+1798110514837,11,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1882,421,7,10,http://localhost:8080/api/admin/krs?q=0622000303&periode=semua&page=3,11,0,0
+1798110513378,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1835,418,7,10,null,0,1722,0
+1798110515099,12,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1835,418,7,10,http://localhost:8080/api/admin/krs?q=0619000230&periode=semua&page=2,12,0,0
+1798110512667,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1817,414,7,10,null,0,2608,0
+1798110515275,12,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1817,414,7,10,http://localhost:8080/api/admin/krs?q=0722000215&periode=semua&page=3,11,0,0
+1798110513154,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1843,425,7,10,null,0,2600,0
+1798110515753,10,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1843,425,7,10,http://localhost:8080/api/admin/krs?q=0421000264&periode=semua&page=1,10,0,0
+1798110513215,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1852,423,7,10,null,0,2625,0
+1798110515840,4,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1852,423,7,10,http://localhost:8080/api/admin/krs?q=0722000186&periode=semua&page=1,4,0,0
+1798110514725,48,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1582,402,2,10,null,0,1575,0
+1798110516300,48,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1582,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=9,48,0,0
+1798110513729,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1862,431,7,10,null,0,2679,0
+1798110516408,10,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1862,431,7,10,http://localhost:8080/api/admin/krs?q=0921000329&periode=semua&page=2,10,0,0
+1798110514135,49,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1591,400,2,10,null,0,2564,0
+1798110516698,49,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1591,400,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=12,49,0,0
+1798110514589,19,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,410,439,1,10,null,0,2187,0
+1798110516776,19,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,410,439,1,10,http://localhost:8080/api/mahasiswa/krs,19,0,0
+1798110514783,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1823,415,7,10,null,0,2246,0
+1798110517029,7,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1823,415,7,10,http://localhost:8080/api/admin/krs?q=0725000439&periode=semua&page=2,7,0,0
+1798110515287,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1892,414,7,10,null,0,1945,0
+1798110517232,7,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1892,414,7,10,http://localhost:8080/api/admin/krs?q=0423000038&periode=semua&page=1,7,0,0
+1798110516418,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1839,431,7,10,null,0,1134,0
+1798110517552,5,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1839,431,7,10,http://localhost:8080/api/admin/krs?q=0920000224&periode=semua&page=1,5,0,0
+1798110515112,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1828,418,7,10,null,0,2506,0
+1798110517618,11,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1828,418,7,10,http://localhost:8080/api/admin/krs?q=0620000319&periode=semua&page=2,11,0,0
+1798110514848,31,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1873,428,7,10,null,0,2799,0
+1798110517647,31,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1873,428,7,10,http://localhost:8080/api/admin/krs?q=Nyana+Pudjiastuti&periode=semua&page=3,31,0,0
+1798110515844,9,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1837,423,7,10,null,0,1903,0
+1798110517747,9,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1837,423,7,10,http://localhost:8080/api/admin/krs?q=0622000196&periode=semua&page=3,9,0,0
+1798110515764,30,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1837,429,7,10,null,0,2448,0
+1798110518211,30,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1837,429,7,10,http://localhost:8080/api/admin/krs?q=Taufik+Fujiati&periode=semua&page=3,30,0,0
+1798110517036,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1898,415,7,10,null,0,1228,0
+1798110518264,7,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1898,415,7,10,http://localhost:8080/api/admin/krs?q=0422000412&periode=semua&page=3,7,0,0
+1798110517239,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1855,414,7,10,null,0,1100,0
+1798110518338,8,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1855,414,7,10,http://localhost:8080/api/admin/krs?q=0122000414&periode=semua&page=3,8,0,0
+1798110518366,62,Login,200,OK,Tulis 2-1,text,true,,613,461,1,10,http://localhost:8080/api/login,62,0,0
+1798110516348,63,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1604,403,2,10,null,0,2295,0
+1798110518642,63,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1604,403,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=15,63,0,0
+1798110516748,27,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1585,399,2,10,null,0,2081,0
+1798110518829,27,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1585,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=3,27,0,0
+1798110517756,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,360,423,7,10,null,0,1441,0
+1798110519197,7,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,360,423,7,10,http://localhost:8080/api/admin/krs?q=0526000403&periode=semua&page=2,7,0,0
+1798110517557,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,360,431,7,10,null,0,1663,0
+1798110519220,4,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,360,431,7,10,http://localhost:8080/api/admin/krs?q=0826000106&periode=semua&page=3,4,0,0
+1798110518272,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,1216,0
+1798110519488,7,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0826000319&periode=semua&page=3,7,0,0
+1798110518347,33,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1830,416,7,10,null,0,1195,0
+1798110519542,33,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1830,416,7,10,http://localhost:8080/api/admin/krs?q=Warta+Rahayu&periode=semua&page=2,33,0,0
+1798110517678,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1873,421,7,10,null,0,2435,0
+1798110520113,7,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1873,421,7,10,http://localhost:8080/api/admin/krs?q=0122000429&periode=semua&page=2,7,0,0
+1798110517629,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1871,418,7,10,null,0,2678,0
+1798110520307,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1871,418,7,10,http://localhost:8080/api/admin/krs?q=0424000420&periode=semua&page=1,9,0,0
+1798110519224,11,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1830,431,7,10,null,0,1179,0
+1798110520402,11,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1830,431,7,10,http://localhost:8080/api/admin/krs?q=0621000383&periode=semua&page=2,11,0,0
+1798110518706,52,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1582,402,2,10,null,0,1699,0
+1798110520405,52,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1582,402,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=9,52,0,0
+1798110518242,3,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1840,425,7,10,null,0,2677,0
+1798110520919,3,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1840,425,7,10,http://localhost:8080/api/admin/krs?q=0423000079&periode=semua&page=2,3,0,0
+1798110518428,33,Kirim KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Tulis 2-1,,true,,411,437,1,10,null,0,2729,0
+1798110521157,33,POST /api/mahasiswa/krs,201,Created,Tulis 2-1,text,true,,411,437,1,10,http://localhost:8080/api/mahasiswa/krs,33,0,0
+1798110518856,37,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1589,399,2,10,null,0,2416,0
+1798110521271,37,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1589,399,2,10,http://localhost:8080/api/admin/laporan-bpp?periode=5,37,0,0
+1798110519204,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,360,423,7,10,null,0,2680,0
+1798110521884,8,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,360,423,7,10,http://localhost:8080/api/admin/krs?q=0326000102&periode=semua&page=2,8,0,0
+1798110520414,23,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1836,434,7,10,null,0,1480,0
+1798110521894,23,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1836,434,7,10,http://localhost:8080/api/admin/krs?q=Nilam+Pertiwi&periode=semua&page=2,23,0,0
+1798110519496,8,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,360,415,7,10,null,0,2672,0
+1798110522168,8,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,360,415,7,10,http://localhost:8080/api/admin/krs?q=0126000527&periode=semua&page=2,8,0,0
+1798110520120,27,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1823,422,7,10,null,0,2100,0
+1798110522220,27,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1823,422,7,10,http://localhost:8080/api/admin/krs?q=Septi+Usada&periode=semua&page=3,27,0,0
+1798110519575,12,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-5,,true,,1730,414,7,10,null,0,2987,0
+1798110522562,12,GET /api/admin/krs,200,OK,Baca 1-5,text,true,,1730,414,7,10,http://localhost:8080/api/admin/krs?q=0525000480&periode=semua&page=1,12,0,0
+1798110522574,0,Cari KRS,,,Baca 1-5,,true,,0,0,7,10,null,0,0,0
+1798110520457,32,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1590,402,2,9,null,0,2169,0
+1798110522625,32,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1590,402,2,9,http://localhost:8080/api/admin/laporan-bpp?periode=6,32,0,0
+1798110522685,54,Login,200,OK,Tulis 2-1,text,true,,614,459,1,9,http://localhost:8080/api/login,53,0,0
+1798110522739,0,Kirim KRS,,,Tulis 2-1,,true,,0,0,1,9,null,0,0,0
+1798110520922,25,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-3,,true,,1812,428,6,8,null,0,1997,0
+1798110522919,25,GET /api/admin/krs,200,OK,Baca 1-3,text,true,,1812,428,6,8,http://localhost:8080/api/admin/krs?q=Siska+Permadi&periode=semua&page=2,25,0,0
+1798110522945,0,Cari KRS,,,Baca 1-3,,true,,0,0,6,8,null,0,0,0
+1798110521309,15,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-2,,true,,1581,399,2,7,null,0,1700,0
+1798110523009,15,GET /api/admin/laporan-bpp,200,OK,Laporan 3-2,text,true,,1581,399,2,7,http://localhost:8080/api/admin/laporan-bpp?periode=2,15,0,0
+1798110523024,0,Laporan BPP,,,Laporan 3-2,,true,,0,0,2,7,null,0,0,0
+1798110520317,7,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1898,418,5,6,null,0,2764,0
+1798110523081,7,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1898,418,5,6,http://localhost:8080/api/admin/krs?q=0623000308&periode=semua&page=2,7,0,0
+1798110521892,4,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1865,423,5,6,null,0,1639,0
+1798110523531,4,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1865,423,5,6,http://localhost:8080/api/admin/krs?q=0924000195&periode=semua&page=1,4,0,0
+1798110522176,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-1,,true,,1844,415,5,6,null,0,1391,0
+1798110523567,6,GET /api/admin/krs,200,OK,Baca 1-1,text,true,,1844,415,5,6,http://localhost:8080/api/admin/krs?q=0323000325&periode=semua&page=1,5,0,0
+1798110523573,0,Cari KRS,,,Baca 1-1,,true,,0,0,5,6,null,0,0,0
+1798110522658,61,Laporan BPP,200,"Number of samples in transaction : 1, number of failing samples : 0",Laporan 3-1,,true,,1590,402,1,5,null,0,1025,0
+1798110523683,61,GET /api/admin/laporan-bpp,200,OK,Laporan 3-1,text,true,,1590,402,1,5,http://localhost:8080/api/admin/laporan-bpp?periode=6,61,0,0
+1798110523744,0,Laporan BPP,,,Laporan 3-1,,true,,0,0,1,5,null,0,0,0
+1798110522247,5,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-7,,true,,1874,421,4,4,null,0,1512,0
+1798110523759,5,GET /api/admin/krs,200,OK,Baca 1-7,text,true,,1874,421,4,4,http://localhost:8080/api/admin/krs?q=0525000489&periode=semua&page=2,5,0,0
+1798110523764,0,Cari KRS,,,Baca 1-7,,true,,0,0,4,4,null,0,0,0
+1798110521917,6,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-2,,true,,1826,431,3,3,null,0,2237,0
+1798110524154,6,GET /api/admin/krs,200,OK,Baca 1-2,text,true,,1826,431,3,3,http://localhost:8080/api/admin/krs?q=1024000401&periode=semua&page=3,6,0,0
+1798110524160,0,Cari KRS,,,Baca 1-2,,true,,0,0,3,3,null,0,0,0
+1798110523535,38,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-6,,true,,1848,428,2,2,null,0,1093,0
+1798110524628,38,GET /api/admin/krs,200,OK,Baca 1-6,text,true,,1848,428,2,2,http://localhost:8080/api/admin/krs?q=Kiandra+Pratama&periode=semua&page=2,38,0,0
+1798110524666,0,Cari KRS,,,Baca 1-6,,true,,0,0,2,2,null,0,0,0
+1798110523089,10,Cari KRS,200,"Number of samples in transaction : 1, number of failing samples : 0",Baca 1-4,,true,,1826,418,1,1,null,0,1785,0
+1798110524874,10,GET /api/admin/krs,200,OK,Baca 1-4,text,true,,1826,418,1,1,http://localhost:8080/api/admin/krs?q=0923000035&periode=semua&page=1,10,0,0
+1798110524884,0,Cari KRS,,,Baca 1-4,,true,,0,0,1,1,null,0,0,0
